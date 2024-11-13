@@ -1,0 +1,104 @@
+import axios, {AxiosResponse} from 'axios';
+import {genericAPIExecutionWithParams, getAPIEndPoint} from '../utils/api';
+import {GetClosetFilteredItemParams} from './types';
+import {isValidToken} from '../utils/auth';
+import {GenderBEType} from '../types';
+
+export class ItemAPIController {
+  token?: string;
+
+  constructor(token?: string) {
+    this.token = token;
+  }
+
+  static async getStatistic() {
+    return await genericAPIExecutionWithParams(
+      'GET',
+      'mirror',
+      'item/statistics',
+      undefined,
+      false,
+      true
+    );
+  }
+
+  static async getClosetFilteredItems(params: GetClosetFilteredItemParams) {
+    return await genericAPIExecutionWithParams(
+      'GET',
+      'mirror',
+      'item/filter',
+      {...params},
+      false
+    );
+  }
+
+  // static async getHomeFilteredItems(params: GetHomeFilteredItemParams) {}
+
+  static async addItemTask(
+    file: FormData
+  ): Promise<AxiosResponse['data'] | undefined> {
+    const token = await isValidToken(true);
+    const url = getAPIEndPoint('/task/add');
+
+    if (token) {
+      try {
+        const res = await axios.post(url, file, {
+          headers: {
+            Accept: 'application/json',
+            Authorization: token,
+            'Content-Type': 'multipart/form-data'
+          }
+        });
+
+        return res.data;
+      } catch (err: any) {
+        throw new Error(err.message);
+      }
+    }
+  }
+
+  static async getTaskDetail(taskId: string) {
+    return await genericAPIExecutionWithParams(
+      'GET',
+      'mirror',
+      `item/${taskId}`,
+      undefined,
+      true
+    );
+  }
+
+  static async getItemRecommend(taskId: string) {
+    return await genericAPIExecutionWithParams(
+      'GET',
+      'recommend',
+      `mirror/item/${taskId}`,
+      undefined,
+      true
+    );
+  }
+
+  static async getMainItems(
+    age: number = 10,
+    brandName: string = 'Barbour',
+    gender: GenderBEType = 'W',
+    weatherMsg: string = '구름 많음'
+  ) {
+    return await genericAPIExecutionWithParams(
+      'GET',
+      'recommend',
+      `mirror/filter`,
+      {age, brandName, gender, weatherMsg},
+      false
+    );
+  }
+
+  static async getTaskStatus(taskId: string) {
+    return await genericAPIExecutionWithParams(
+      'GET',
+      'task',
+      `status/${taskId}`,
+      undefined,
+      true
+    );
+  }
+}

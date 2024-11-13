@@ -1,0 +1,165 @@
+import React, {useContext, useEffect, useMemo, useState} from 'react';
+import {
+  backgroundGradColors,
+  ROOT,
+  ScenceKey,
+  SCREEN_RATIO
+} from '../../global';
+import GradientBackgroundWrapper from '../../components/GradientBackgroundWrapper';
+import {
+  AIAnalyseResult,
+  AppContextType,
+  GenericRouteType,
+  ItemContextType
+} from '../../types';
+import {AppContext} from '../../app/context/AppContext';
+import styles from './styles';
+import {Image, LayoutChangeEvent, Text, View} from 'react-native';
+import {RouteProp} from '@react-navigation/native';
+import {ItemAPIController} from '../../api/item';
+import BasePillButton from '../../components/BasePillButton';
+import ImageAnalytic from './components/ImageAnalytic';
+import {ItemContext} from '../../app/context/ItemContext';
+import {ItemRecommendData} from '../../api/types';
+
+interface ParamsObject {
+  aiScanResult: AIAnalyseResult;
+  userId: number;
+  taskId: string;
+}
+
+type ParamListBase = {
+  [x: string]: ParamsObject;
+};
+
+interface Props {
+  route: RouteProp<ParamListBase, string>;
+  navigation: GenericRouteType['navigation'];
+}
+
+const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
+  const {trans} = useContext<AppContextType>(AppContext);
+  const [measure, setMeasure] = useState<{width: number; height: number}>({
+    width: 0,
+    height: 0
+  });
+  const {setItemRecommend} = useContext<ItemContextType>(ItemContext);
+  const [imgSize, setImgSize] = useState<{width: number; height: number}>({
+    width: 0,
+    height: 0
+  });
+
+  const {aiScanResult, taskId, userId} = route.params;
+
+  // const getAnalyzeData = async () =>
+  //   await ItemAPIController.getTaskDetail(route.params.aiScanResult.taskId);
+
+  // const {data} = useQuery({
+  //   queryKey: ['ai-scan-result', route.params?.aiScanResult?.taskId],
+  //   queryFn: getAnalyzeData
+  // });
+
+  useEffect(() => {
+    if (aiScanResult.thumbnail)
+      Image.getSize(
+        // 'https://storage.googleapis.com/closet-proto/MAIN_ITEM/240828062329716d7706-56cc-4bb0-be32-23723a868b25.jpg',
+        aiScanResult.thumbnail,
+        (w: number, h: number) => {
+          setImgSize({width: w, height: h});
+        },
+        err => console.log('failed to get img size', err)
+      );
+  }, [aiScanResult.thumbnail]);
+
+  useEffect(() => {
+    if (taskId) {
+      ItemAPIController.getItemRecommend(taskId)
+        // ItemAPIController.getItemRecommend(testTaskId)
+        .then(res => {
+          if (res?.success) {
+            setItemRecommend(res.data as ItemRecommendData);
+          }
+        })
+        .catch(err => console.log(err));
+    }
+
+    // }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [taskId]);
+
+  const handleShare = () =>
+    navigation.navigate(ScenceKey.HomeShareOne, {userId, taskId});
+  const handleGoBack = () => navigation.navigate(ScenceKey.HomeAIScan);
+  const onLayout = (e: LayoutChangeEvent) => {
+    const {
+      nativeEvent: {
+        layout: {height, width}
+      }
+    } = e;
+
+    if (height && width) {
+      setMeasure({height, width});
+    }
+  };
+
+  const widthGap = useMemo(() => {
+    if (imgSize.height && measure.height) {
+      const ratio = measure.height / imgSize.height;
+      const gap = (measure.width - ratio * imgSize.width) * SCREEN_RATIO;
+
+      return gap > 0 ? gap : 0;
+    }
+
+    return 0;
+  }, [imgSize, measure]);
+
+  return (
+    <GradientBackgroundWrapper
+      styles={styles.root}
+      colors={backgroundGradColors}>
+      <View style={styles.container}>
+        <Text style={styles.step}>{trans.aiResult.step3}</Text>
+        <Text style={styles.yourStyle}>{trans.aiResult.yourStyle}</Text>
+        <Text style={styles.basicLook}>
+          {aiScanResult.predict?.look_title || trans.aiResult.basicLook}
+        </Text>
+        <View style={styles.btnContainer}>
+          <BasePillButton
+            color={ROOT.text_white}
+            tintColor={ROOT.black}
+            text={trans.aiResult.share}
+            height={70 * SCREEN_RATIO}
+            width={270 * SCREEN_RATIO}
+            onPress={handleShare}
+            style={styles.leftBtn}
+          />
+          <BasePillButton
+            color={ROOT.black}
+            tintColor={ROOT.text_white}
+            text={trans.aiResult.reAnalyze}
+            height={70 * SCREEN_RATIO}
+            width={270 * SCREEN_RATIO}
+            onPress={handleGoBack}
+            withBorder
+          />
+        </View>
+        <View style={styles.main} onLayout={onLayout}>
+          <ImageAnalytic
+            // data={sample}
+            data={aiScanResult}
+            measure={measure}
+            imgSize={imgSize}
+            // imgUrl="https://storage.googleapis.com/closet-proto/MAIN_ITEM/240828062329716d7706-56cc-4bb0-be32-23723a868b25.jpg"
+            imgUrl={aiScanResult.thumbnail}
+            widthGap={widthGap}
+            trans={trans}
+          />
+        </View>
+      </View>
+    </GradientBackgroundWrapper>
+  );
+};
+
+export default HomeAIResult;
+
+// const testTaskId = 'e6a212ba-0463-44e8-9d9d-f60d1f600486';

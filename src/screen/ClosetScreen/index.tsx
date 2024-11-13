@@ -1,0 +1,230 @@
+import React, {useContext, useEffect, useMemo, useState} from 'react';
+import GradientBackgroundWrapper from '../../components/GradientBackgroundWrapper';
+import {
+  backgroundGradColors,
+  genderMappingBE,
+  ROOT,
+  ScenceKey,
+  SCREEN_RATIO,
+  sentimentMapping,
+  SVGIcons
+} from '../../global';
+import styles from './styles';
+import {Text, TouchableOpacity, View} from 'react-native';
+import {
+  AppContextType,
+  GenderKey,
+  GenericRouteType,
+  ItemContextType,
+  SentimentTypes
+} from '../../types';
+import {AppContext} from '../../app/context/AppContext';
+import ItemList from './components/ItemList';
+import {ItemContext} from '../../app/context/ItemContext';
+import BaseCircularGraph from '../HomeScreen/components/BaseCircularGraph';
+import {HomeStatisticSentiments} from '../../api/types';
+import {SentimentKeys, SentimentType} from '../HomeScreen';
+import {ItemAPIController} from '../../api/item';
+import {useQuery} from '@tanstack/react-query';
+import {ClosetItemDataObject} from '../../types/data';
+import {useIsFocused} from '@react-navigation/native';
+
+const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
+  const {trans} = useContext<AppContextType>(AppContext);
+  const {statistic, setItemRecommend, setUpdateList} =
+    useContext<ItemContextType>(ItemContext);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [gender, setGender] = useState<GenderKey>('female');
+  const [page, setPage] = useState(0);
+  const [isLast, setIsLast] = useState(false);
+  const [listData, setListData] = useState<ClosetItemDataObject[]>([]);
+  const isFocused = useIsFocused();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const todaySplit = useMemo(
+    () => trans.closet.today.split('/'),
+    [trans.closet.today]
+  );
+
+  const genderOptions = useMemo(
+    () => Object.keys(trans.common.gender),
+    [trans.common.gender]
+  ) as GenderKey[];
+
+  useEffect(() => {
+    if (isFocused) {
+      setItemRecommend(null);
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isFocused]);
+
+  const dataList: SentimentType[] = useMemo(() => {
+    if (!statistic) return [];
+
+    return Object.entries(
+      statistic.sentiments as HomeStatisticSentiments
+    ).reduce((acc: Array<SentimentType>, [key, value]) => {
+      acc.push({
+        name: key,
+        count: value
+      });
+
+      return acc;
+    }, []);
+  }, [statistic]);
+
+  const resetState = () => {
+    setPage(0);
+    setIsLast(false);
+    setListData([]);
+  };
+
+  const activeSent = useMemo(() => {
+    if (!dataList) {
+      return {
+        data: {
+          name: 'Natural',
+          color: ROOT.primary,
+          value: 250,
+          angle: 0
+        }
+      };
+    }
+
+    const activeSentiment = dataList[activeIndex];
+
+    return {
+      data: {
+        name: activeSentiment?.name.toLowerCase(),
+        color: ROOT.primary,
+        value: activeSentiment?.count,
+        angle: 0
+      }
+    };
+  }, [activeIndex, dataList]);
+
+  const getItems = async () => {
+    let result;
+    setIsLoading(true);
+
+    result = await ItemAPIController.getClosetFilteredItems({
+      gender: genderMappingBE[gender],
+      page: page,
+      sentimentType: activeSent.data.name.toUpperCase() as SentimentTypes,
+      size: 9
+    });
+
+    if (result) {
+      return result;
+    }
+
+    return {data: []};
+  };
+  const {data: itemData} = useQuery({
+    queryKey: ['closet-item', gender, page, activeSent?.data.name],
+    queryFn: getItems,
+    refetchOnMount: 'always'
+  });
+
+  useEffect(() => {
+    if (itemData?.data) {
+      setUpdateList(state => !state);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [itemData?.data]);
+
+  useEffect(() => {
+    !isLoading && setIsLoading(true);
+    if (itemData?.data) {
+      if ((itemData?.data as ClosetItemDataObject[]).length < 9) {
+        setIsLast(true);
+      }
+
+      setListData(state => [
+        ...state,
+        ...(itemData.data as ClosetItemDataObject[])
+      ]);
+    }
+    setIsLoading(false);
+  }, [isLoading, itemData?.data]);
+
+  const goAIScan = () => navigation.navigate(ScenceKey.HomeAIScan);
+
+  return (
+    <GradientBackgroundWrapper
+      colors={backgroundGradColors}
+      styles={styles.root}>
+      <View style={styles.header}>
+        <View>
+          <View style={styles.todayCont}>
+            <Text style={styles.tag}>{trans.closet.todayTag}</Text>
+          </View>
+          <View style={styles.todayTrend}>
+            <Text style={styles.todayTxt}>{todaySplit[0]}</Text>
+            <Text style={styles.trendTxt}>
+              {
+                sentimentMapping[
+                  (
+                    activeSent.data?.name || 'Luxury'
+                  ).toUpperCase() as SentimentKeys
+                ]
+              }
+            </Text>
+            <Text style={styles.todayTxt}>{todaySplit[1]}</Text>
+          </View>
+          <Text style={styles.popularTxt}>{trans.closet.popular}</Text>
+          <TouchableOpacity style={styles.aiBtn} onPress={goAIScan}>
+            <Text style={styles.aiText}>{trans.closet.aiButton}</Text>
+            <SVGIcons.ArrowRight
+              color={ROOT.black}
+              style={styles.arrowSVG}
+              size={72 * SCREEN_RATIO}
+            />
+          </TouchableOpacity>
+        </View>
+        <BaseCircularGraph
+          trans={trans}
+          isCloset
+          data={activeSent}
+          activeIndex={activeIndex}
+          count={statistic?.count || 0}
+          listLength={dataList.length}
+          setActiveIndex={setActiveIndex}
+          resetState={resetState}
+        />
+      </View>
+      <View style={styles.genderCont}>
+        {genderOptions.map((value: GenderKey) => {
+          const onPress = () => {
+            setGender(value);
+            resetState();
+          };
+          const isActive = value === gender;
+
+          return (
+            <TouchableOpacity
+              style={[styles.genderBtn, isActive && styles.genderBtnActive]}
+              onPress={onPress}
+              key={value}>
+              <Text
+                style={[styles.genderTxt, isActive && styles.genderTxtActive]}>
+                {trans.common.gender[value]}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+      <ItemList
+        data={listData}
+        setPage={setPage}
+        isLast={isLast}
+        gender={gender}
+        activeIdx={activeIndex}
+        navigation={navigation}
+      />
+    </GradientBackgroundWrapper>
+  );
+};
+
+export default ClosetScreen;

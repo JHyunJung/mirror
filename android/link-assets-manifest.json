@@ -1,0 +1,61 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/Elice_Bold.ttf",
+      "sha1": "0533905375537644353e75ab6d4b50d4afb3e621"
+    },
+    {
+      "path": "assets/fonts/Elice_Regular.ttf",
+      "sha1": "eb1b38680f8e8e9b8435b10826a636ec249a6f64"
+    },
+    {
+      "path": "assets/fonts/Pretendard-Black.ttf",
+      "sha1": "129160adf086ffc1fdf54ef801526e137700df1d"
+    },
+    {
+      "path": "assets/fonts/Pretendard-Bold.ttf",
+      "sha1": "0f1e836182c5e5880fc7e928d8de4377242d687c"
+    },
+    {
+      "path": "assets/fonts/Pretendard-ExtraBold.ttf",
+      "sha1": "3088755d022846b11b716f6037a968d812b8568e"
+    },
+    {
+      "path": "assets/fonts/Pretendard-ExtraLight.ttf",
+      "sha1": "daf5ba0ff8cbc326d7e31c28a416cf2bfd9e5262"
+    },
+    {
+      "path": "assets/fonts/Pretendard-Light.ttf",
+      "sha1": "53db9703c0ee00df501cc6899504cc19f7411d85"
+    },
+    {
+      "path": "assets/fonts/Pretendard-Medium.ttf",
+      "sha1": "4f4b0691ada96849bd3ef54950b427515f9a71ff"
+    },
+    {
+      "path": "assets/fonts/Pretendard-Regular.ttf",
+      "sha1": "32317ccf43e6d722cfa71f8746c4c1da98031bdc"
+    },
+    {
+      "path": "assets/fonts/Pretendard-SemiBold.ttf",
+      "sha1": "f1afc4fafdc4d5fd83ee207bf9159251e4f7c8c7"
+    },
+    {
+      "path": "assets/fonts/Pretendard-Thin.ttf",
+      "sha1": "9a3b6b11b81f3885fd8378775769ebd34f4970db"
+    },
+    {
+      "path": "assets/fonts/PretendardVariable.ttf",
+      "sha1": "89b05a2f18c76f8deb577505d48237127ccfc908"
+    },
+    {
+      "path": "assets/fonts/Timeless-Bold.ttf",
+      "sha1": "b16fa8451e954def8ad743c2020ec22969edee62"
+    },
+    {
+      "path": "assets/fonts/Timeless.ttf",
+      "sha1": "a3c3269d7a6144ce69b14e228a96a75cfc424eac"
+    }
+  ]
+}

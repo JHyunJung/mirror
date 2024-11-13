@@ -1,0 +1,29 @@
+const Resources = {
+  welcomeScreen: require('./welcome.png'),
+  freeGift: require('./free-gift.png'),
+  homeMainFrame: require('./homeMainFrame.png'),
+  sampleItem: require('./sampleItem.png'),
+  sampleMap: require('./sample_map.png'),
+  qrIphone: require('./qr_iPhone.png'),
+  qrAndroid: require('./qr_android.png'),
+  closetSample: require('./closet_sample.jpg'),
+  sentimentMap: require('./sentiment_map.png'),
+  weather: {
+    sunny: require('./weather/sunny.png'),
+    mostlySunny: require('./weather/mostlySunny.png'),
+    cloudyRainy: require('./weather/cloudyRainy.png'),
+    cloudyRainySnow: require('./weather/cloudyRainySnow.png'),
+    cloudySnowy: require('./weather/cloudySnowy.png'),
+    cloudySnowery: require('./weather/cloudySnowery.png'),
+    lotsOfCloud: require('./weather/lotsOfCloud.png'),
+    cloudyRainy2: require('./weather/cloudyRainy2.png'),
+    cloudyRainySnow2: require('./weather/cloudyRainySnow2.png'),
+    cloudySnowy2: require('./weather/cloudySnowy2.png'),
+    cloudySnowery2: require('./weather/cloudySnowery2.png'),
+    blur: require('./weather/blur.png'),
+    oos: require('./weather/oos.png')
+  },
+  handImg: require('./hand.png')
+};
+
+export default Resources;
