@@ -189,6 +189,7 @@ const ImageAnalytic: React.FC<Props> = ({
 
   const topInfoBox = useMemo(() => {
     let lineTop;
+    let top;
     if (!topMeasurement) {
       return;
     }
@@ -208,14 +209,15 @@ const ImageAnalytic: React.FC<Props> = ({
           ? INFO_BOX_MIN_WIDTH
           : boxWidth;
       const boxLeft = left - adjustedWidth - 20 * SCREEN_RATIO;
-      lineTop = y - 90;
+      top = isShortImg ? y - 200 : 100;
+      lineTop = y < top ? 20 : y - 90;
 
       // Left hand side
       return {
         isLeft: true,
         left: boxLeft + widthGap / 2,
         lineTop: isShortImg ? 200 : lineTop,
-        top: isShortImg ? y - 200 : 100,
+        top,
         width: adjustedWidth,
         gap: x - adjustedWidth - boxLeft
       };
@@ -229,12 +231,14 @@ const ImageAnalytic: React.FC<Props> = ({
           : boxWidth < INFO_BOX_MIN_WIDTH
           ? INFO_BOX_MIN_WIDTH
           : boxWidth;
+      top = isShortImg ? y - 100 : 50;
+      lineTop = y < top ? 10 : isShortImg ? 120 : lineTop;
 
       // Right hand side
       return {
         isLeft: false,
-        top: isShortImg ? y - 100 : 50,
-        lineTop: isShortImg ? 120 : lineTop,
+        top,
+        lineTop,
         left: x + topWidth + MIN_GAP - widthGap / 2,
         width: adjustedWidth,
         gap: MIN_GAP

@@ -59,6 +59,7 @@ const PermissionContextProvider: React.FC<{children: React.ReactNode}> = ({
   const [location, setLocation] = useState<
     GeolocationResponse['coords'] | null
   >(null);
+  const [updateWeather, setUpdateWeather] = useState(false);
 
   useEffect(() => {
     if (permission.coarseLocation || permission.fineLocation) {
@@ -95,7 +96,7 @@ const PermissionContextProvider: React.FC<{children: React.ReactNode}> = ({
   }, []);
 
   const {data: weather} = useQuery({
-    queryKey: ['weather'],
+    queryKey: ['weather', updateWeather],
     queryFn: getWeatherData
   });
 
@@ -156,7 +157,10 @@ const PermissionContextProvider: React.FC<{children: React.ReactNode}> = ({
 
   return (
     <PermissionContext.Provider
-      value={{weather: weather?.data as APIGetWeatherByLatLngSuccessData}}>
+      value={{
+        weather: weather?.data as APIGetWeatherByLatLngSuccessData,
+        setUpdateWeather
+      }}>
       {children}
     </PermissionContext.Provider>
   );

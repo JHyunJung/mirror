@@ -40,13 +40,14 @@ const styles = StyleSheet.create({
     color: ROOT.primary,
     fontSize: 45 * SCREEN_RATIO,
     lineHeight: 65 * SCREEN_RATIO,
-    letterSpacing: -12,
+    letterSpacing: -10,
     marginTop: 12 * SCREEN_RATIO
   },
 
   btnContainer: {
     flexDirection: 'row',
-    marginTop: 20 * SCREEN_RATIO
+    marginTop: 40 * SCREEN_RATIO,
+    justifyContent: 'center'
   },
 
   leftBtn: {
@@ -58,6 +59,25 @@ const styles = StyleSheet.create({
     marginTop: 40 * SCREEN_RATIO,
     marginBottom: 73 * SCREEN_RATIO,
     borderRadius: 10 * SCREEN_RATIO
+  },
+
+  descCont: {
+    flexDirection: 'row'
+  },
+
+  desc: {
+    flexGrow: 1,
+    fontFamily: FONT.pretendardSemiBold,
+    fontSize: 30 * SCREEN_RATIO,
+    color: ROOT.text_white,
+    width: '80%'
+  },
+
+  robot: {
+    width: 55 * SCREEN_RATIO,
+    height: 55 * SCREEN_RATIO,
+    marginRight: 12
+    // flexShrink: 1
   }
 });
 

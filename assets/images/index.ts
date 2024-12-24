@@ -23,7 +23,8 @@ const Resources = {
     blur: require('./weather/blur.png'),
     oos: require('./weather/oos.png')
   },
-  handImg: require('./hand.png')
+  handImg: require('./hand.png'),
+  robot: require('./robot.png')
 };
 
 export default Resources;

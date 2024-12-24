@@ -72,6 +72,25 @@ const styles = StyleSheet.create({
     color: ROOT.text_white,
     fontFamily: FONT.pretendardBold,
     fontSize: 32 * SCREEN_RATIO
+  },
+
+  descCont: {
+    flexDirection: 'row'
+  },
+
+  desc: {
+    flexGrow: 1,
+    fontFamily: FONT.pretendardSemiBold,
+    fontSize: 30 * SCREEN_RATIO,
+    color: ROOT.text_white,
+    width: '80%'
+  },
+
+  robot: {
+    width: 55 * SCREEN_RATIO,
+    height: 55 * SCREEN_RATIO,
+    marginRight: 12
+    // flexShrink: 1
   }
 });
 

@@ -19,6 +19,7 @@ export interface AIScanResult {
 export interface AIAnalyseResult {
   thumbnail: 'https://storage.googleapis.com/closet-proto/MAIN_ITEM/2408020640302524237a-24b7-4e03-97fe-7e2cc01d267c.jpg';
   predict: AIScanResultPredict;
+  description: string;
 }
 
 export interface AIScanResultSentimentPerCategory {

@@ -6,14 +6,7 @@ import React, {
   useRef,
   useState
 } from 'react';
-import {
-  Keyboard,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View
-} from 'react-native';
+import {Text, TextInput, TouchableOpacity, View} from 'react-native';
 import GradientBackgroundWrapper from '../../components/GradientBackgroundWrapper';
 import {
   backgroundGradColors,
@@ -24,14 +17,23 @@ import {
   ScenceKey,
   secureStorage
 } from '../../global';
-import {AppContextType, GenericRouteType} from '../../types';
+import {
+  AppContextType,
+  GenericRouteType,
+  PermissionContextType
+} from '../../types';
 import {AppContext} from '../../app/context/AppContext';
 import {CommonActions} from '@react-navigation/native';
 import styles from './styles';
 import {REGEX} from '../../utils/common';
 import {AuthAPIController} from '../../api/auth';
-import {secureStoreAValue} from '../../utils/data';
+import {
+  secureRemoveAValue,
+  secureStoreAValue,
+  removeLocalDataAll
+} from '../../utils/data';
 import BaseVirtualKeyboard from '../../components/BaseVirtualKeyboard';
+import {PermissionContext} from '../../app/context/PermissionContext';
 
 type ActiveField = 'email' | 'password';
 
@@ -44,6 +46,8 @@ const AdminLogin: React.FC<GenericRouteType> = ({navigation}) => {
     trans: {auth},
     handlePopupNotice
   } = useContext<AppContextType>(AppContext);
+  const {setUpdateWeather} =
+    useContext<PermissionContextType>(PermissionContext);
   const adminNote = useMemo(() => auth.adminNote.split('/'), [auth.adminNote]);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [buttonActive, setButtonActive] = useState(false);
@@ -75,10 +79,14 @@ const AdminLogin: React.FC<GenericRouteType> = ({navigation}) => {
 
   const isPasswordActive = useMemo(() => password.length, [password.length]);
   const onSubmit = () => {
+    secureRemoveAValue(secureStorage.token);
+    removeLocalDataAll();
+
     AuthAPIController.loginEmail(email, password)
       .then(res => {
         if (res.success) {
           secureStoreAValue(res.data, secureStorage.token).then(() => {
+            setUpdateWeather(state => !state);
             navigation.dispatch(
               CommonActions.reset({
                 index: 0,
@@ -138,8 +146,8 @@ const AdminLogin: React.FC<GenericRouteType> = ({navigation}) => {
       if (key === 'up') {
         setVKeyboard(state =>
           Object.entries(state).reduce(
-            (acc: Record<string, string[]>, [key, value]) => {
-              if (key !== '1') {
+            (acc: Record<string, string[]>, [k, value]) => {
+              if (k !== '1') {
                 const isUpperCase = value[4] !== value[4].toLowerCase();
 
                 const newValue = value.map(item => {
@@ -151,9 +159,9 @@ const AdminLogin: React.FC<GenericRouteType> = ({navigation}) => {
                   return item;
                 });
 
-                acc[key] = newValue;
+                acc[k] = newValue;
               } else {
-                acc[key] = value;
+                acc[k] = value;
               }
               return acc;
             },

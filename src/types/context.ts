@@ -35,4 +35,5 @@ export interface ItemContextType {
 
 export interface PermissionContextType {
   weather: APIGetWeatherByLatLngSuccessData;
+  setUpdateWeather: React.Dispatch<React.SetStateAction<boolean>>;
 }

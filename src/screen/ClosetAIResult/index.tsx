@@ -1,5 +1,5 @@
 import React, {useContext, useEffect, useMemo, useState} from 'react';
-import {SCREEN_RATIO, SVGIcons} from '../../global';
+import {Resources, SCREEN_RATIO, SVGIcons} from '../../global';
 import {
   AIAnalyseResult,
   AIScanResult,
@@ -22,6 +22,7 @@ import {ItemAPIController} from '../../api/item';
 import {ItemContext} from '../../app/context/ItemContext';
 import {ItemRecommendData} from '../../api/types';
 import ImageAnalytic from './components/ImageAnalytic';
+import BaseImage from '../../components/BaseImage';
 
 interface ParamsObject {
   aiScanResult: AIScanResult;
@@ -119,6 +120,15 @@ const ClosetAIResult: React.FC<Props> = ({navigation, route}) => {
           {(data?.data as AIAnalyseResult)?.predict?.look_title ||
             trans.aiResult.basicLook}
         </Text>
+        <View style={styles.descCont}>
+          <BaseImage
+            source={Resources.robot}
+            style={styles.robot}
+            isLocal
+            noBorder
+          />
+          <Text style={styles.desc}>{data?.data?.description}</Text>
+        </View>
         <View style={styles.main} onLayout={onLayout}>
           <ImageAnalytic
             // data={sample}

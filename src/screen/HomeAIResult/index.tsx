@@ -1,6 +1,7 @@
 import React, {useContext, useEffect, useMemo, useState} from 'react';
 import {
   backgroundGradColors,
+  Resources,
   ROOT,
   ScenceKey,
   SCREEN_RATIO
@@ -21,6 +22,8 @@ import BasePillButton from '../../components/BasePillButton';
 import ImageAnalytic from './components/ImageAnalytic';
 import {ItemContext} from '../../app/context/ItemContext';
 import {ItemRecommendData} from '../../api/types';
+import BaseImage from '../../components/BaseImage';
+import {useQuery} from '@tanstack/react-query';
 
 interface ParamsObject {
   aiScanResult: AIAnalyseResult;
@@ -58,6 +61,17 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
   //   queryKey: ['ai-scan-result', route.params?.aiScanResult?.taskId],
   //   queryFn: getAnalyzeData
   // });
+
+  const getAnalyzeData = async () =>
+    await ItemAPIController.getTaskDetail(route.params.taskId);
+
+  const {data} = useQuery({
+    queryKey: ['ai-scan-result', route.params?.taskId],
+    queryFn: getAnalyzeData,
+    enabled: Boolean(
+      route.params.taskId && !route.params.aiScanResult.predict.look_title
+    )
+  });
 
   useEffect(() => {
     if (aiScanResult.thumbnail)
@@ -121,15 +135,25 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
         <Text style={styles.step}>{trans.aiResult.step3}</Text>
         <Text style={styles.yourStyle}>{trans.aiResult.yourStyle}</Text>
         <Text style={styles.basicLook}>
-          {aiScanResult.predict?.look_title || trans.aiResult.basicLook}
+          {aiScanResult.predict?.look_title ||
+            (data?.data as AIAnalyseResult)?.predict?.look_title}
         </Text>
+        <View style={styles.descCont}>
+          <BaseImage
+            source={Resources.robot}
+            style={styles.robot}
+            isLocal
+            noBorder
+          />
+          <Text style={styles.desc}>{aiScanResult.description}</Text>
+        </View>
         <View style={styles.btnContainer}>
           <BasePillButton
             color={ROOT.text_white}
             tintColor={ROOT.black}
             text={trans.aiResult.share}
-            height={70 * SCREEN_RATIO}
-            width={270 * SCREEN_RATIO}
+            height={60 * SCREEN_RATIO}
+            width={250 * SCREEN_RATIO}
             onPress={handleShare}
             style={styles.leftBtn}
           />
@@ -137,8 +161,8 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
             color={ROOT.black}
             tintColor={ROOT.text_white}
             text={trans.aiResult.reAnalyze}
-            height={70 * SCREEN_RATIO}
-            width={270 * SCREEN_RATIO}
+            height={60 * SCREEN_RATIO}
+            width={250 * SCREEN_RATIO}
             onPress={handleGoBack}
             withBorder
           />
@@ -149,7 +173,7 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
             data={aiScanResult}
             measure={measure}
             imgSize={imgSize}
-            // imgUrl="https://storage.googleapis.com/closet-proto/MAIN_ITEM/240828062329716d7706-56cc-4bb0-be32-23723a868b25.jpg"
+            // imgUrl="https://storage.googleapis.com/closet-proto/MAIN_ITEM/2410211642565592f192-5b08-41c7-9941-e7301a63e840.jpg"
             imgUrl={aiScanResult.thumbnail}
             widthGap={widthGap}
             trans={trans}

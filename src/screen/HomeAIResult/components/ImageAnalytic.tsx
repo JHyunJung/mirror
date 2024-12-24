@@ -208,7 +208,7 @@ const ImageAnalytic: React.FC<Props> = ({
           ? INFO_BOX_MIN_WIDTH
           : boxWidth;
       const boxLeft = left - adjustedWidth - 20 * SCREEN_RATIO;
-      lineTop = y - 90;
+      lineTop = y - 50;
 
       // Left hand side
       return {
