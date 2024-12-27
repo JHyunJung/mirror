@@ -1,5 +1,5 @@
-import {StyleSheet} from 'react-native';
-import {ROOT, SCREEN_HEIGHT, SCREEN_RATIO, SCREEN_WIDTH} from '../../global';
+import { StyleSheet } from 'react-native';
+import { FONT, ROOT, SCREEN_HEIGHT, SCREEN_RATIO, SCREEN_WIDTH } from '../../global';
 
 const styles = StyleSheet.create({
   root: {
@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
   cameraCont: {
     flex: 1,
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white
+    borderColor: ROOT.primary
     // borderRadius: 20 * SCREEN_RATIO
   },
 
@@ -34,7 +34,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     height: SCREEN_HEIGHT,
     width: SCREEN_WIDTH,
-    zIndex: 9999
+    zIndex: 9999,
+    alignItems: 'center'
   },
 
   backDrop: {
@@ -53,11 +54,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 121 * SCREEN_RATIO,
-    backgroundColor: ROOT.pale_green
+    marginBottom: 100 * SCREEN_RATIO
   },
 
   analyseTxt: {
-    color: ROOT.primary
+    color: ROOT.text_white,
+    fontFamily: FONT.eliceRegular,
+    fontSize: 45 * SCREEN_RATIO,
+    letterSpacing: -15,
+    fontWeight: 'condensedBold'
   },
 
   spinner: {

@@ -1,5 +1,5 @@
-import {StyleSheet} from 'react-native';
-import {SCREEN_RATIO, ROOT, FONT} from '../../global';
+import { StyleSheet } from 'react-native';
+import { SCREEN_RATIO, ROOT, FONT } from '../../global';
 
 const styles = StyleSheet.create({
   root: {
@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     borderWidth: 2 * SCREEN_RATIO,
     borderColor: ROOT.text_white,
     borderRadius: 20 * SCREEN_RATIO,
-    paddingVertical: 40 * SCREEN_RATIO
+    paddingTop: 40 * SCREEN_RATIO
   },
 
   step: {
@@ -31,9 +31,10 @@ const styles = StyleSheet.create({
     color: ROOT.primary,
     fontSize: 45 * SCREEN_RATIO,
     lineHeight: 65 * SCREEN_RATIO,
-    letterSpacing: -8,
-    marginTop: 30 * SCREEN_RATIO,
-    marginBottom: 25 * SCREEN_RATIO
+    letterSpacing: -15,
+    // marginTop: 30 * SCREEN_RATIO,
+    // marginBottom: 25 * SCREEN_RATIO,
+    textAlign: 'center'
   },
 
   selectTxtWhite: {
@@ -55,7 +56,9 @@ const styles = StyleSheet.create({
   },
 
   optionCont: {
-    padding: 40 * SCREEN_RATIO
+    paddingHorizontal: 40 * SCREEN_RATIO,
+    paddingBottom: 40 * SCREEN_RATIO,
+    paddingTop: 60 * SCREEN_RATIO
   },
 
   optionTxt: {
@@ -80,6 +83,22 @@ const styles = StyleSheet.create({
     letterSpacing: -0.8,
     lineHeight: 48 * SCREEN_RATIO,
     paddingVertical: 22 * SCREEN_RATIO
+  },
+
+  noticeCont: {
+    marginTop: 80 * SCREEN_RATIO,
+    alignSelf: 'center',
+    backgroundColor: ROOT.gray45,
+    padding: 40 * SCREEN_RATIO,
+    borderRadius: 152 * SCREEN_RATIO
+  },
+
+  noticeText: {
+    color: ROOT.text_white,
+    fontFamily: FONT.pretendardSemiBold,
+    fontSize: 24 * SCREEN_RATIO,
+    textAlign: 'center',
+    lineHeight: 36 * SCREEN_RATIO
   }
 });
 

@@ -1,6 +1,6 @@
-import {Dimensions} from 'react-native';
+import { Dimensions } from 'react-native';
 
-export const {width, height} = Dimensions.get('window');
+export const { width, height } = Dimensions.get('window');
 export const SCREEN_WIDTH = width < height ? width : height;
 export const SCREEN_HEIGHT = width < height ? height : width;
 export const SCREEN_RATIO = 2 / (1080 / SCREEN_WIDTH + 1920 / SCREEN_HEIGHT);
@@ -22,7 +22,8 @@ export const ROOT = {
   grey_dark: '#333333',
   slate_grey: '#595b5d',
   almost_white: '#e8e8e8',
-  gray_5c: '#5C5C5C'
+  gray_5c: '#5C5C5C',
+  gray45: '#45474E'
 };
 
 export const FONT = {

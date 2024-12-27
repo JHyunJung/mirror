@@ -1,5 +1,5 @@
-import {StyleSheet} from 'react-native';
-import {SCREEN_RATIO, ROOT, FONT} from '../../global';
+import { StyleSheet } from 'react-native';
+import { SCREEN_RATIO, ROOT, FONT } from '../../global';
 
 const styles = StyleSheet.create({
   root: {
@@ -11,37 +11,22 @@ const styles = StyleSheet.create({
     flex: 1
   },
 
-  step: {
-    color: ROOT.text_white,
-    fontFamily: FONT.pretendardBold,
-    fontSize: 25 * SCREEN_RATIO,
-    borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
-    alignSelf: 'flex-start',
-    borderRadius: 52 * SCREEN_RATIO,
-    paddingHorizontal: 30 * SCREEN_RATIO,
-    paddingVertical: 11 * SCREEN_RATIO
-  },
-
   yourStyle: {
-    fontFamily: FONT.eliceRegular,
+    fontFamily: FONT.pretendardBold,
     fontSize: 35 * SCREEN_RATIO,
     color: ROOT.text_white,
-    letterSpacing: -4,
-    borderBottomColor: ROOT.text_white,
-    borderBottomWidth: 1,
     alignSelf: 'flex-start',
     paddingBottom: 6 * SCREEN_RATIO,
-    marginTop: 20 * SCREEN_RATIO
   },
 
   basicLook: {
     fontFamily: FONT.eliceBold,
     color: ROOT.primary,
     fontSize: 45 * SCREEN_RATIO,
-    lineHeight: 65 * SCREEN_RATIO,
+    lineHeight: 58 * SCREEN_RATIO,
     letterSpacing: -10,
-    marginTop: 12 * SCREEN_RATIO
+    marginTop: 12 * SCREEN_RATIO,
+    marginBottom: 12 * SCREEN_RATIO
   },
 
   btnContainer: {
@@ -67,10 +52,13 @@ const styles = StyleSheet.create({
 
   desc: {
     flexGrow: 1,
-    fontFamily: FONT.pretendardSemiBold,
+    flexDirection: 'row',
+    flexWrap: 'nowrap',
+    fontFamily: FONT.pretendardMed,
     fontSize: 30 * SCREEN_RATIO,
     color: ROOT.text_white,
-    width: '80%'
+    // width: '80%',
+    alignSelf: 'stretch'
   },
 
   robot: {

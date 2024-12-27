@@ -1,5 +1,6 @@
 const Resources = {
-  welcomeScreen: require('./welcome.png'),
+  // welcomeScreen: require('./welcome.png'),
+  welcomeBG: require('./welcome_bg.png'),
   freeGift: require('./free-gift.png'),
   homeMainFrame: require('./homeMainFrame.png'),
   sampleItem: require('./sampleItem.png'),

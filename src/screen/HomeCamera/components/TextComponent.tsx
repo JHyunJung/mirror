@@ -1,14 +1,17 @@
-import React, {useMemo} from 'react';
-import {StyleSheet, Text, View} from 'react-native';
-import {Translation} from '../../../types';
-import {FONT, ROOT, SCREEN_RATIO, SCREEN_WIDTH} from '../../../global';
+import React, { useMemo } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { Translation } from '../../../types';
+import { FONT, ROOT, SCREEN_RATIO, SCREEN_WIDTH } from '../../../global';
+import BaseImage from '../../../components/BaseImage';
+import GIFS from '../../../../assets/gif';
+import FastImage from 'react-native-fast-image';
 
 interface Props {
   trans: Translation;
   timeLeft: number;
 }
 
-const TextComponent: React.FC<Props> = ({trans, timeLeft}) => {
+const TextComponent: React.FC<Props> = ({ trans, timeLeft }) => {
   const guideTxt = useMemo(
     () => trans.homeCamera.detail.split('/'),
     [trans.homeCamera.detail]
@@ -21,36 +24,25 @@ const TextComponent: React.FC<Props> = ({trans, timeLeft}) => {
   if (timeLeft < 6 && timeLeft > 0) {
     return (
       <View style={styles.numberCont}>
-        <Text style={styles.step2}>{trans.homeCamera.step2}</Text>
-        <View style={styles.number}>
-          <Text style={styles.numberTxt}>{timeLeft}</Text>
-        </View>
+        <FastImage source={GIFS.countDown} style={styles.counting} resizeMode='contain' />
       </View>
     );
   }
 
   if (!timeLeft) {
-    return null;
+    return null
   }
 
   return (
     <View style={styles.container}>
       <View style={styles.root}>
-        <View style={styles.backDrop} />
-        <Text style={styles.guide}>{trans.homeCamera.guide}</Text>
         <Text style={styles.guideDesc}>
-          {guideTxt[0]}
-          <Text style={styles.guideGreen}>{guideTxt[1]}</Text>
-          {guideTxt[2]}
+          곧 촬영이 시작돼요!
         </Text>
         <Text style={styles.guideDesc}>
-          <Text style={styles.guideGreen}>{guideTxt[3]}</Text>
-          {guideTxt[4]}
+          <Text style={styles.guideGreen}>전신</Text>
+          이 보이도록 서주세요
         </Text>
-        <Text style={[styles.instruction, {marginTop: 25 * SCREEN_RATIO}]}>
-          {instruction[0]}
-        </Text>
-        <Text style={styles.instruction}>{instruction[1]}</Text>
       </View>
     </View>
   );
@@ -62,7 +54,7 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     height: '100%',
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.primary,
     // borderRadius: 20 * SCREEN_RATIO,
     borderWidth: 2 * SCREEN_RATIO,
     position: 'absolute',
@@ -105,7 +97,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.eliceBold,
     fontSize: 45 * SCREEN_RATIO,
     color: ROOT.text_white,
-    letterSpacing: -8,
+    letterSpacing: -15,
     marginTop: 15 * SCREEN_RATIO,
     lineHeight: 54 * SCREEN_RATIO
   },
@@ -158,5 +150,10 @@ const styles = StyleSheet.create({
     fontFamily: FONT.pretendardSemiBold,
     fontSize: 25 * SCREEN_RATIO,
     letterSpacing: -0.5
+  },
+
+  counting: {
+    width: 262 * SCREEN_RATIO,
+    height: 262 * SCREEN_RATIO,
   }
 });

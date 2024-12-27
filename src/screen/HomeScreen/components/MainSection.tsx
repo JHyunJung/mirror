@@ -1,11 +1,14 @@
-import React, {memo, useMemo} from 'react';
+import React, { memo, useMemo } from 'react';
 import {
   Image,
   ImageBackground,
+  StyleProp,
   StyleSheet,
   Text,
+  TextStyle,
   TouchableOpacity,
-  View
+  View,
+  ViewStyle
 } from 'react-native';
 import {
   ageOptions,
@@ -15,10 +18,10 @@ import {
   SCREEN_RATIO,
   SVGIcons
 } from '../../../global';
-import {GenderKey, ItemMainDataObj, Translation} from '../../../types';
+import { GenderKey, ItemMainDataObj, Translation } from '../../../types';
 import ItemList from './ItemList';
-import {APIGetWeatherByLatLngSuccessData} from '../../../api/types';
-import {getWeatherImgByMessage} from '../../../utils/common';
+import { APIGetWeatherByLatLngSuccessData } from '../../../api/types';
+import { getWeatherImgByMessage } from '../../../utils/common';
 
 interface Props {
   trans: Translation;
@@ -55,25 +58,29 @@ const MainSection: React.FC<Props> = ({
   );
 
   return (
-    <ImageBackground
+    <View
       style={styles.root}
-      source={Resources.homeMainFrame}
-      resizeMode="contain">
-      <TouchableOpacity style={styles.refreshBtn} onPress={resetState}>
-        <SVGIcons.RefreshButtonSVG style={styles.refreshSVG} />
-      </TouchableOpacity>
-      <View style={styles.msgCont}>
-        <Text style={styles.weatherTxt}>{msg},</Text>
-        <Image source={weatherImg} style={styles.icon} />
+    >
+      <View style={styles.header}>
+        <View>
+          <View style={styles.msgCont}>
+            <Text style={styles.weatherTxt}>{msg},</Text>
+            <Image source={weatherImg} style={styles.icon} />
+          </View>
+          <Text style={styles.recommendTxt}>
+            <Text style={styles.aiText}>AI</Text>
+            {trans.home.main.recommend}
+          </Text>
+        </View>
+        <TouchableOpacity style={styles.refreshBtn} onPress={resetState}>
+          <SVGIcons.RefreshButtonSVG style={styles.refreshSVG} />
+        </TouchableOpacity>
       </View>
-      <Text style={styles.recommendTxt}>
-        <Text style={styles.aiText}>AI</Text>
-        {trans.home.main.recommend}
-      </Text>
-      <GenderOptions trans={trans} gender={gender} setGender={setGender} />
+
+      <GenderOptions trans={trans} gender={gender} setGender={setGender} isLarge />
       <AgeOptions trans={trans} age={age} setAge={setAge} />
       <ItemList data={items} selectItem={selectItem} />
-    </ImageBackground>
+    </View>
   );
 };
 
@@ -84,17 +91,18 @@ interface GenderProps {
   setGender: React.Dispatch<React.SetStateAction<GenderKey>>;
   gender: GenderKey;
   isLarge?: boolean;
+  style?: StyleProp<ViewStyle>
 }
 
 export const GenderOptions: React.FC<GenderProps> = memo(
-  ({trans, gender, setGender, isLarge}) => {
+  ({ trans, gender, setGender, isLarge, style }) => {
     const genders = useMemo(
       () => Object.keys(trans.common.gender),
       [trans.common.gender]
     ) as Array<GenderKey>;
 
     return (
-      <View style={styles.pillButtonsCont}>
+      <View style={[styles.genButtonCont, style]}>
         {genders.map((item, idx) => (
           <PillButton
             key={item}
@@ -104,6 +112,7 @@ export const GenderOptions: React.FC<GenderProps> = memo(
             setValue={setGender}
             isLeft={idx < genders.length - 1}
             isLarge={isLarge}
+            textStyle={{ color: ROOT.black, fontFamily: FONT.pretendardSemiBold, fontSize: 30 * SCREEN_RATIO }}
           />
         ))}
       </View>
@@ -116,17 +125,19 @@ interface AgeProps {
   setAge: React.Dispatch<React.SetStateAction<number>>;
   age: number;
   isFullWidth?: boolean;
+  style?: StyleProp<ViewStyle>
 }
 
 type AgeOptionKey = keyof Translation['common']['age'];
 
 export const AgeOptions: React.FC<AgeProps> = memo(
-  ({trans, age, setAge, isFullWidth}) => {
+  ({ trans, age, setAge, isFullWidth, style }) => {
     return (
       <View
         style={[
           styles.pillButtonsCont,
-          isFullWidth && styles.pillBtn_fullWidth
+          isFullWidth && styles.pillBtn_fullWidth,
+          style
         ]}>
         {ageOptions.map((item, idx) => (
           <PillButton
@@ -150,12 +161,13 @@ interface PillBtnProps {
   text: string;
   isActive: boolean;
   setValue:
-    | React.Dispatch<React.SetStateAction<GenderKey>>
-    | React.Dispatch<React.SetStateAction<number>>;
+  | React.Dispatch<React.SetStateAction<GenderKey>>
+  | React.Dispatch<React.SetStateAction<number>>;
   isLeft: boolean;
   isSmall?: boolean;
   isLarge?: boolean;
   isFullWidth?: boolean;
+  textStyle?: StyleProp<TextStyle>
 }
 
 const PillButton: React.FC<PillBtnProps> = memo(
@@ -167,9 +179,11 @@ const PillButton: React.FC<PillBtnProps> = memo(
     isLeft,
     isSmall,
     isLarge,
-    isFullWidth
+    isFullWidth,
+    textStyle
   }) => {
     const onPress = () => setValue(value as any);
+    const isLargBtn = value == 50
 
     return (
       <TouchableOpacity
@@ -179,14 +193,16 @@ const PillButton: React.FC<PillBtnProps> = memo(
           isLeft && styles.pillCont__isLeft,
           isSmall && styles.pillSmall,
           isLarge && styles.is_Large,
-          isFullWidth && styles.full_width
+          isFullWidth && styles.full_width,
+          isLargBtn && { minWidth: 200 * SCREEN_RATIO }
         ]}
         onPress={onPress}>
         <Text
           style={[
             styles.pillTxt,
             isActive && styles.pillTxtActive,
-            isSmall && styles.pillSmallTxt
+            isSmall && styles.pillSmallTxt,
+            textStyle
           ]}>
           {text}
         </Text>
@@ -198,16 +214,20 @@ const PillButton: React.FC<PillBtnProps> = memo(
 const styles = StyleSheet.create({
   root: {
     marginTop: 30 * SCREEN_RATIO,
-    // borderWidth: 2 * SCREEN_RATIO,
-    // borderColor: ROOT.primary,
+    borderWidth: 2 * SCREEN_RATIO,
+    borderColor: ROOT.primary,
     borderRadius: 20 * SCREEN_RATIO,
     padding: 40 * SCREEN_RATIO,
     // width: 920 * SCREEN_RATIO,
-    height: 850 * SCREEN_RATIO
+  },
+
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   },
 
   refreshBtn: {
-    position: 'absolute',
+    // position: 'absolute',
     right: 0,
     top: 0,
     zIndex: 9999
@@ -231,7 +251,7 @@ const styles = StyleSheet.create({
     color: ROOT.text_white,
     lineHeight: 46 * SCREEN_RATIO,
     letterSpacing: -8,
-    marginBottom: 30 * SCREEN_RATIO
+    marginBottom: 50 * SCREEN_RATIO
   },
 
   aiText: {
@@ -241,11 +261,22 @@ const styles = StyleSheet.create({
 
   pillButtonsCont: {
     flexDirection: 'row',
-    marginBottom: 20 * SCREEN_RATIO
+    marginBottom: 40 * SCREEN_RATIO,
+    width: '100%',
+    justifyContent: 'space-between'
+  },
+
+  genButtonCont: {
+    flexDirection: 'row',
+    marginBottom: 40 * SCREEN_RATIO,
+    width: '100%',
+    backgroundColor: '#9B9B9C',
+    height: 70 * SCREEN_RATIO,
+    borderRadius: 70 * SCREEN_RATIO
   },
 
   pillBtn_fullWidth: {
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   },
 
   pillCont: {
@@ -254,7 +285,7 @@ const styles = StyleSheet.create({
     borderRadius: 48 * SCREEN_RATIO
   },
 
-  pillCont__isLeft: {marginRight: 16 * SCREEN_RATIO},
+  pillCont__isLeft: { marginRight: 0 * SCREEN_RATIO },
 
   pillContActive: {
     backgroundColor: ROOT.text_white
@@ -274,7 +305,8 @@ const styles = StyleSheet.create({
   },
 
   pillSmall: {
-    width: 140 * SCREEN_RATIO
+    width: 'auto',
+    paddingHorizontal: 40 * SCREEN_RATIO,
   },
 
   pillSmallTxt: {
@@ -286,13 +318,14 @@ const styles = StyleSheet.create({
     flex: 1,
     width: 'auto',
     alignItems: 'center',
-    height: 62 * SCREEN_RATIO,
-    justifyContent: 'center'
+    height: 70 * SCREEN_RATIO,
+    justifyContent: 'center',
+    borderWidth: 0,
   },
 
   full_width: {
-    width: 160 * SCREEN_RATIO,
-    height: 62 * SCREEN_RATIO,
+    width: 150 * SCREEN_RATIO,
+    height: 60 * SCREEN_RATIO,
     justifyContent: 'center'
   },
 
@@ -302,6 +335,6 @@ const styles = StyleSheet.create({
   },
 
   msgCont: {
-    flexDirection: 'row'
+    flexDirection: 'row',
   }
 });

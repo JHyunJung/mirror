@@ -68,8 +68,10 @@ export type Translation = {
   aiScanStep1: {
     step: string;
     select: string;
+    descAnalysis: string;
     description: string;
     btnText: string;
+    notice: string
   };
   homeCamera: {
     guide: string;

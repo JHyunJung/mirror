@@ -1,20 +1,22 @@
-import React, {useContext, useEffect, useMemo, useRef, useState} from 'react';
-import {ActivityIndicator, Alert, Image, Text, View} from 'react-native';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Alert, Image, Text, View } from 'react-native';
 import styles from './styles';
 import TextComponent from './components/TextComponent';
-import {AppContext} from '../../app/context/AppContext';
+import { AppContext } from '../../app/context/AppContext';
 import {
   AIScanResult,
   AppContextType,
   GenericRouteType,
   TaskStatusDataObj
 } from '../../types';
-import {ScenceKey} from '../../global';
-import {RouteProp} from '@react-navigation/native';
-import {ItemAPIController} from '../../api/item';
-import {Camera, CameraType} from 'react-native-camera-kit';
-import {Image as Compressor} from 'react-native-compressor';
-import RNPhotoManipulator, {FlipMode} from 'react-native-photo-manipulator';
+import { ScenceKey, SCREEN_RATIO } from '../../global';
+import { RouteProp } from '@react-navigation/native';
+import { ItemAPIController } from '../../api/item';
+import { Camera, CameraType } from 'react-native-camera-kit';
+import { Image as Compressor } from 'react-native-compressor';
+import RNPhotoManipulator, { FlipMode } from 'react-native-photo-manipulator';
+import FastImage from 'react-native-fast-image';
+import GIFS from '../../../assets/gif';
 
 interface ParamsObject {
   mirrorUserId: number;
@@ -29,24 +31,20 @@ interface Props {
   navigation: GenericRouteType['navigation'];
 }
 
-const HomeCamera: React.FC<Props> = ({navigation, route}) => {
-  const {trans, setBackDrop} = useContext<AppContextType>(AppContext);
+const HomeCamera: React.FC<Props> = ({ navigation, route }) => {
+  const { trans, setBackDrop } = useContext<AppContextType>(AppContext);
   const cameraRef = useRef<Camera>(null);
   const [photo, setPhoto] = useState<string | null>(null);
   const [taskId, setTaskId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [timeLeft, setTimeLeft] = useState(10);
-  const analyzeText = useMemo(
-    () => trans.homeCamera.analyzing.split('/'),
-    [trans.homeCamera.analyzing]
-  );
 
   useEffect(() => {
     setTimeLeft(10);
   }, []);
 
   const handleCapture = async () => {
-    const {uri} = await cameraRef.current.capture();
+    const { uri } = await cameraRef.current.capture();
     const flipped = await RNPhotoManipulator.flipImage(
       uri,
       FlipMode.Horizontal
@@ -93,21 +91,23 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
       });
       formData.append('mirrorUserId', route.params.mirrorUserId);
 
-      ItemAPIController.addItemTask(formData)
-        .then(res => {
-          if (res.success) {
-            const {taskId: id} = res.data as AIScanResult;
+      setTaskId(testTaskId)
 
-            setTaskId(id);
-            setBackDrop(false);
-          } else {
-            Alert.alert('ai scan failed');
-          }
-        })
-        .catch(err => {
-          console.log(err);
-          setPhoto(null);
-        });
+      // ItemAPIController.addItemTask(formData)
+      //   .then(res => {
+      //     if (res.success) {
+      //       const { taskId: id } = res.data as AIScanResult;
+
+      //       setTaskId(id);
+      //       setBackDrop(false);
+      //     } else {
+      //       Alert.alert('ai scan failed');
+      //     }
+      //   })
+      //   .catch(err => {
+      //     console.log(err);
+      //     setPhoto(null);
+      //   });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [photo]);
@@ -118,7 +118,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
         () =>
           ItemAPIController.getTaskStatus(taskId).then(res => {
             if (res?.success) {
-              const {status} = res.data as TaskStatusDataObj;
+              const { status } = res.data as TaskStatusDataObj;
 
               if (status === 'DONE') {
                 clearInterval(interval);
@@ -163,26 +163,26 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
 
   return (
     <View style={styles.root}>
-      {!timeLeft && (
+      {!timeLeft && isLoading && photo && (
         <View style={styles.timeOutCont}>
           <View style={styles.backDrop} />
           <View style={styles.analyzeCont}>
-            <Text style={styles.analyseTxt}>{analyzeText[0]}</Text>
-            <Text style={styles.analyseTxt}>{analyzeText[1]}</Text>
+            <Text style={styles.analyseTxt}>AI가 분석 중이에요!</Text>
+            <Text style={styles.analyseTxt}>잠시만 기다려주세요</Text>
           </View>
+          <FastImage source={GIFS.sandClock} style={{ width: 200 * SCREEN_RATIO, height: 200 * SCREEN_RATIO }} resizeMode='contain' />
         </View>
       )}
       <View style={[styles.cameraCont, isTimeout && styles.cameraTimeout]}>
-        {!isLoading && (
+        {/* {!isLoading && (
           <ActivityIndicator style={styles.spinner} size="large" />
-        )}
-        {photo && !timeLeft ? (
+        )} */}
+        {photo ? (
           <Image
             src={photo}
             style={styles.photo}
-            // borderRadius={20 * SCREEN_RATIO}
           />
-        ) : (
+        ) : (timeLeft < 6 &&
           <Camera
             ref={cameraRef}
             cameraType={CameraType.Front}
@@ -196,3 +196,6 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
 };
 
 export default HomeCamera;
+
+
+const testTaskId = 'e6a212ba-0463-44e8-9d9d-f60d1f600486';

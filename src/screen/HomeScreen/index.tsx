@@ -1,5 +1,5 @@
-import React, {useContext, useMemo, useState} from 'react';
-import {StyleSheet, Text, View} from 'react-native';
+import React, { useContext, useMemo, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import {
   ageOptions,
   backgroundGradColors,
@@ -9,8 +9,8 @@ import {
   SCREEN_RATIO,
   sentimentMapping
 } from '../../global';
-import {GenderKey, GenericRouteType} from '../../types/common';
-import {AppContext} from '../../app/context/AppContext';
+import { GenderKey, GenericRouteType } from '../../types/common';
+import { AppContext } from '../../app/context/AppContext';
 import {
   AppContextType,
   ItemContextType,
@@ -22,11 +22,11 @@ import StatisticSection from './components/StatisticSection';
 import MainSection from './components/MainSection';
 import BasePopupModal from '../../components/BasePopupModal';
 import MapModalContent from './components/MapModalContent';
-import {HomeStatisticSentiments} from '../../api/types';
-import {ItemContext} from '../../app/context/ItemContext';
-import {PermissionContext} from '../../app/context/PermissionContext';
-import {useQuery} from '@tanstack/react-query';
-import {ItemAPIController} from '../../api/item';
+import { HomeStatisticSentiments } from '../../api/types';
+import { ItemContext } from '../../app/context/ItemContext';
+import { PermissionContext } from '../../app/context/PermissionContext';
+import { useQuery } from '@tanstack/react-query';
+import { ItemAPIController } from '../../api/item';
 
 export type SentimentType = {
   name: string;
@@ -44,10 +44,10 @@ export type SentimentData = {
 
 export type SentimentKeys = keyof typeof sentimentMapping;
 
-const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
-  const {trans} = useContext<AppContextType>(AppContext);
-  const {statistic} = useContext<ItemContextType>(ItemContext);
-  const {weather} = useContext<PermissionContextType>(PermissionContext);
+const HomeScreen: React.FC<GenericRouteType> = ({ navigation }) => {
+  const { trans } = useContext<AppContextType>(AppContext);
+  const { statistic } = useContext<ItemContextType>(ItemContext);
+  const { weather } = useContext<PermissionContextType>(PermissionContext);
   const [gender, setGender] = useState<GenderKey>('female');
   const [age, setAge] = useState(ageOptions[0]);
   const [mapModal, setMapModal] = useState(false);
@@ -61,7 +61,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
     return Object.entries(
       statistic.sentiments as Partial<HomeStatisticSentiments>
     ).reduce((acc: Array<SentimentType>, [key, value]) => {
-      acc.push({name: key, count: value});
+      acc.push({ name: key, count: value });
 
       return acc;
     }, []);
@@ -104,7 +104,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
       weather?.weather?.msg
     );
 
-  const {data: itemData} = useQuery({
+  const { data: itemData } = useQuery({
     queryKey: ['main-item-data', age, gender, weather?.weather?.msg],
     queryFn: getItemData,
     enabled: weather ? true : false
@@ -140,13 +140,6 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
           resetState={resetState}
           items={itemData?.data as ItemMainDataObj[]}
         />
-        <View style={styles.button}>
-          {trans.home.bottomButton.split('/').map(txt => (
-            <Text key={txt} style={styles.btnTxt}>
-              {txt}
-            </Text>
-          ))}
-        </View>
       </GradientBackgroundWrapper>
       <BasePopupModal isVisible={mapModal} setVisible={setMapModal}>
         <MapModalContent

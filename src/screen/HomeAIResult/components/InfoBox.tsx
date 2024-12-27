@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 /* eslint-disable react-native/no-color-literals */
-import React, {useContext, useState} from 'react';
+import React, { useContext, useState } from 'react';
 import {
   LayoutChangeEvent,
   StyleSheet,
@@ -14,12 +14,12 @@ import {
   ItemContextType,
   ItemRecommendObj
 } from '../../../types';
-import {FONT, ROOT, SCREEN_RATIO, sentimentMapping} from '../../../global';
+import { FONT, ROOT, SCREEN_RATIO, sentimentMapping } from '../../../global';
 import BasePopupModal from '../../../components/BasePopupModal';
 import PopupRecommendContent from './PopupRecommendContent';
-import {ItemContext} from '../../../app/context/ItemContext';
-import {AppContext} from '../../../app/context/AppContext';
-import {SentimentKeys} from '../../HomeScreen';
+import { ItemContext } from '../../../app/context/ItemContext';
+import { AppContext } from '../../../app/context/AppContext';
+import { SentimentKeys } from '../../HomeScreen';
 
 interface Props {
   data?: AIScanObjectDetails;
@@ -57,10 +57,10 @@ const InfoBox: React.FC<Props> = ({
   setHeight,
   name
 }) => {
-  const {trans} = useContext<AppContextType>(AppContext);
+  const { trans } = useContext<AppContextType>(AppContext);
   const [modal, setModal] = useState(false);
   const [selected, setSelected] = useState<ItemRecommendObj | null>(null);
-  const {itemRecommend} = useContext<ItemContextType>(ItemContext);
+  const { itemRecommend } = useContext<ItemContextType>(ItemContext);
 
   if (!coordinate) {
     return null;
@@ -97,7 +97,7 @@ const InfoBox: React.FC<Props> = ({
   const onLayout = (e: LayoutChangeEvent) => {
     const {
       nativeEvent: {
-        layout: {height}
+        layout: { height }
       }
     } = e;
 
@@ -106,8 +106,8 @@ const InfoBox: React.FC<Props> = ({
     }
   };
 
-  const {numeric} = data;
-  const {left, top, width, right, isLeft, gap, lineTop} = coordinate;
+  const { numeric } = data;
+  const { left, top, width, right, isLeft, gap, lineTop } = coordinate;
 
   return (
     <>
@@ -133,27 +133,28 @@ const InfoBox: React.FC<Props> = ({
             isLeft && {
               right: -gap - 6
             },
-            {top: lineTop}
+            { top: lineTop }
           ]}>
           {!isLeft && <View style={[{}, styles.dot]} />}
-          <View style={[{left: !isLeft ? -2 : 2}, styles.line, {width: gap}]} />
+          <View style={[{ left: !isLeft ? -2 : 2 }, styles.line, { width: gap }]} />
           {isLeft && <View style={[{}, styles.dot]} />}
         </View>
         <Text style={styles.segment}>
           {
             sentimentMapping[
-              (sentiment?.value.toUpperCase() || 'CLASSIC') as SentimentKeys
+            (sentiment?.value.toUpperCase() || 'CLASSIC') as SentimentKeys
             ]
           }
         </Text>
-        <View style={[styles.detailCont, {width: width - 4}]}>
+        <View style={[styles.detailCont, { width: width - 4 }]}>
           <Text style={styles.percentage}>{sentiment?.percentage}%</Text>
-          <Text style={styles.category}>- {name} -</Text>
+          <Text style={styles.category}>{name}</Text>
           <TouchableOpacity style={styles.button} onPress={onPress}>
-            <Text style={styles.btnText}>아이템 추천</Text>
+            <Text style={styles.btnText}>아이템 추천 {'>'}</Text>
           </TouchableOpacity>
         </View>
-        <View style={[styles.hashCont, {width: width - 4}]}>
+        <View style={{ width: '80%', height: 2 * SCREEN_RATIO, backgroundColor: ROOT.text_white }} />
+        <View style={[styles.hashCont, { width: width - 4 }]}>
           {Object.values(numeric.korean).map(txt => (
             <Text key={txt} style={styles.attribute}>
               # {txt}
@@ -189,8 +190,8 @@ const styles = StyleSheet.create({
     backgroundColor: ROOT.primary,
     width: '100%',
     textAlign: 'center',
-    fontFamily: FONT.timelessBold,
-    fontSize: 30 * SCREEN_RATIO,
+    fontFamily: FONT.pretendardBold,
+    fontSize: 32 * SCREEN_RATIO,
     color: ROOT.black,
     lineHeight: 35 * SCREEN_RATIO,
     paddingVertical: 15 * SCREEN_RATIO,
@@ -204,8 +205,6 @@ const styles = StyleSheet.create({
     paddingTop: 15 * SCREEN_RATIO,
     paddingBottom: 30 * SCREEN_RATIO,
     alignItems: 'center',
-    borderBottomWidth: 2 * SCREEN_RATIO,
-    borderBottomColor: ROOT.warm_grey,
     zIndex: 99
   },
 
@@ -223,8 +222,8 @@ const styles = StyleSheet.create({
 
   percentage: {
     color: ROOT.text_white,
-    fontFamily: FONT.timelessBold,
-    fontSize: 40 * SCREEN_RATIO,
+    fontFamily: FONT.eliceBold,
+    fontSize: 45 * SCREEN_RATIO,
     lineHeight: 46 * SCREEN_RATIO,
     textTransform: 'capitalize'
   },
@@ -240,8 +239,9 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: ROOT.primary,
     width: '90%',
-    borderRadius: 55 * SCREEN_RATIO,
-    marginTop: 20 * SCREEN_RATIO
+    borderRadius: 12 * SCREEN_RATIO,
+    marginTop: 20 * SCREEN_RATIO,
+    minHeight: 55 * SCREEN_RATIO
   },
 
   btnText: {
@@ -259,9 +259,8 @@ const styles = StyleSheet.create({
     textAlign: 'left',
     color: ROOT.text_white,
     fontFamily: FONT.pretendardReg,
-    fontSize: 25 * SCREEN_RATIO,
-    lineHeight: 32 * SCREEN_RATIO,
-    marginBottom: 15 * SCREEN_RATIO,
+    fontSize: 28 * SCREEN_RATIO,
+    lineHeight: 42 * SCREEN_RATIO,
     flexWrap: 'wrap'
   },
 

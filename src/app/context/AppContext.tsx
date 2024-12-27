@@ -2,7 +2,9 @@ import React, {useLayoutEffect, useState} from 'react';
 import {lang} from '../../../assets/lang';
 import {PopupModalContentName} from '../../types';
 import {isValidToken} from '../../utils/auth';
-import {ScenceKey} from '../../global';
+import {ScenceKey, 
+  // secureStorage
+} from '../../global';
 // import {secureRemoveAValue, removeLocalDataAll} from '../../utils/data';
 
 const AppContext = React.createContext<any>(null);

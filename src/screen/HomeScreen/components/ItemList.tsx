@@ -1,4 +1,4 @@
-import React, {useCallback} from 'react';
+import React, { useCallback } from 'react';
 import {
   ActivityIndicator,
   Image,
@@ -8,9 +8,9 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
-import {FONT, ROOT, SCREEN_RATIO} from '../../../global';
-import {ItemMainDataObj} from '../../../types';
-import {FlatList} from 'react-native-gesture-handler';
+import { FONT, ROOT, SCREEN_RATIO } from '../../../global';
+import { ItemMainDataObj } from '../../../types';
+import { FlatList } from 'react-native-gesture-handler';
 import BaseImage from '../../../components/BaseImage';
 
 interface Props {
@@ -18,17 +18,17 @@ interface Props {
   selectItem: (item: any) => void;
 }
 
-const ItemList: React.FC<Props> = ({data, selectItem}) => {
+const ItemList: React.FC<Props> = ({ data, selectItem }) => {
   const renderItem = useCallback(
     (obj: ListRenderItemInfo<ItemMainDataObj>) => {
-      const {item} = obj;
+      const { item } = obj;
       return <ListItem item={item} selectItem={selectItem} />;
     },
     [selectItem]
   );
 
   if (!data) {
-    return <ActivityIndicator style={styles.spinner} />;
+    return <View style={styles.root}><ActivityIndicator style={styles.spinner} size='large' /></View>;
   }
 
   return (
@@ -50,7 +50,8 @@ export default ItemList;
 const styles = StyleSheet.create({
   root: {
     flexGrow: 1,
-    marginTop: 10 * SCREEN_RATIO
+    marginTop: 10 * SCREEN_RATIO,
+    minHeight: 451 * SCREEN_RATIO,
   },
 
   list: {
@@ -111,8 +112,8 @@ interface ListItemProps {
   selectItem?: (item: any) => void;
 }
 
-export const ListItem: React.FC<ListItemProps> = ({item, selectItem}) => {
-  const {thumbnail, supplierName, coupon, normalPrice, title} = item;
+export const ListItem: React.FC<ListItemProps> = ({ item, selectItem }) => {
+  const { thumbnail, supplierName, coupon, normalPrice, title } = item;
 
   const onPress = () => selectItem && selectItem(item);
 

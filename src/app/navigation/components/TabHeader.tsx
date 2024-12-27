@@ -1,6 +1,6 @@
-import React, {useContext, useMemo} from 'react';
-import {MaterialTopTabBarProps} from '@react-navigation/material-top-tabs';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import React, { useContext, useMemo } from 'react';
+import { MaterialTopTabBarProps } from '@react-navigation/material-top-tabs';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import {
   FONT,
   ROOT,
@@ -8,16 +8,16 @@ import {
   SCREEN_RATIO,
   SCREEN_WIDTH
 } from '../../../global';
-import {AppContextType} from '../../../types';
-import {AppContext} from '../../context/AppContext';
+import { AppContextType } from '../../../types';
+import { AppContext } from '../../context/AppContext';
 
 interface Props {
   navigation: MaterialTopTabBarProps['navigation'];
   state: MaterialTopTabBarProps['state'];
 }
 
-const TabHeader: React.FC<Props> = ({state, navigation}) => {
-  const {trans, showQRButton, setShowQRButton, backdrop} =
+const TabHeader: React.FC<Props> = ({ state, navigation }) => {
+  const { trans, showQRButton, setShowQRButton, backdrop } =
     useContext<AppContextType>(AppContext);
 
   const downloadQR = () => {
@@ -64,11 +64,6 @@ const TabHeader: React.FC<Props> = ({state, navigation}) => {
             </Text>
           </TouchableOpacity>
         </View>
-        {showQRButton && (
-          <TouchableOpacity style={styles.giftBtn} onPress={downloadQR}>
-            <Text style={styles.giftText}>{trans.home.freeGift}</Text>
-          </TouchableOpacity>
-        )}
       </View>
     </View>
   );
@@ -84,7 +79,7 @@ const styles = StyleSheet.create({
   container: {
     marginHorizontal: 80 * SCREEN_RATIO,
     paddingTop: 80 * SCREEN_RATIO,
-    marginBottom: 40 * SCREEN_RATIO,
+    marginBottom: 37 * SCREEN_RATIO,
     borderBottomColor: ROOT.warm_grey,
     borderBottomWidth: 3 * SCREEN_RATIO,
     flexDirection: 'row',
