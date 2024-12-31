@@ -66,6 +66,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
     }, []);
   }, [statistic]);
 
+  // Active Sentiment
   const activeSent = useMemo(() => {
     if (!dataList) {
       return {
@@ -95,6 +96,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
     setGender('female');
   };
 
+  // API get item data
   const getItemData = async () =>
     await ItemAPIController.getMainItems(
       age,
@@ -103,6 +105,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
       weather?.weather?.msg
     );
 
+  // Get data item data by weather age & gender
   const {data: itemData} = useQuery({
     queryKey: ['main-item-data', age, gender, weather?.weather?.msg],
     queryFn: getItemData,

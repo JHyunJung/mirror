@@ -43,6 +43,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
     setTimeLeft(10);
   }, []);
 
+  // Handle Capture image from front Camera
   const handleCapture = async () => {
     const {uri} = await cameraRef.current.capture();
     const flipped = await RNPhotoManipulator.flipImage(
@@ -177,6 +178,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
       )}
       <View style={[styles.cameraCont, isTimeout && styles.cameraTimeout]}>
         {photo && <Image src={photo} style={styles.photo} />}
+        {/* Render Camera when no image capture */}
         {!photo && (
           <Camera
             ref={cameraRef}

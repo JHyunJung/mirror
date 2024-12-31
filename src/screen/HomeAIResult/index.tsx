@@ -65,17 +65,10 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
 
   const {aiScanResult, taskId, userId} = route.params;
 
-  // const getAnalyzeData = async () =>
-  //   await ItemAPIController.getTaskDetail(route.params.aiScanResult.taskId);
-
-  // const {data} = useQuery({
-  //   queryKey: ['ai-scan-result', route.params?.aiScanResult?.taskId],
-  //   queryFn: getAnalyzeData
-  // });
-
   const getAnalyzeData = async () =>
     await ItemAPIController.getTaskDetail(route.params.taskId);
 
+  // Handle async get ai scan result by task Id
   const {data} = useQuery({
     queryKey: ['ai-scan-result', route.params?.taskId],
     queryFn: getAnalyzeData,
@@ -112,6 +105,7 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [taskId]);
 
+  // Go to enter phone number screen
   const handleShare = () =>
     navigation.navigate(ScenceKey.HomeShareOne, {userId, taskId});
   const handleGoBack = () => navigation.navigate(ScenceKey.HomeAIScan);
