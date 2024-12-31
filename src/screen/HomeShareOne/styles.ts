@@ -33,14 +33,20 @@ const styles = StyleSheet.create({
     paddingVertical: 11 * SCREEN_RATIO
   },
 
+  whiteTxt: {
+    fontFamily: FONT.eliceBold,
+    color: ROOT.text_white,
+    fontSize: 45 * SCREEN_RATIO,
+    lineHeight: 65 * SCREEN_RATIO,
+    letterSpacing: -12
+  },
+
   selectTxt: {
     fontFamily: FONT.eliceBold,
     color: ROOT.primary,
     fontSize: 45 * SCREEN_RATIO,
     lineHeight: 65 * SCREEN_RATIO,
-    letterSpacing: -8,
-    marginTop: 30 * SCREEN_RATIO,
-    marginBottom: 25 * SCREEN_RATIO
+    letterSpacing: -12
   },
 
   selectTxtWhite: {
@@ -55,20 +61,23 @@ const styles = StyleSheet.create({
   },
 
   inputCont: {
-    flexDirection: 'row',
-    height: 115 * SCREEN_RATIO,
     marginTop: 60 * SCREEN_RATIO,
-    borderBottomColor: ROOT.warm_grey,
-    borderBottomWidth: 2 * SCREEN_RATIO,
-    alignItems: 'flex-end'
+    justifyContent: 'space-between',
+    gap: 54 * SCREEN_RATIO,
+    alignItems: 'center'
+
+    // alignItems: 'flex-end'
   },
 
   input: {
-    flexGrow: 1,
     fontFamily: FONT.pretendardReg,
     fontSize: 40 * SCREEN_RATIO,
-    lineHeight: 56 * SCREEN_RATIO,
-    color: ROOT.text_white
+    color: ROOT.text_white,
+    borderBottomColor: ROOT.text_white,
+    borderBottomWidth: 2 * SCREEN_RATIO,
+    height: 108 * SCREEN_RATIO,
+    width: 545 * SCREEN_RATIO,
+    textAlign: 'center'
   },
 
   sentBtn: {
@@ -77,7 +86,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 68 * SCREEN_RATIO,
-    marginBottom: 22 * SCREEN_RATIO
+    width: 545 * SCREEN_RATIO,
+    height: 80 * SCREEN_RATIO
+    // marginBottom: 22 * SCREEN_RATIO
   },
 
   sendTxt: {

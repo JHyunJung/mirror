@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {
   ActivityIndicator,
   ImageBackground,
@@ -10,9 +10,9 @@ import {
   AIAnalyseResult,
   Translation
 } from '../../../types';
-import { ROOT, SCREEN_RATIO, SCREEN_WIDTH } from '../../../global';
-import { Canvas, Group, Mask, RoundedRect } from '@shopify/react-native-skia';
-import InfoBox, { INFO_BOX_MAX_WIDTH, INFO_BOX_MIN_WIDTH } from './InfoBox';
+import {ROOT, SCREEN_RATIO, SCREEN_WIDTH} from '../../../global';
+import {Canvas, Group, Mask, RoundedRect} from '@shopify/react-native-skia';
+import InfoBox, {INFO_BOX_MAX_WIDTH, INFO_BOX_MIN_WIDTH} from './InfoBox';
 import {
   getObjKeyMaxValueAndSum,
   objectKeyValueInverter
@@ -31,9 +31,8 @@ interface Props {
   imgUrl: string;
   trans: Translation;
   widthGap: number;
-  setIsLoading: React.Dispatch<React.SetStateAction<boolean>>
-  isLoading: boolean
-
+  setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
+  isLoading: boolean;
 }
 
 const ADJUST_RATIO_HEIGHT = 1;
@@ -52,7 +51,7 @@ const ImageAnalytic: React.FC<Props> = ({
   isLoading,
   setIsLoading
 }) => {
-  const { width, height } = measure;
+  const {width, height} = measure;
   const [btmBoxHeight, setBtmBoxHeight] = useState(0);
 
   const outfitObject = useMemo(() => {
@@ -61,7 +60,7 @@ const ImageAnalytic: React.FC<Props> = ({
     }
 
     const {
-      predict: { objects }
+      predict: {objects}
     } = data;
 
     let outfit: any = {};
@@ -144,7 +143,7 @@ const ImageAnalytic: React.FC<Props> = ({
 
     return Object.entries(partSentiment).reduce(
       (acc: Record<string, unknown>, [key, value]: any) => {
-        const { max, sum } = getObjKeyMaxValueAndSum(value);
+        const {max, sum} = getObjKeyMaxValueAndSum(value);
 
         if (key === 'bottomName' || key === 'topName') {
           acc[key] = value;
@@ -163,11 +162,12 @@ const ImageAnalytic: React.FC<Props> = ({
 
   useEffect(() => {
     setTimeout(() => setIsLoading(false), 1000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const topMeasurement = useMemo(() => {
     if (outfitObject?.top) {
-      const { object_detection } = outfitObject.top as AIScanObjectDetails;
+      const {object_detection} = outfitObject.top as AIScanObjectDetails;
 
       return {
         x: object_detection[0] * imageRatio.width * ADJUST_RATIO_HEIGHT,
@@ -180,7 +180,7 @@ const ImageAnalytic: React.FC<Props> = ({
 
   const bottomMeasurement = useMemo(() => {
     if (outfitObject?.bottom && imageRatio) {
-      const { object_detection } = outfitObject?.bottom as AIScanObjectDetails;
+      const {object_detection} = outfitObject?.bottom as AIScanObjectDetails;
 
       return {
         x: object_detection[0] * imageRatio.width * ADJUST_RATIO_HEIGHT,
@@ -197,7 +197,7 @@ const ImageAnalytic: React.FC<Props> = ({
       return;
     }
 
-    const { x, y, width: topWidth } = topMeasurement;
+    const {x, y, width: topWidth} = topMeasurement;
     const left = x;
     const right = width - x - topWidth;
 
@@ -209,8 +209,8 @@ const ImageAnalytic: React.FC<Props> = ({
         boxWidth > INFO_BOX_MAX_WIDTH
           ? INFO_BOX_MAX_WIDTH
           : boxWidth < INFO_BOX_MIN_WIDTH
-            ? INFO_BOX_MIN_WIDTH
-            : boxWidth;
+          ? INFO_BOX_MIN_WIDTH
+          : boxWidth;
       const boxLeft = left - adjustedWidth - 20 * SCREEN_RATIO;
       lineTop = y - 50;
 
@@ -231,8 +231,8 @@ const ImageAnalytic: React.FC<Props> = ({
         boxWidth > INFO_BOX_MAX_WIDTH
           ? INFO_BOX_MAX_WIDTH
           : boxWidth < INFO_BOX_MIN_WIDTH
-            ? INFO_BOX_MIN_WIDTH
-            : boxWidth;
+          ? INFO_BOX_MIN_WIDTH
+          : boxWidth;
 
       // Right hand side
       return {
@@ -251,20 +251,20 @@ const ImageAnalytic: React.FC<Props> = ({
       return;
     }
 
-    const { x, y, width: bottomWidth, height: bottomHeight } = bottomMeasurement;
+    const {x, y, width: bottomWidth, height: bottomHeight} = bottomMeasurement;
     let left = x;
     let right = width - x - bottomWidth;
     const isShort = height - y - MIN_GAP > btmBoxHeight;
     const bottomRight = width - x - bottomWidth;
 
     if (topInfoBox && topMeasurement) {
-      const { isLeft } = topInfoBox;
+      const {isLeft} = topInfoBox;
 
       const isOverlapsed = topMeasurement.y + topMeasurement.height > y;
       const isTallEnough =
         height -
-        (isOverlapsed ? topMeasurement.y + topMeasurement.height : y) +
-        20 >
+          (isOverlapsed ? topMeasurement.y + topMeasurement.height : y) +
+          20 >
         btmBoxHeight;
 
       if (isLeft) {
@@ -283,8 +283,8 @@ const ImageAnalytic: React.FC<Props> = ({
             ? x + bottomWidth + 20 * SCREEN_RATIO
             : left
           : isTopBigger
-            ? left
-            : x + bottomWidth + 20 * SCREEN_RATIO;
+          ? left
+          : x + bottomWidth + 20 * SCREEN_RATIO;
 
         const boxTop = isTallEnough
           ? isOverlapsed
@@ -328,18 +328,18 @@ const ImageAnalytic: React.FC<Props> = ({
               : width - bottomMeasurement.x + 10
             : bottomRight + bottomWidth + 20 * SCREEN_RATIO
           : (isTopBigger
-            ? width - topMeasurement.x
-            : width - bottomMeasurement.x) +
-          5 * SCREEN_RATIO; // Info box right position
+              ? width - topMeasurement.x
+              : width - bottomMeasurement.x) +
+            5 * SCREEN_RATIO; // Info box right position
         const gap = isTopBigger ? boxRight - bottomWidth - right : MIN_GAP;
         const lineTop =
           topMeasurement.y + topMeasurement.height - boxTop + 30 * SCREEN_RATIO;
 
         if (
           INFO_BOX_MIN_WIDTH / SCREEN_RATIO >
-          (SCREEN_WIDTH - width) / 2 +
-          (isOverlapsed ? topMeasurement.x : bottomMeasurement.x) /
-          SCREEN_RATIO &&
+            (SCREEN_WIDTH - width) / 2 +
+              (isOverlapsed ? topMeasurement.x : bottomMeasurement.x) /
+                SCREEN_RATIO &&
           !isTallEnough
         ) {
           return null;
@@ -404,7 +404,7 @@ const ImageAnalytic: React.FC<Props> = ({
     <View style={styles.root}>
       <ImageBackground
         style={styles.background}
-        source={{ uri: imgUrl }}
+        source={{uri: imgUrl}}
         resizeMethod="resize"
         resizeMode="contain"
         borderRadius={10 * SCREEN_RATIO}>

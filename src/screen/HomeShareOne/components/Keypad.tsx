@@ -13,7 +13,7 @@ const Keypad: React.FC<Props> = ({onPress}) => {
     if (key === 'back') {
       return (
         <TouchableOpacity style={styles.key} key={key} onPress={handlePress}>
-          <SVGIcons.ArrowLeft width={18} />
+          <SVGIcons.ArrowLeft width={40} />
         </TouchableOpacity>
       );
     }
@@ -43,18 +43,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    marginTop: 60 * SCREEN_RATIO
+    marginTop: 60 * SCREEN_RATIO,
+    maxWidth: 710 * SCREEN_RATIO,
+    gap: 20 * SCREEN_RATIO,
+    alignSelf: 'center'
   },
 
   key: {
-    width: '15%',
     borderWidth: 2 * SCREEN_RATIO,
     borderColor: ROOT.text_white,
     justifyContent: 'center',
     alignItems: 'center',
-    minHeight: 115 * SCREEN_RATIO,
-    borderRadius: 10 * SCREEN_RATIO,
-    marginBottom: 20 * SCREEN_RATIO
+    height: 100 * SCREEN_RATIO,
+    width: 100 * SCREEN_RATIO,
+    borderRadius: 10 * SCREEN_RATIO
   },
 
   text: {
@@ -78,11 +80,11 @@ const keys = [
   '3',
   '4',
   '5',
-  'back',
+  'delete',
   '6',
   '7',
   '8',
   '9',
   '0',
-  'delete'
+  'back'
 ];

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useMemo, useState } from 'react';
+import React, {useContext, useEffect, useMemo, useState} from 'react';
 import {
   backgroundGradColors,
   Resources,
@@ -13,21 +13,25 @@ import {
   GenericRouteType,
   ItemContextType
 } from '../../types';
-import { AppContext } from '../../app/context/AppContext';
+import {AppContext} from '../../app/context/AppContext';
 import styles from './styles';
-import { Image, LayoutChangeEvent, Text, View } from 'react-native';
-import { RouteProp } from '@react-navigation/native';
-import { ItemAPIController } from '../../api/item';
+import {Image, LayoutChangeEvent, Text, View} from 'react-native';
+import {RouteProp} from '@react-navigation/native';
+import {ItemAPIController} from '../../api/item';
 import BasePillButton from '../../components/BasePillButton';
 import ImageAnalytic from './components/ImageAnalytic';
-import { ItemContext } from '../../app/context/ItemContext';
-import { ItemRecommendData } from '../../api/types';
+import {ItemContext} from '../../app/context/ItemContext';
+import {ItemRecommendData} from '../../api/types';
 import BaseImage from '../../components/BaseImage';
-import { useQuery } from '@tanstack/react-query';
+import {useQuery} from '@tanstack/react-query';
 import FastImage from 'react-native-fast-image';
 import GIFS from '../../../assets/gif';
 import AnimatedText from '../../components/AnimatedText';
-import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring
+} from 'react-native-reanimated';
 
 interface ParamsObject {
   aiScanResult: AIAnalyseResult;
@@ -44,22 +48,22 @@ interface Props {
   navigation: GenericRouteType['navigation'];
 }
 
-const HomeAIResult: React.FC<Props> = ({ navigation, route }) => {
-  const { trans } = useContext<AppContextType>(AppContext);
-  const [measure, setMeasure] = useState<{ width: number; height: number }>({
+const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
+  const {trans} = useContext<AppContextType>(AppContext);
+  const [measure, setMeasure] = useState<{width: number; height: number}>({
     width: 0,
     height: 0
   });
-  const { setItemRecommend } = useContext<ItemContextType>(ItemContext);
-  const [imgSize, setImgSize] = useState<{ width: number; height: number }>({
+  const {setItemRecommend} = useContext<ItemContextType>(ItemContext);
+  const [imgSize, setImgSize] = useState<{width: number; height: number}>({
     width: 0,
     height: 0
   });
 
-  const [isLoading, setIsLoading] = useState(true)
-  const contOpacity = useSharedValue(0)
+  const [isLoading, setIsLoading] = useState(true);
+  const contOpacity = useSharedValue(0);
 
-  const { aiScanResult, taskId, userId } = route.params;
+  const {aiScanResult, taskId, userId} = route.params;
 
   // const getAnalyzeData = async () =>
   //   await ItemAPIController.getTaskDetail(route.params.aiScanResult.taskId);
@@ -72,7 +76,7 @@ const HomeAIResult: React.FC<Props> = ({ navigation, route }) => {
   const getAnalyzeData = async () =>
     await ItemAPIController.getTaskDetail(route.params.taskId);
 
-  const { data } = useQuery({
+  const {data} = useQuery({
     queryKey: ['ai-scan-result', route.params?.taskId],
     queryFn: getAnalyzeData,
     enabled: Boolean(
@@ -86,7 +90,7 @@ const HomeAIResult: React.FC<Props> = ({ navigation, route }) => {
         // 'https://storage.googleapis.com/closet-proto/MAIN_ITEM/240828062329716d7706-56cc-4bb0-be32-23723a868b25.jpg',
         aiScanResult.thumbnail,
         (w: number, h: number) => {
-          setImgSize({ width: w, height: h });
+          setImgSize({width: w, height: h});
         },
         err => console.log('failed to get img size', err)
       );
@@ -109,17 +113,17 @@ const HomeAIResult: React.FC<Props> = ({ navigation, route }) => {
   }, [taskId]);
 
   const handleShare = () =>
-    navigation.navigate(ScenceKey.HomeShareOne, { userId, taskId });
+    navigation.navigate(ScenceKey.HomeShareOne, {userId, taskId});
   const handleGoBack = () => navigation.navigate(ScenceKey.HomeAIScan);
   const onLayout = (e: LayoutChangeEvent) => {
     const {
       nativeEvent: {
-        layout: { height, width }
+        layout: {height, width}
       }
     } = e;
 
     if (height && width) {
-      setMeasure({ height, width });
+      setMeasure({height, width});
     }
   };
 
@@ -138,21 +142,26 @@ const HomeAIResult: React.FC<Props> = ({ navigation, route }) => {
     return {
       opacity: withSpring(contOpacity.value, {
         duration: 2000,
-        stiffness: 100,
-      }),
-    }
-
-  }, [contOpacity.value])
+        stiffness: 100
+      })
+    };
+  }, [contOpacity.value]);
 
   return (
     <GradientBackgroundWrapper
       styles={styles.root}
       colors={backgroundGradColors}>
-      <Text style={styles.yourStyle}>✨ AI 분석 중</Text>
-      {isLoading ? <View>
-        <FastImage source={GIFS.loading} style={{ width: 155 * SCREEN_RATIO, height: 112 * SCREEN_RATIO }} resizeMode='contain' />
-      </View> : null}
-      <View style={[styles.container, { opacity: isLoading ? 0 : 1 }]}>
+      <Text style={styles.yourStyle}>✨ AI 분석 완료!</Text>
+      {isLoading ? (
+        <View>
+          <FastImage
+            source={GIFS.loading}
+            style={{width: 155 * SCREEN_RATIO, height: 112 * SCREEN_RATIO}}
+            resizeMode="contain"
+          />
+        </View>
+      ) : null}
+      <View style={[styles.container, {opacity: isLoading ? 0 : 1}]}>
         <Text style={styles.basicLook}>
           {aiScanResult.predict?.look_title ||
             (data?.data as AIAnalyseResult)?.predict?.look_title}
@@ -164,9 +173,13 @@ const HomeAIResult: React.FC<Props> = ({ navigation, route }) => {
             isLocal
             noBorder
           />
-          <AnimatedText description={aiScanResult.description} style={styles.desc} onComplete={() => {
-            contOpacity.value = 1
-          }} />
+          <AnimatedText
+            description={aiScanResult.description}
+            style={styles.desc}
+            onComplete={() => {
+              contOpacity.value = 1;
+            }}
+          />
           {/* <Text style={styles.desc}>{aiScanResult.description}</Text> */}
         </View>
         <View style={styles.btnContainer}>

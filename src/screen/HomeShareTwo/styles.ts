@@ -38,7 +38,8 @@ const styles = StyleSheet.create({
     fontFamily: FONT.pretendardReg,
     fontSize: 25 * SCREEN_RATIO,
     lineHeight: 34 * SCREEN_RATIO,
-    color: ROOT.text_white
+    color: ROOT.text_white,
+    textAlign: 'center'
   },
 
   browseBtn: {
@@ -75,16 +76,14 @@ const styles = StyleSheet.create({
   },
 
   infoCont: {
-    flexDirection: 'row',
-    gap: 87 * SCREEN_RATIO,
-    alignItems: 'flex-end'
+    alignItems: 'flex-start'
   },
 
   barCodeCont: {
-    marginTop: 70 * SCREEN_RATIO,
+    marginTop: 52 * SCREEN_RATIO,
     backgroundColor: ROOT.dark_grey,
     borderRadius: 20 * SCREEN_RATIO,
-    paddingTop: 34 * SCREEN_RATIO,
+    paddingTop: 50 * SCREEN_RATIO,
     paddingBottom: 50 * SCREEN_RATIO,
     alignItems: 'center',
     paddingHorizontal: 164 * SCREEN_RATIO

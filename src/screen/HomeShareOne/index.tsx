@@ -1,10 +1,9 @@
 import React, {useCallback, useContext, useMemo, useState} from 'react';
 import {Text, TextInput, TouchableOpacity, View} from 'react-native';
 import styles from './styles';
-import {ROOT, ScenceKey, SVGIcons} from '../../global';
+import {ROOT, ScenceKey, SCREEN_RATIO, SVGIcons} from '../../global';
 import {AppContext} from '../../app/context/AppContext';
 import {AppContextType, GenericRouteType} from '../../types';
-import {formatText} from '../../utils/node';
 import Keypad from './components/Keypad';
 import {AuthAPIController} from '../../api/auth';
 import {RouteProp} from '@react-navigation/native';
@@ -30,11 +29,6 @@ const HomeShareOne: React.FC<Props> = ({route, navigation}) => {
   const [phone, setPhone] = useState('');
   const isActive = useMemo(() => phone.length === 11, [phone]);
 
-  const enterPhoneSlit = useMemo(
-    () => trans.shareOne.phoneNo.split('/'),
-    [trans.shareOne.phoneNo]
-  );
-
   const onPress = useCallback(
     (key: string) => {
       if (key === 'back') {
@@ -47,6 +41,8 @@ const HomeShareOne: React.FC<Props> = ({route, navigation}) => {
         });
       } else if (key === 'delete') {
         setPhone('');
+      } else if (phone.length < 1) {
+        setPhone(state => '010' + state + key);
       } else if (phone.length < 11) {
         setPhone(state => state + key);
       }
@@ -73,14 +69,20 @@ const HomeShareOne: React.FC<Props> = ({route, navigation}) => {
     <View style={styles.root}>
       <TouchableOpacity style={styles.goBack} onPress={goBack}>
         <SVGIcons.ArrowLeft />
-        <Text style={styles.goBackTxt}>{trans.common.goBack}</Text>
       </TouchableOpacity>
-      <Text style={styles.step}>{trans.shareOne.step5}</Text>
-      <Text style={styles.selectTxt}>
-        {enterPhoneSlit[0]}
-        <Text style={styles.selectTxtWhite}>{enterPhoneSlit[1]}</Text>
-      </Text>
-      <View>{formatText(trans.shareOne.shareNote, styles.note)}</View>
+      <View
+        style={{
+          alignSelf: 'center',
+          justifyContent: 'center',
+          alignItems: 'center',
+          marginTop: 90 * SCREEN_RATIO
+        }}>
+        <Text style={styles.whiteTxt}>
+          카카오톡으로 <Text style={styles.selectTxt}>분석 결과</Text>를
+          받으려면
+        </Text>
+        <Text style={styles.whiteTxt}>전화번호를 입력해 주세요!</Text>
+      </View>
       <View style={styles.inputCont}>
         <TextInput
           style={styles.input}
@@ -92,7 +94,8 @@ const HomeShareOne: React.FC<Props> = ({route, navigation}) => {
         />
         <TouchableOpacity
           onPress={sendPhone}
-          style={[styles.sentBtn, isActive && styles.sentBtnActive]}>
+          style={[styles.sentBtn, isActive && styles.sentBtnActive]}
+          disabled={!isActive}>
           <Text style={[styles.sendTxt, isActive && styles.sentTxtActive]}>
             {trans.shareOne.send}
           </Text>

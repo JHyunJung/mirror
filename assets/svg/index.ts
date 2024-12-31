@@ -4,6 +4,7 @@ import CloseButtonSVG from './CloseButtonSVG';
 import ArrowLeft from './ArrowLeft';
 import UpSVG from './UpSVG';
 import RobotSVG from './RobotSVG';
+import GreenCheck from './GreenCheck';
 
 export const SVGIcons = {
   ArrowRight,
@@ -11,5 +12,6 @@ export const SVGIcons = {
   CloseButtonSVG,
   ArrowLeft,
   UpSVG,
-  RobotSVG
+  RobotSVG,
+  GreenCheck
 };

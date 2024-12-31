@@ -1,9 +1,8 @@
-import React, { useContext, useMemo, useState } from 'react';
+import React, {useContext, useMemo, useState} from 'react';
 import {
   ageOptions,
   backgroundGradColors,
   genderMappingBE,
-  ROOT,
   ScenceKey,
   SCREEN_RATIO
 } from '../../global';
@@ -14,15 +13,15 @@ import {
   GenderKey,
   GenericRouteType
 } from '../../types';
-import { AppContext } from '../../app/context/AppContext';
+import {AppContext} from '../../app/context/AppContext';
 import styles from './styles';
-import { Text, TouchableOpacity, View } from 'react-native';
-import { AgeOptions, GenderOptions } from '../HomeScreen/components/MainSection';
-import { CommonAPIController } from '../../api/common';
-import { formatText } from '../../utils/node';
+import {Text, TouchableOpacity, View} from 'react-native';
+import {AgeOptions, GenderOptions} from '../HomeScreen/components/MainSection';
+import {CommonAPIController} from '../../api/common';
+import {formatText} from '../../utils/node';
 
-const HomeAIScan: React.FC<GenericRouteType> = ({ navigation }) => {
-  const { trans } = useContext<AppContextType>(AppContext);
+const HomeAIScan: React.FC<GenericRouteType> = ({navigation}) => {
+  const {trans} = useContext<AppContextType>(AppContext);
   const [age, setAge] = useState<number>(ageOptions[0]);
   const [gender, setGender] = useState<GenderKey>('female');
   const selectOptionSplit = useMemo(
@@ -30,13 +29,8 @@ const HomeAIScan: React.FC<GenericRouteType> = ({ navigation }) => {
     [trans.aiScanStep1.select]
   );
 
-  const descriptionSplit = useMemo(
-    () => trans.aiScanStep1.description.split('/'),
-    [trans.aiScanStep1.description]
-  );
-
   const goCamera = (mirrorUserId: number) =>
-    navigation.navigate(ScenceKey.HomeCamera, { mirrorUserId });
+    navigation.navigate(ScenceKey.HomeCamera, {mirrorUserId});
   const registerMirrorUser = async () =>
     await CommonAPIController.registerUser(
       age.toString(),
@@ -44,13 +38,12 @@ const HomeAIScan: React.FC<GenericRouteType> = ({ navigation }) => {
     );
 
   const handleSubmit = () => {
-    // registerMirrorUser().then(res => {
-    //   if (res.success) {
-    //     goCamera((res.data as AIScanRegister).userId);
-    //   }
-    // });
-
-    goCamera(3461);
+    registerMirrorUser().then(res => {
+      if (res.success) {
+        goCamera((res.data as AIScanRegister).userId);
+      }
+    });
+    // goCamera(3461);
   };
 
   return (
@@ -59,7 +52,9 @@ const HomeAIScan: React.FC<GenericRouteType> = ({ navigation }) => {
       colors={backgroundGradColors}>
       <View style={styles.container}>
         <View style={styles.header}>
-          <Text style={[styles.selectTxt, styles.selectTxtWhite]}>{trans.aiScanStep1.descAnalysis}</Text>
+          <Text style={[styles.selectTxt, styles.selectTxtWhite]}>
+            {trans.aiScanStep1.descAnalysis}
+          </Text>
           <Text style={styles.selectTxt}>
             {selectOptionSplit[0]}
             <Text style={styles.selectTxtWhite}>{selectOptionSplit[1]}</Text>
@@ -73,7 +68,7 @@ const HomeAIScan: React.FC<GenericRouteType> = ({ navigation }) => {
             setGender={setGender}
             trans={trans}
             isLarge
-            style={{ marginBottom: 60 * SCREEN_RATIO }}
+            style={{marginBottom: 60 * SCREEN_RATIO}}
           />
           <AgeOptions trans={trans} age={age} setAge={setAge} isFullWidth />
           <TouchableOpacity style={styles.aiBtn} onPress={handleSubmit}>

@@ -1,16 +1,15 @@
-import React, { useContext, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, {useContext, useMemo, useState} from 'react';
+import {StyleSheet} from 'react-native';
 import {
   ageOptions,
   backgroundGradColors,
-  FONT,
   genderMappingBE,
   ROOT,
   SCREEN_RATIO,
   sentimentMapping
 } from '../../global';
-import { GenderKey, GenericRouteType } from '../../types/common';
-import { AppContext } from '../../app/context/AppContext';
+import {GenderKey, GenericRouteType} from '../../types/common';
+import {AppContext} from '../../app/context/AppContext';
 import {
   AppContextType,
   ItemContextType,
@@ -22,11 +21,11 @@ import StatisticSection from './components/StatisticSection';
 import MainSection from './components/MainSection';
 import BasePopupModal from '../../components/BasePopupModal';
 import MapModalContent from './components/MapModalContent';
-import { HomeStatisticSentiments } from '../../api/types';
-import { ItemContext } from '../../app/context/ItemContext';
-import { PermissionContext } from '../../app/context/PermissionContext';
-import { useQuery } from '@tanstack/react-query';
-import { ItemAPIController } from '../../api/item';
+import {HomeStatisticSentiments} from '../../api/types';
+import {ItemContext} from '../../app/context/ItemContext';
+import {PermissionContext} from '../../app/context/PermissionContext';
+import {useQuery} from '@tanstack/react-query';
+import {ItemAPIController} from '../../api/item';
 
 export type SentimentType = {
   name: string;
@@ -44,10 +43,10 @@ export type SentimentData = {
 
 export type SentimentKeys = keyof typeof sentimentMapping;
 
-const HomeScreen: React.FC<GenericRouteType> = ({ navigation }) => {
-  const { trans } = useContext<AppContextType>(AppContext);
-  const { statistic } = useContext<ItemContextType>(ItemContext);
-  const { weather } = useContext<PermissionContextType>(PermissionContext);
+const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
+  const {trans} = useContext<AppContextType>(AppContext);
+  const {statistic} = useContext<ItemContextType>(ItemContext);
+  const {weather} = useContext<PermissionContextType>(PermissionContext);
   const [gender, setGender] = useState<GenderKey>('female');
   const [age, setAge] = useState(ageOptions[0]);
   const [mapModal, setMapModal] = useState(false);
@@ -61,7 +60,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({ navigation }) => {
     return Object.entries(
       statistic.sentiments as Partial<HomeStatisticSentiments>
     ).reduce((acc: Array<SentimentType>, [key, value]) => {
-      acc.push({ name: key, count: value });
+      acc.push({name: key, count: value});
 
       return acc;
     }, []);
@@ -104,7 +103,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({ navigation }) => {
       weather?.weather?.msg
     );
 
-  const { data: itemData } = useQuery({
+  const {data: itemData} = useQuery({
     queryKey: ['main-item-data', age, gender, weather?.weather?.msg],
     queryFn: getItemData,
     enabled: weather ? true : false
@@ -158,23 +157,5 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     paddingHorizontal: 80 * SCREEN_RATIO
-  },
-
-  // eslint-disable-next-line react-native/no-color-literals
-  button: {
-    marginTop: 58 * SCREEN_RATIO,
-    backgroundColor: 'rgba(255,255,255, 0.18)',
-    paddingVertical: 30 * SCREEN_RATIO,
-    paddingHorizontal: 82 * SCREEN_RATIO,
-    alignSelf: 'center',
-    borderRadius: 132 * SCREEN_RATIO
-  },
-
-  btnTxt: {
-    fontFamily: FONT.pretendardMed,
-    fontSize: 30 * SCREEN_RATIO,
-    lineHeight: 36 * SCREEN_RATIO,
-    color: ROOT.text_white,
-    textAlign: 'center'
   }
 });

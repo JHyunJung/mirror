@@ -1,5 +1,11 @@
-import { StyleSheet } from 'react-native';
-import { FONT, ROOT, SCREEN_HEIGHT, SCREEN_RATIO, SCREEN_WIDTH } from '../../global';
+import {StyleSheet} from 'react-native';
+import {
+  FONT,
+  ROOT,
+  SCREEN_HEIGHT,
+  SCREEN_RATIO,
+  SCREEN_WIDTH
+} from '../../global';
 
 const styles = StyleSheet.create({
   root: {
@@ -49,19 +55,17 @@ const styles = StyleSheet.create({
   analyzeCont: {
     marginTop: 255 * SCREEN_RATIO,
     alignSelf: 'center',
-    width: 648 * SCREEN_RATIO,
-    height: 121 * SCREEN_RATIO,
+    // width: 648 * SCREEN_RATIO,
+    // height: 121 * SCREEN_RATIO,
     justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 121 * SCREEN_RATIO,
-    marginBottom: 100 * SCREEN_RATIO
+    alignItems: 'center'
   },
 
   analyseTxt: {
     color: ROOT.text_white,
     fontFamily: FONT.eliceRegular,
     fontSize: 45 * SCREEN_RATIO,
-    letterSpacing: -15,
+    letterSpacing: -12,
     fontWeight: 'condensedBold'
   },
 

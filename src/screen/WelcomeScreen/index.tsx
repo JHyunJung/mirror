@@ -1,5 +1,11 @@
-import React, { useContext } from 'react';
-import { Image, ImageBackground, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, {useContext} from 'react';
+import {
+  ImageBackground,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
+} from 'react-native';
 import {
   backgroundGradColors,
   FONT,
@@ -10,13 +16,13 @@ import {
   SCREEN_WIDTH
 } from '../../global';
 import GradientBackgroundWrapper from '../../components/GradientBackgroundWrapper';
-import { AppContextType, GenericRouteType } from '../../types';
-import { AppContext } from '../../app/context/AppContext';
+import {AppContextType, GenericRouteType} from '../../types';
+import {AppContext} from '../../app/context/AppContext';
 import GIFS from '../../../assets/gif';
 import FastImage from 'react-native-fast-image';
 
-const WelcomeScreen: React.FC<GenericRouteType> = ({ navigation }) => {
-  const { trans } = useContext<AppContextType>(AppContext);
+const WelcomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
+  const {trans} = useContext<AppContextType>(AppContext);
   const onPress = () => navigation.navigate(ScenceKey.TabNavigator);
 
   return (
@@ -24,9 +30,7 @@ const WelcomeScreen: React.FC<GenericRouteType> = ({ navigation }) => {
       styles={styles.root}
       colors={backgroundGradColors}>
       <View style={styles.main}>
-        <Text style={styles.aiText}>
-          {trans.welcome.ai}
-        </Text>
+        <Text style={styles.aiText}>{trans.welcome.ai}</Text>
         <Text style={styles.smartTxt}>{trans.welcome.smart}</Text>
         <View style={styles.descCont}>
           {trans.welcome.specialGift.split('/').map(txt => (
@@ -44,7 +48,8 @@ const WelcomeScreen: React.FC<GenericRouteType> = ({ navigation }) => {
           style={styles.img}
           source={GIFS.welcome}
           resizeMode="contain"
-        /></ImageBackground>
+        />
+      </ImageBackground>
     </GradientBackgroundWrapper>
   );
 };
@@ -62,21 +67,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 70 * SCREEN_RATIO
   },
 
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start',
-    marginBottom: 27 * SCREEN_RATIO
-  },
-
   img: {
     width: SCREEN_WIDTH,
     height: SCREEN_WIDTH
-  },
-
-  freeGift: {
-    width: 443 * SCREEN_RATIO,
-    height: 65 * SCREEN_RATIO
   },
 
   aiText: {
@@ -84,14 +77,8 @@ const styles = StyleSheet.create({
     color: ROOT.primary,
     fontSize: 55 * SCREEN_RATIO,
     lineHeight: 80 * SCREEN_RATIO,
-    letterSpacing: -15 * SCREEN_RATIO,
+    letterSpacing: -12 * SCREEN_RATIO,
     textAlign: 'center'
-  },
-
-  justAITxt: {
-    fontFamily: FONT.pretendardBold,
-    letterSpacing: 0,
-    fontSize: 62 * SCREEN_RATIO
   },
 
   smartTxt: {
@@ -99,7 +86,7 @@ const styles = StyleSheet.create({
     color: ROOT.text_white,
     fontSize: 60 * SCREEN_RATIO,
     lineHeight: 87 * SCREEN_RATIO,
-    letterSpacing: -20 * SCREEN_RATIO,
+    letterSpacing: -18 * SCREEN_RATIO,
     textAlign: 'center'
   },
 
@@ -116,7 +103,6 @@ const styles = StyleSheet.create({
     textAlign: 'center'
   },
 
-  // eslint-disable-next-line react-native/no-color-literals
   button: {
     // flex: 1,
     backgroundColor: ROOT.primary,

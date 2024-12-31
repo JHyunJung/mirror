@@ -25,7 +25,8 @@ const Resources = {
     oos: require('./weather/oos.png')
   },
   handImg: require('./hand.png'),
-  robot: require('./robot.png')
+  robot: require('./robot.png'),
+  qrBarbour: require('./qr_barbour.png')
 };
 
 export default Resources;
