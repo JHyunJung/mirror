@@ -10,7 +10,7 @@ import {
   TaskStatusDataObj
 } from '../../types';
 import {ScenceKey, SCREEN_RATIO} from '../../global';
-import {RouteProp} from '@react-navigation/native';
+import {RouteProp, useIsFocused} from '@react-navigation/native';
 import {ItemAPIController} from '../../api/item';
 import {Camera, CameraType} from 'react-native-camera-kit';
 import {Image as Compressor} from 'react-native-compressor';
@@ -38,6 +38,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
   const [taskId, setTaskId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [timeLeft, setTimeLeft] = useState(10);
+  const isFocused = useIsFocused();
 
   useEffect(() => {
     setTimeLeft(10);
@@ -140,6 +141,10 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
                     setIsLoading(false);
                   });
               }
+
+              if (!isFocused) {
+                clearInterval(interval);
+              }
             }
           }),
         400
@@ -147,7 +152,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
 
       return () => clearInterval(interval);
     }
-  }, [navigation, route.params.mirrorUserId, taskId]);
+  }, [navigation, route.params.mirrorUserId, taskId, isFocused]);
 
   // Testing only
   // useEffect(() => {
