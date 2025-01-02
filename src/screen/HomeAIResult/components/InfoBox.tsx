@@ -102,7 +102,7 @@ const InfoBox: React.FC<Props> = ({
     } = e;
 
     if (height && setHeight) {
-      setHeight(Math.floor(height));
+      setHeight(Math.ceil(height));
     }
   };
 

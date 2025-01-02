@@ -80,6 +80,7 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
     setListData([]);
   };
 
+  // Handle get active sentiment details
   const activeSent = useMemo(() => {
     if (!dataList) {
       return {
@@ -149,6 +150,7 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
     setIsLoading(false);
   }, [isLoading, itemData?.data]);
 
+  // Navigate to AI Scan screen
   const goAIScan = () => navigation.navigate(ScenceKey.HomeAIScan);
 
   return (

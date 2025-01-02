@@ -17,6 +17,7 @@ import {
   getObjKeyMaxValueAndSum,
   objectKeyValueInverter
 } from '../../../utils/common';
+import {getBtmLineTopRT} from '../../../utils/ai';
 
 interface Props {
   data?: AIAnalyseResult;
@@ -209,8 +210,8 @@ const ImageAnalytic: React.FC<Props> = ({
           ? INFO_BOX_MIN_WIDTH
           : boxWidth;
       const boxLeft = left - adjustedWidth - 20 * SCREEN_RATIO;
-      top = isShortImg ? y - 200 : 100;
-      lineTop = y < top ? 20 : y - 90;
+      top = isShortImg ? y - 200 : 200;
+      lineTop = y < top ? 20 : y - 140;
 
       // Left hand side
       return {
@@ -231,8 +232,8 @@ const ImageAnalytic: React.FC<Props> = ({
           : boxWidth < INFO_BOX_MIN_WIDTH
           ? INFO_BOX_MIN_WIDTH
           : boxWidth;
-      top = isShortImg ? y - 100 : 50;
-      lineTop = y < top ? 10 : isShortImg ? 120 : lineTop;
+      top = isShortImg ? y - 100 : 200;
+      lineTop = y < top ? 10 : isShortImg ? 120 : lineTop - 120;
 
       // Right hand side
       return {
@@ -332,6 +333,7 @@ const ImageAnalytic: React.FC<Props> = ({
               : width - bottomMeasurement.x) +
             5 * SCREEN_RATIO; // Info box right position
         const gap = isTopBigger ? boxRight - bottomWidth - right : MIN_GAP;
+
         const lineTop =
           topMeasurement.y + topMeasurement.height - boxTop + 30 * SCREEN_RATIO;
 
@@ -348,7 +350,12 @@ const ImageAnalytic: React.FC<Props> = ({
         return {
           isLeft: true,
           top: boxTop,
-          lineTop,
+          lineTop: getBtmLineTopRT(
+            bottomMeasurement,
+            lineTop,
+            boxTop,
+            btmBoxHeight
+          ),
           isNarrow: false,
           right: boxRight - widthGap / 4,
           width: x + 39 > boxWidth ? INFO_BOX_MAX_WIDTH : INFO_BOX_MIN_WIDTH,

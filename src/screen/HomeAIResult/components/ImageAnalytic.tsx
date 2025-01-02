@@ -17,6 +17,7 @@ import {
   getObjKeyMaxValueAndSum,
   objectKeyValueInverter
 } from '../../../utils/common';
+import {getBtmLineTopRT} from '../../../utils/ai';
 
 interface Props {
   data?: AIAnalyseResult;
@@ -31,8 +32,8 @@ interface Props {
   imgUrl: string;
   trans: Translation;
   widthGap: number;
-  setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
   isLoading: boolean;
+  setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const ADJUST_RATIO_HEIGHT = 1;
@@ -161,8 +162,7 @@ const ImageAnalytic: React.FC<Props> = ({
   }, [data?.predict?.sentiment, trans.parts]);
 
   useEffect(() => {
-    setTimeout(() => setIsLoading(false), 1000);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    setTimeout(() => setIsLoading(false), 600);
   }, []);
 
   const topMeasurement = useMemo(() => {
@@ -193,6 +193,7 @@ const ImageAnalytic: React.FC<Props> = ({
 
   const topInfoBox = useMemo(() => {
     let lineTop;
+    let top;
     if (!topMeasurement) {
       return;
     }
@@ -212,14 +213,15 @@ const ImageAnalytic: React.FC<Props> = ({
           ? INFO_BOX_MIN_WIDTH
           : boxWidth;
       const boxLeft = left - adjustedWidth - 20 * SCREEN_RATIO;
-      lineTop = y - 50;
+      top = isShortImg ? y - 200 : 200;
+      lineTop = y < top ? 20 : y - 140;
 
       // Left hand side
       return {
         isLeft: true,
         left: boxLeft + widthGap / 2,
         lineTop: isShortImg ? 200 : lineTop,
-        top: isShortImg ? y - 200 : 100,
+        top,
         width: adjustedWidth,
         gap: x - adjustedWidth - boxLeft
       };
@@ -233,12 +235,14 @@ const ImageAnalytic: React.FC<Props> = ({
           : boxWidth < INFO_BOX_MIN_WIDTH
           ? INFO_BOX_MIN_WIDTH
           : boxWidth;
+      top = isShortImg ? y - 100 : 200;
+      lineTop = y < top ? 10 : isShortImg ? 120 : lineTop - 120;
 
       // Right hand side
       return {
         isLeft: false,
-        top: isShortImg ? y - 100 : 50,
-        lineTop: isShortImg ? 120 : lineTop,
+        top,
+        lineTop,
         left: x + topWidth + MIN_GAP - widthGap / 2,
         width: adjustedWidth,
         gap: MIN_GAP
@@ -332,6 +336,7 @@ const ImageAnalytic: React.FC<Props> = ({
               : width - bottomMeasurement.x) +
             5 * SCREEN_RATIO; // Info box right position
         const gap = isTopBigger ? boxRight - bottomWidth - right : MIN_GAP;
+
         const lineTop =
           topMeasurement.y + topMeasurement.height - boxTop + 30 * SCREEN_RATIO;
 
@@ -348,7 +353,12 @@ const ImageAnalytic: React.FC<Props> = ({
         return {
           isLeft: true,
           top: boxTop,
-          lineTop,
+          lineTop: getBtmLineTopRT(
+            bottomMeasurement,
+            lineTop,
+            boxTop,
+            btmBoxHeight
+          ),
           isNarrow: false,
           right: boxRight - widthGap / 4,
           width: x + 39 > boxWidth ? INFO_BOX_MAX_WIDTH : INFO_BOX_MIN_WIDTH,

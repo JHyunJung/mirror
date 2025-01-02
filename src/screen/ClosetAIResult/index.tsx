@@ -50,6 +50,7 @@ const ClosetAIResult: React.FC<Props> = ({navigation, route}) => {
     height: 0
   });
 
+  // Get analyse data by task id
   const getAnalyzeData = async () =>
     await ItemAPIController.getTaskDetail(route.params.aiScanResult.taskId);
 
@@ -85,6 +86,8 @@ const ClosetAIResult: React.FC<Props> = ({navigation, route}) => {
   }, [route.params?.aiScanResult?.taskId]);
 
   const handleGoBack = () => navigation.goBack();
+
+  // Get layout measurement i.e. width and height
   const onLayout = (e: LayoutChangeEvent) => {
     const {
       nativeEvent: {
