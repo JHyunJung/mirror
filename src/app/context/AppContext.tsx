@@ -2,7 +2,8 @@ import React, {useLayoutEffect, useState} from 'react';
 import {lang} from '../../../assets/lang';
 import {PopupModalContentName} from '../../types';
 import {isValidToken} from '../../utils/auth';
-import {ScenceKey, 
+import {
+  ScenceKey
   // secureStorage
 } from '../../global';
 // import {secureRemoveAValue, removeLocalDataAll} from '../../utils/data';

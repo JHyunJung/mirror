@@ -26,7 +26,7 @@ interface Props {
 
 const HomeShareOne: React.FC<Props> = ({route, navigation}) => {
   const {trans} = useContext<AppContextType>(AppContext);
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState('010');
   const isActive = useMemo(() => phone.length === 11, [phone]);
 
   const onPress = useCallback(

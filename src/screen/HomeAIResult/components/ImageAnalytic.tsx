@@ -163,6 +163,7 @@ const ImageAnalytic: React.FC<Props> = ({
 
   useEffect(() => {
     setTimeout(() => setIsLoading(false), 600);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const topMeasurement = useMemo(() => {

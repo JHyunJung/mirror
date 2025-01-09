@@ -1,11 +1,11 @@
-import React, { useMemo } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Translation } from '../../../types';
-import { FONT, ROOT, ScenceKey, SCREEN_RATIO, SVGIcons } from '../../../global';
+import React, {useMemo} from 'react';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {Translation} from '../../../types';
+import {FONT, ROOT, ScenceKey, SCREEN_RATIO, SVGIcons} from '../../../global';
 import BaseCircularGraph from './BaseCircularGraph';
-import { NavigationProp, ParamListBase } from '@react-navigation/native';
-import { HomeStatisticData } from '../../../api/types';
-import { SentimentData } from '..';
+import {NavigationProp, ParamListBase} from '@react-navigation/native';
+import {HomeStatisticData} from '../../../api/types';
+import {SentimentData} from '..';
 
 interface Props {
   trans: Translation;
@@ -41,7 +41,7 @@ const StatisticSection: React.FC<Props> = ({
           </View>
           <Text style={styles.title}>{trans.home.statistic.number}</Text>
         </View>
-        <Text style={[styles.title, { marginLeft: 5 * SCREEN_RATIO }]}>
+        <Text style={[styles.title, {marginLeft: 5 * SCREEN_RATIO}]}>
           {AITexts[0]}
           <Text style={styles.AIText}>AI</Text>
           {AITexts[1]}

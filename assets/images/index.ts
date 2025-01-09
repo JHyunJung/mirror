@@ -1,10 +1,11 @@
 const Resources = {
   // welcomeScreen: require('./welcome.png'),
-  welcomeBG: require('./welcome_bg.png'),
+  welcomeBG: require('./welcome_img.png'),
   freeGift: require('./free-gift.png'),
   homeMainFrame: require('./homeMainFrame.png'),
   sampleItem: require('./sampleItem.png'),
   sampleMap: require('./sample_map.png'),
+  sampleText: require('./sample_text.png'),
   qrIphone: require('./qr_iPhone.png'),
   qrAndroid: require('./qr_android.png'),
   closetSample: require('./closet_sample.jpg'),

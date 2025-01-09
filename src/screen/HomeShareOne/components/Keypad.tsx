@@ -20,12 +20,15 @@ const Keypad: React.FC<Props> = ({onPress}) => {
 
     if (key === 'delete') {
       return (
-        <TouchableOpacity style={styles.key} key={key} onPress={handlePress}>
-          <Text style={styles.delete}>전체삭제</Text>
+        <TouchableOpacity
+          style={[styles.key, {justifyContent: 'center'}]}
+          key={key}
+          onPress={handlePress}>
+          <Text style={styles.delete}>전체</Text>
+          <Text style={styles.delete}>삭제</Text>
         </TouchableOpacity>
       );
     }
-
     return (
       <TouchableOpacity style={styles.key} key={key} onPress={handlePress}>
         <Text style={styles.text}>{key}</Text>
@@ -68,9 +71,7 @@ const styles = StyleSheet.create({
   delete: {
     color: ROOT.text_white,
     fontFamily: FONT.pretendardReg,
-    fontSize: 35 * SCREEN_RATIO,
-    flexWrap: 'wrap',
-    marginHorizontal: 30 * SCREEN_RATIO
+    fontSize: 24 * SCREEN_RATIO
   }
 });
 

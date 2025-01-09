@@ -139,16 +139,25 @@ const InfoBox: React.FC<Props> = ({
           <View style={[{left: !isLeft ? -2 : 2}, styles.line, {width: gap}]} />
           {isLeft && <View style={[{}, styles.dot]} />}
         </View>
-        <Text style={styles.segment}>
-          {
-            sentimentMapping[
-              (sentiment?.value.toUpperCase() || 'CLASSIC') as SentimentKeys
-            ]
-          }
+        <Text style={[styles.segment, {textTransform: 'uppercase'}]}>
+          {part}
         </Text>
         <View style={[styles.detailCont, {width: width - 4}]}>
+          <Text
+            style={[
+              styles.percentage,
+              {
+                fontSize: 32 * SCREEN_RATIO,
+                marginBottom: 16 * SCREEN_RATIO
+              }
+            ]}>
+            {
+              sentimentMapping[
+                (sentiment?.value.toUpperCase() || 'CLASSIC') as SentimentKeys
+              ]
+            }
+          </Text>
           <Text style={styles.percentage}>{sentiment?.percentage}%</Text>
-          <Text style={styles.category}>{name}</Text>
           <TouchableOpacity style={styles.button} onPress={onPress}>
             <Text style={styles.btnText}>아이템 추천 {'>'}</Text>
           </TouchableOpacity>
@@ -207,7 +216,7 @@ const styles = StyleSheet.create({
   },
 
   detailCont: {
-    backgroundColor: '#333333',
+    backgroundColor: 'black',
     paddingTop: 15 * SCREEN_RATIO,
     paddingBottom: 30 * SCREEN_RATIO,
     alignItems: 'center',
@@ -215,9 +224,8 @@ const styles = StyleSheet.create({
   },
 
   hashCont: {
-    backgroundColor: '#333333',
-    paddingTop: 30 * SCREEN_RATIO,
-    paddingBottom: 15 * SCREEN_RATIO,
+    backgroundColor: 'black',
+    paddingVertical: 30 * SCREEN_RATIO,
     borderBottomLeftRadius: 10 * SCREEN_RATIO,
     borderBottomRightRadius: 10 * SCREEN_RATIO,
     alignItems: 'center',
@@ -228,18 +236,10 @@ const styles = StyleSheet.create({
 
   percentage: {
     color: ROOT.text_white,
-    fontFamily: FONT.eliceBold,
+    fontFamily: FONT.pretendardBold,
     fontSize: 45 * SCREEN_RATIO,
     lineHeight: 46 * SCREEN_RATIO,
     textTransform: 'capitalize'
-  },
-
-  category: {
-    fontFamily: FONT.pretendardBold,
-    color: ROOT.text_white,
-    lineHeight: 26 * SCREEN_RATIO,
-    fontSize: 25 * SCREEN_RATIO,
-    marginTop: 10 * SCREEN_RATIO
   },
 
   button: {
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
 
   btnText: {
     fontFamily: FONT.pretendardBold,
-    fontSize: 24 * SCREEN_RATIO,
+    fontSize: 26 * SCREEN_RATIO,
     color: ROOT.black,
     lineHeight: 30 * SCREEN_RATIO,
     textAlign: 'center',

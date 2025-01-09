@@ -63,10 +63,8 @@ const styles = StyleSheet.create({
 
   analyseTxt: {
     color: ROOT.text_white,
-    fontFamily: FONT.eliceRegular,
-    fontSize: 45 * SCREEN_RATIO,
-    letterSpacing: -12,
-    fontWeight: 'condensedBold'
+    fontFamily: FONT.pretendardBold,
+    fontSize: 45 * SCREEN_RATIO
   },
 
   spinner: {

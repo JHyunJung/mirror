@@ -18,7 +18,6 @@ import {
 import GradientBackgroundWrapper from '../../components/GradientBackgroundWrapper';
 import {AppContextType, GenericRouteType} from '../../types';
 import {AppContext} from '../../app/context/AppContext';
-import GIFS from '../../../assets/gif';
 import FastImage from 'react-native-fast-image';
 
 const WelcomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
@@ -46,7 +45,7 @@ const WelcomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
       <ImageBackground source={Resources.welcomeBG}>
         <FastImage
           style={styles.img}
-          source={GIFS.welcome}
+          source={Resources.welcomeBG}
           resizeMode="contain"
         />
       </ImageBackground>
@@ -73,11 +72,11 @@ const styles = StyleSheet.create({
   },
 
   aiText: {
-    fontFamily: FONT.eliceBold,
+    fontFamily: FONT.pretendardBold,
     color: ROOT.primary,
-    fontSize: 55 * SCREEN_RATIO,
+    fontSize: 60 * SCREEN_RATIO,
     lineHeight: 80 * SCREEN_RATIO,
-    letterSpacing: -12 * SCREEN_RATIO,
+    // letterSpacing: -12 * SCREEN_RATIO,
     textAlign: 'center'
   },
 

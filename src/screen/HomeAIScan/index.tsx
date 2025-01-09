@@ -43,6 +43,8 @@ const HomeAIScan: React.FC<GenericRouteType> = ({navigation}) => {
         goCamera((res.data as AIScanRegister).userId);
       }
     });
+
+    // For testing purpose
     // goCamera(3461);
   };
 

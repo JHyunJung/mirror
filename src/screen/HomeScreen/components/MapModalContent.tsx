@@ -31,6 +31,7 @@ const MapModalContent: React.FC<Props> = ({trans, item, setModal}) => {
       <View style={styles.mapCont}>
         <ListItem item={item} />
         <Image source={Resources.sampleMap} style={styles.map} />
+        <Image source={Resources.sampleText} style={styles.sample} />
       </View>
     </View>
   );
@@ -76,5 +77,11 @@ const styles = StyleSheet.create({
   map: {
     width: 579 * SCREEN_RATIO,
     height: 437 * SCREEN_RATIO
+  },
+
+  sample: {
+    position: 'absolute',
+    right: '15%',
+    top: '25%'
   }
 });

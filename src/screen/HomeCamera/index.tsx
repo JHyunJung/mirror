@@ -93,6 +93,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
       });
       formData.append('mirrorUserId', route.params.mirrorUserId);
 
+      // For testing purpose
       // setTaskId(testTaskId);
 
       ItemAPIController.addItemTask(formData)
@@ -171,7 +172,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
         <View style={styles.timeOutCont}>
           <View style={styles.backDrop} />
           <View style={styles.analyzeCont}>
-            <Text style={styles.analyseTxt}>✨ AI 분석 중</Text>
+            <Text style={styles.analyseTxt}>AI가 분석 중이에요!</Text>
             <Text style={styles.analyseTxt}>잠시만 기다려주세요</Text>
           </View>
           <FastImage
@@ -199,4 +200,5 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
 
 export default HomeCamera;
 
+// For testing purpose
 // const testTaskId = 'e6a212ba-0463-44e8-9d9d-f60d1f600486';

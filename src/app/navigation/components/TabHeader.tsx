@@ -1,6 +1,6 @@
-import React, { useContext, useMemo } from 'react';
-import { MaterialTopTabBarProps } from '@react-navigation/material-top-tabs';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, {useContext, useMemo} from 'react';
+import {MaterialTopTabBarProps} from '@react-navigation/material-top-tabs';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {
   FONT,
   ROOT,
@@ -8,22 +8,18 @@ import {
   SCREEN_RATIO,
   SCREEN_WIDTH
 } from '../../../global';
-import { AppContextType } from '../../../types';
-import { AppContext } from '../../context/AppContext';
+import {AppContextType} from '../../../types';
+import {AppContext} from '../../context/AppContext';
 
 interface Props {
   navigation: MaterialTopTabBarProps['navigation'];
   state: MaterialTopTabBarProps['state'];
 }
 
-const TabHeader: React.FC<Props> = ({ state, navigation }) => {
-  const { trans, showQRButton, setShowQRButton, backdrop } =
+const TabHeader: React.FC<Props> = ({state, navigation}) => {
+  const {trans, setShowQRButton, backdrop} =
     useContext<AppContextType>(AppContext);
 
-  const downloadQR = () => {
-    navigation.navigate(ScenceKey.HomeQR);
-    setShowQRButton(false);
-  };
   const goHome = () => {
     setShowQRButton(true);
     navigation.navigate(ScenceKey.HomeNavigator, {
@@ -118,24 +114,6 @@ const styles = StyleSheet.create({
     color: ROOT.text_white
   },
 
-  giftBtn: {
-    // borderRadius: 52 * SCREEN_RATIO,
-    borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
-    justifyContent: 'center',
-    alignItems: 'center',
-    maxHeight: 52 * SCREEN_RATIO,
-    borderRadius: 52 * SCREEN_RATIO
-  },
-
-  giftText: {
-    lineHeight: 30 * SCREEN_RATIO,
-    fontSize: 25 * SCREEN_RATIO,
-    color: ROOT.text_white,
-    fontFamily: FONT.pretendardVar,
-    paddingHorizontal: 30 * SCREEN_RATIO,
-    paddingVertical: 11 * SCREEN_RATIO
-  },
   timeOutCont: {
     position: 'absolute',
     width: SCREEN_WIDTH,
