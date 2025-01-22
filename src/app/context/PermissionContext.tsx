@@ -75,8 +75,10 @@ const PermissionContextProvider: React.FC<{children: React.ReactNode}> = ({
     await CommonAPIController.getWeather(
       // 37.66892418624179, Kintex
       // 126.74659378151016,  Kintex
-      35.16893, //Bexco
-      129.136013, //Bexco
+      // 35.16893, //Bexco
+      // 129.136013, //Bexco
+      37.9074692, // Seoul
+      127.7260065, // Seoul
       today
     );
 

@@ -1,7 +1,6 @@
 import React, {useContext, useEffect, useMemo, useState} from 'react';
 import {
   backgroundGradColors,
-  Resources,
   ROOT,
   ScenceKey,
   SCREEN_RATIO
@@ -22,7 +21,6 @@ import BasePillButton from '../../components/BasePillButton';
 import ImageAnalytic from './components/ImageAnalytic';
 import {ItemContext} from '../../app/context/ItemContext';
 import {ItemRecommendData} from '../../api/types';
-import BaseImage from '../../components/BaseImage';
 import {useQuery} from '@tanstack/react-query';
 import FastImage from 'react-native-fast-image';
 import GIFS from '../../../assets/gif';
@@ -161,12 +159,12 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
             (data?.data as AIAnalyseResult)?.predict?.look_title}
         </Text>
         <View style={styles.descCont}>
-          <BaseImage
+          {/* <BaseImage
             source={Resources.robot}
             style={styles.robot}
             isLocal
             noBorder
-          />
+          /> */}
           <AnimatedText
             description={aiScanResult.description}
             style={styles.desc}

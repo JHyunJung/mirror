@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import {ImageStyle, StyleProp, StyleSheet} from 'react-native';
 import FastImage from 'react-native-fast-image';
-import {ROOT, SCREEN_HEIGHT, SCREEN_RATIO} from '../global/styles';
+import {ROOT, SCREEN_RATIO} from '../global/styles';
 
 interface Props {
   source: string | number;

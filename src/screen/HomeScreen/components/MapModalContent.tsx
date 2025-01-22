@@ -1,6 +1,6 @@
 import React from 'react';
 import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {Translation} from '../../../types';
+import {ItemMainDataObj, Translation} from '../../../types';
 import {ListItem} from './ItemList';
 import {
   FONT,
@@ -13,7 +13,7 @@ import {
 
 interface Props {
   trans: Translation;
-  item: any;
+  item: ItemMainDataObj;
   setModal: React.Dispatch<React.SetStateAction<boolean>>;
 }
 

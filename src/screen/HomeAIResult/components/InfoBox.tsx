@@ -43,7 +43,7 @@ interface SentimentData {
   value: string;
 }
 
-const topValues = ['outerwear', 'outer', 'shirt/blouse', 'top'];
+const topValues = ['outerwear', 'outer', 'shirt/blouse', 'top', 'dress'];
 const bottomValues = ['pants', 'skirt', 'one_piece'];
 export const INFO_BOX_MAX_HEIGHT = 630 * SCREEN_RATIO;
 export const INFO_BOX_MAX_WIDTH = 250 * SCREEN_RATIO;

@@ -72,6 +72,7 @@ export interface ItemRecommendObj {
   normal_price: number;
   category_name4: string | null;
   category_name3: string | null;
+  brand: string;
 }
 
 export interface GeocodeDataObj {
@@ -107,6 +108,7 @@ export interface ItemMainDataObj {
   supplierName: string;
   thumbnail: string;
   title: string;
+  brand: string;
 }
 
 export interface TaskStatusDataObj {

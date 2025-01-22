@@ -124,12 +124,12 @@ const ClosetAIResult: React.FC<Props> = ({navigation, route}) => {
             trans.aiResult.basicLook}
         </Text>
         <View style={styles.descCont}>
-          <BaseImage
+          {/* <BaseImage
             source={Resources.robot}
             style={styles.robot}
             isLocal
             noBorder
-          />
+          /> */}
           <Text style={styles.desc}>{data?.data?.description}</Text>
         </View>
         <View style={styles.main} onLayout={onLayout}>

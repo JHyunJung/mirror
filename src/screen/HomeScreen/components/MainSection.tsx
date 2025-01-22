@@ -1,7 +1,6 @@
-import React, { memo, useMemo } from 'react';
+import React, {memo, useMemo} from 'react';
 import {
   Image,
-  ImageBackground,
   StyleProp,
   StyleSheet,
   Text,
@@ -10,18 +9,11 @@ import {
   View,
   ViewStyle
 } from 'react-native';
-import {
-  ageOptions,
-  FONT,
-  Resources,
-  ROOT,
-  SCREEN_RATIO,
-  SVGIcons
-} from '../../../global';
-import { GenderKey, ItemMainDataObj, Translation } from '../../../types';
+import {ageOptions, FONT, ROOT, SCREEN_RATIO, SVGIcons} from '../../../global';
+import {GenderKey, ItemMainDataObj, Translation} from '../../../types';
 import ItemList from './ItemList';
-import { APIGetWeatherByLatLngSuccessData } from '../../../api/types';
-import { getWeatherImgByMessage } from '../../../utils/common';
+import {APIGetWeatherByLatLngSuccessData} from '../../../api/types';
+import {getWeatherImgByMessage} from '../../../utils/common';
 
 interface Props {
   trans: Translation;
@@ -58,9 +50,7 @@ const MainSection: React.FC<Props> = ({
   );
 
   return (
-    <View
-      style={styles.root}
-    >
+    <View style={styles.root}>
       <View style={styles.header}>
         <View>
           <View style={styles.msgCont}>
@@ -77,7 +67,12 @@ const MainSection: React.FC<Props> = ({
         </TouchableOpacity>
       </View>
 
-      <GenderOptions trans={trans} gender={gender} setGender={setGender} isLarge />
+      <GenderOptions
+        trans={trans}
+        gender={gender}
+        setGender={setGender}
+        isLarge
+      />
       <AgeOptions trans={trans} age={age} setAge={setAge} />
       <ItemList data={items} selectItem={selectItem} />
     </View>
@@ -91,11 +86,11 @@ interface GenderProps {
   setGender: React.Dispatch<React.SetStateAction<GenderKey>>;
   gender: GenderKey;
   isLarge?: boolean;
-  style?: StyleProp<ViewStyle>
+  style?: StyleProp<ViewStyle>;
 }
 
 export const GenderOptions: React.FC<GenderProps> = memo(
-  ({ trans, gender, setGender, isLarge, style }) => {
+  ({trans, gender, setGender, isLarge, style}) => {
     const genders = useMemo(
       () => Object.keys(trans.common.gender),
       [trans.common.gender]
@@ -112,7 +107,11 @@ export const GenderOptions: React.FC<GenderProps> = memo(
             setValue={setGender}
             isLeft={idx < genders.length - 1}
             isLarge={isLarge}
-            textStyle={{ color: ROOT.black, fontFamily: FONT.pretendardSemiBold, fontSize: 30 * SCREEN_RATIO }}
+            textStyle={{
+              color: ROOT.black,
+              fontFamily: FONT.pretendardSemiBold,
+              fontSize: 30 * SCREEN_RATIO
+            }}
           />
         ))}
       </View>
@@ -125,13 +124,13 @@ interface AgeProps {
   setAge: React.Dispatch<React.SetStateAction<number>>;
   age: number;
   isFullWidth?: boolean;
-  style?: StyleProp<ViewStyle>
+  style?: StyleProp<ViewStyle>;
 }
 
 type AgeOptionKey = keyof Translation['common']['age'];
 
 export const AgeOptions: React.FC<AgeProps> = memo(
-  ({ trans, age, setAge, isFullWidth, style }) => {
+  ({trans, age, setAge, isFullWidth, style}) => {
     return (
       <View
         style={[
@@ -161,13 +160,13 @@ interface PillBtnProps {
   text: string;
   isActive: boolean;
   setValue:
-  | React.Dispatch<React.SetStateAction<GenderKey>>
-  | React.Dispatch<React.SetStateAction<number>>;
+    | React.Dispatch<React.SetStateAction<GenderKey>>
+    | React.Dispatch<React.SetStateAction<number>>;
   isLeft: boolean;
   isSmall?: boolean;
   isLarge?: boolean;
   isFullWidth?: boolean;
-  textStyle?: StyleProp<TextStyle>
+  textStyle?: StyleProp<TextStyle>;
 }
 
 const PillButton: React.FC<PillBtnProps> = memo(
@@ -183,7 +182,7 @@ const PillButton: React.FC<PillBtnProps> = memo(
     textStyle
   }) => {
     const onPress = () => setValue(value as any);
-    const isLargBtn = value == 50
+    const isLargBtn = value == 50;
 
     return (
       <TouchableOpacity
@@ -194,7 +193,7 @@ const PillButton: React.FC<PillBtnProps> = memo(
           isSmall && styles.pillSmall,
           isLarge && styles.is_Large,
           isFullWidth && styles.full_width,
-          isLargBtn && { minWidth: 200 * SCREEN_RATIO }
+          isLargBtn && {minWidth: 200 * SCREEN_RATIO}
         ]}
         onPress={onPress}>
         <Text
@@ -217,7 +216,7 @@ const styles = StyleSheet.create({
     borderWidth: 2 * SCREEN_RATIO,
     borderColor: ROOT.primary,
     borderRadius: 20 * SCREEN_RATIO,
-    padding: 40 * SCREEN_RATIO,
+    padding: 40 * SCREEN_RATIO
     // width: 920 * SCREEN_RATIO,
   },
 
@@ -276,7 +275,7 @@ const styles = StyleSheet.create({
   },
 
   pillBtn_fullWidth: {
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   },
 
   pillCont: {
@@ -285,7 +284,7 @@ const styles = StyleSheet.create({
     borderRadius: 48 * SCREEN_RATIO
   },
 
-  pillCont__isLeft: { marginRight: 0 * SCREEN_RATIO },
+  pillCont__isLeft: {marginRight: 0 * SCREEN_RATIO},
 
   pillContActive: {
     backgroundColor: ROOT.text_white
@@ -306,7 +305,7 @@ const styles = StyleSheet.create({
 
   pillSmall: {
     width: 'auto',
-    paddingHorizontal: 40 * SCREEN_RATIO,
+    paddingHorizontal: 40 * SCREEN_RATIO
   },
 
   pillSmallTxt: {
@@ -320,7 +319,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: 70 * SCREEN_RATIO,
     justifyContent: 'center',
-    borderWidth: 0,
+    borderWidth: 0
   },
 
   full_width: {
@@ -335,6 +334,6 @@ const styles = StyleSheet.create({
   },
 
   msgCont: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   }
 });

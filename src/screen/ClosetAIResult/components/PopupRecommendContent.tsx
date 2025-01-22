@@ -27,9 +27,7 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
     return null;
   }
 
-  const {image_link, title, sentence, coupon, normal_price} = data;
-
-  console.log(data);
+  const {image_link, title, sentence, coupon, normal_price, brand} = data;
 
   return (
     <View style={styles.root}>
@@ -48,7 +46,7 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
         }}>
         <BaseImage source={image_link} style={styles.img} resizeMode="cover" />
         <View style={styles.main}>
-          <Text style={styles.brand}>Barbour</Text>
+          <Text style={styles.brand}>{brand}</Text>
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.price}>
             {Number(coupon) > 0 && <Text style={styles.coupon}>{coupon}%</Text>}
@@ -75,12 +73,31 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
             marginBottom: 32 * SCREEN_RATIO
           }}
         />
-        <BaseImage
-          isLocal
-          source={Resources.qrBarbour}
-          style={{width: 150 * SCREEN_RATIO, height: 150 * SCREEN_RATIO}}
-          noBorder
-        />
+        <View
+          style={{
+            width: 200 * SCREEN_RATIO,
+            height: 200 * SCREEN_RATIO,
+            justifyContent: 'center',
+            alignItems: 'center'
+          }}>
+          <BaseImage
+            isLocal
+            source={Resources.qrBarbour}
+            style={{width: 150 * SCREEN_RATIO, height: 150 * SCREEN_RATIO}}
+            noBorder
+          />
+          <BaseImage
+            isLocal
+            source={Resources.sampleText}
+            style={{
+              height: 200 * SCREEN_RATIO,
+              width: 200 * SCREEN_RATIO,
+              position: 'absolute'
+            }}
+            noBorder
+            resizeMode="contain"
+          />
+        </View>
       </View>
     </View>
   );

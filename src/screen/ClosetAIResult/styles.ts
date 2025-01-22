@@ -83,7 +83,8 @@ const styles = StyleSheet.create({
     fontFamily: FONT.pretendardSemiBold,
     fontSize: 30 * SCREEN_RATIO,
     color: ROOT.text_white,
-    width: '80%'
+    width: '100%',
+    textAlign: 'justify'
   },
 
   robot: {
