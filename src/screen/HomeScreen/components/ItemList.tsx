@@ -2,10 +2,12 @@ import React, {useCallback} from 'react';
 import {
   ActivityIndicator,
   ListRenderItemInfo,
+  StyleProp,
   StyleSheet,
   Text,
   TouchableOpacity,
-  View
+  View,
+  ViewStyle
 } from 'react-native';
 import {FONT, ROOT, SCREEN_RATIO} from '../../../global';
 import {ItemMainDataObj} from '../../../types';
@@ -129,9 +131,14 @@ const styles = StyleSheet.create({
 interface ListItemProps {
   item: ItemMainDataObj;
   selectItem?: (item: any) => void;
+  style?: StyleProp<ViewStyle>;
 }
 
-export const ListItem: React.FC<ListItemProps> = ({item, selectItem}) => {
+export const ListItem: React.FC<ListItemProps> = ({
+  item,
+  selectItem,
+  style
+}) => {
   const {thumbnail, coupon, normalPrice, title, brand} = item;
 
   const onPress = () => selectItem && selectItem(item);
@@ -139,7 +146,7 @@ export const ListItem: React.FC<ListItemProps> = ({item, selectItem}) => {
 
   return (
     <TouchableOpacity
-      style={styles.itemCont}
+      style={[styles.itemCont, style]}
       onPress={onPress}
       disabled={selectItem ? false : true}>
       <View style={styles.imgCont}>

@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 import React, {useContext, useEffect, useMemo, useState} from 'react';
 import {
   backgroundGradColors,
@@ -33,7 +34,6 @@ import Animated, {
 
 interface ParamsObject {
   aiScanResult: AIAnalyseResult;
-  userId: number;
   taskId: string;
 }
 
@@ -61,7 +61,7 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
   const [isLoading, setIsLoading] = useState(true);
   const contOpacity = useSharedValue(0);
 
-  const {aiScanResult, taskId, userId} = route.params;
+  const {aiScanResult, taskId} = route.params;
 
   const getAnalyzeData = async () =>
     await ItemAPIController.getTaskDetail(route.params.taskId);
@@ -105,7 +105,7 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
 
   // Go to enter phone number screen
   const handleShare = () =>
-    navigation.navigate(ScenceKey.HomeShareOne, {userId, taskId});
+    navigation.navigate(ScenceKey.HomeShareOne, {taskId});
   const handleGoBack = () => navigation.navigate(ScenceKey.HomeAIScan);
   const onLayout = (e: LayoutChangeEvent) => {
     const {

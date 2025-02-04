@@ -11,7 +11,13 @@ export const queryClient = new QueryClient();
 
 function App(): React.JSX.Element {
   useEffect(() => {
-    checkForMirrorUpdate();
+    const interval = setInterval(async () => {
+      const res = await checkForMirrorUpdate();
+      console.log('update check');
+      if (res !== 'network') {
+        clearInterval(interval);
+      }
+    }, 2000);
   }, []);
 
   return (

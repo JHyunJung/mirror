@@ -11,7 +11,6 @@ import {RouteProp} from '@react-navigation/native';
 const PHONE_REGEX = /(\d)(\d)(\d)(\d)(\d)(\d)(\d)(\d)(\d)(\d)/;
 
 interface ParamsObject {
-  userId: number;
   taskId: string;
 }
 
@@ -53,11 +52,7 @@ const HomeShareOne: React.FC<Props> = ({route, navigation}) => {
   const goBack = () => navigation.goBack();
 
   const sendPhone = () =>
-    AuthAPIController.updatePhone(
-      phone,
-      route.params.userId,
-      route.params.taskId
-    )
+    AuthAPIController.updatePhone(phone, route.params.taskId)
       .then(res => {
         if (res.success) {
           navigation.navigate(ScenceKey.HomeShareTwo);
@@ -71,6 +66,7 @@ const HomeShareOne: React.FC<Props> = ({route, navigation}) => {
         <SVGIcons.ArrowLeft />
       </TouchableOpacity>
       <View
+        // eslint-disable-next-line react-native/no-inline-styles
         style={{
           alignSelf: 'center',
           justifyContent: 'center',

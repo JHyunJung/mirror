@@ -60,7 +60,7 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
   }, [isFocused]);
 
   const dataList: SentimentType[] = useMemo(() => {
-    if (!statistic) return [];
+    if (!statistic?.sentiments) return [];
 
     return Object.entries(
       statistic.sentiments as HomeStatisticSentiments

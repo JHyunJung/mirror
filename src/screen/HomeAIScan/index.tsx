@@ -2,22 +2,15 @@ import React, {useContext, useMemo, useState} from 'react';
 import {
   ageOptions,
   backgroundGradColors,
-  genderMappingBE,
   ScenceKey,
   SCREEN_RATIO
 } from '../../global';
 import GradientBackgroundWrapper from '../../components/GradientBackgroundWrapper';
-import {
-  AIScanRegister,
-  AppContextType,
-  GenderKey,
-  GenericRouteType
-} from '../../types';
+import {AppContextType, GenderKey, GenericRouteType} from '../../types';
 import {AppContext} from '../../app/context/AppContext';
 import styles from './styles';
 import {Text, TouchableOpacity, View} from 'react-native';
 import {AgeOptions, GenderOptions} from '../HomeScreen/components/MainSection';
-import {CommonAPIController} from '../../api/common';
 import {formatText} from '../../utils/node';
 
 const HomeAIScan: React.FC<GenericRouteType> = ({navigation}) => {
@@ -29,23 +22,8 @@ const HomeAIScan: React.FC<GenericRouteType> = ({navigation}) => {
     [trans.aiScanStep1.select]
   );
 
-  const goCamera = (mirrorUserId: number) =>
-    navigation.navigate(ScenceKey.HomeCamera, {mirrorUserId});
-  const registerMirrorUser = async () =>
-    await CommonAPIController.registerUser(
-      age.toString(),
-      genderMappingBE[gender]
-    );
-
   const handleSubmit = () => {
-    registerMirrorUser().then(res => {
-      if (res.success) {
-        goCamera((res.data as AIScanRegister).userId);
-      }
-    });
-
-    // For testing purpose
-    // goCamera(3461);
+    navigation.navigate(ScenceKey.HomeCamera, {age, gender});
   };
 
   return (

@@ -33,14 +33,14 @@ export class AuthAPIController {
     );
   }
 
-  static async updatePhone(phone: string, userId: number, taskId: string) {
+  static async updatePhone(phone: string, taskId: string) {
     return await genericPostAPIExecutionWithArgs(
-      {phone, userId, taskId},
+      {phone, taskId},
       postAPIWithArgs,
-      'user/update/phone',
+      'item/update/phone',
       'mirror',
-      false,
-      false
+      true,
+      true
     );
   }
 }

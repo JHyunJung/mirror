@@ -6,6 +6,7 @@ import {AppContext} from '../../app/context/AppContext';
 import {
   AIScanResult,
   AppContextType,
+  GenderKey,
   GenericRouteType,
   TaskStatusDataObj
 } from '../../types';
@@ -19,7 +20,8 @@ import FastImage from 'react-native-fast-image';
 import GIFS from '../../../assets/gif';
 
 interface ParamsObject {
-  mirrorUserId: number;
+  age: number;
+  gender: GenderKey;
 }
 
 type ParamListBase = {
@@ -91,7 +93,8 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
         type: 'image/jpeg',
         name: 'mirror-image.jpg'
       });
-      formData.append('mirrorUserId', route.params.mirrorUserId);
+      formData.append('age', route.params.age);
+      formData.append('gender', route.params.gender === 'male' ? 'M' : 'W');
 
       // For testing purpose
       // setTaskId(testTaskId);
@@ -132,7 +135,6 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
 
                       navigation.navigate(ScenceKey.HomeAIResult, {
                         aiScanResult: detailRes.data,
-                        userId: route.params.mirrorUserId,
                         taskId
                       });
                     }
@@ -153,7 +155,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
 
       return () => clearInterval(interval);
     }
-  }, [navigation, route.params.mirrorUserId, taskId, isFocused]);
+  }, [navigation, taskId, isFocused]);
 
   // Testing only
   // useEffect(() => {

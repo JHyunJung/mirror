@@ -1,5 +1,5 @@
 import React, {useContext, useEffect, useMemo, useState} from 'react';
-import {Resources, SCREEN_RATIO, SVGIcons} from '../../global';
+import {SCREEN_RATIO, SVGIcons} from '../../global';
 import {
   AIAnalyseResult,
   AIScanResult,
@@ -22,7 +22,6 @@ import {ItemAPIController} from '../../api/item';
 import {ItemContext} from '../../app/context/ItemContext';
 import {ItemRecommendData} from '../../api/types';
 import ImageAnalytic from './components/ImageAnalytic';
-import BaseImage from '../../components/BaseImage';
 
 interface ParamsObject {
   aiScanResult: AIScanResult;

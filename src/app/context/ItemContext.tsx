@@ -1,7 +1,8 @@
 import {useQuery} from '@tanstack/react-query';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {ItemAPIController} from '../../api/item';
 import {ItemRecommendData} from '../../api/types';
+import {isValidToken} from '../../utils/auth';
 const ItemContext = React.createContext<any>(null);
 
 const ItemContextProvider: React.FC<{children: React.ReactNode}> = ({
@@ -11,6 +12,12 @@ const ItemContextProvider: React.FC<{children: React.ReactNode}> = ({
   const [itemRecommend, setItemRecommend] = useState<ItemRecommendData | null>(
     null
   );
+  const [token, setToken] = useState();
+
+  useEffect(() => {
+    !token && isValidToken().then(token => setToken(token));
+  }, [token]);
+
   const [update, setUpdate] = useState(false);
   const {data: statistic} = useQuery({
     queryKey: ['item-statistic', update],

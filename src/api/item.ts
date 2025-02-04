@@ -17,7 +17,7 @@ export class ItemAPIController {
       'mirror',
       'item/statistics',
       undefined,
-      false,
+      true,
       true
     );
   }
@@ -28,7 +28,8 @@ export class ItemAPIController {
       'mirror',
       'item/filter',
       {...params},
-      false
+      true,
+      true
     );
   }
 
@@ -63,6 +64,7 @@ export class ItemAPIController {
       'mirror',
       `item/${taskId}`,
       undefined,
+      true,
       true
     );
   }
@@ -73,6 +75,7 @@ export class ItemAPIController {
       'recommend',
       `mirror/item/${taskId}`,
       undefined,
+      true,
       true
     );
   }
@@ -88,7 +91,8 @@ export class ItemAPIController {
       'recommend',
       `mirror/filter`,
       {age, brandName, gender, weatherMsg},
-      false
+      true,
+      true
     );
   }
 

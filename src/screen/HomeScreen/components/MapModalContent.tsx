@@ -1,5 +1,12 @@
-import React from 'react';
-import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {
+  ActivityIndicator,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
+} from 'react-native';
 import {ItemMainDataObj, Translation} from '../../../types';
 import {ListItem} from './ItemList';
 import {
@@ -10,6 +17,7 @@ import {
   SCREEN_RATIO,
   SVGIcons
 } from '../../../global';
+import WebView from 'react-native-webview';
 
 interface Props {
   trans: Translation;
@@ -17,8 +25,24 @@ interface Props {
   setModal: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
+const debugging = `
+     // Debug
+     console = new Object();
+     console.log = function(log) {
+       window.webViewBridge.send("console", log);
+     };
+     console.debug = console.log;
+     console.info = console.log;
+     console.warn = console.log;
+     console.error = console.log;
+     `;
+
 const MapModalContent: React.FC<Props> = ({trans, item, setModal}) => {
   const onClose = () => setModal(false);
+  const [isLoading, setIsLoading] = useState(false);
+  // useEffect(() => {
+  //   setTimeout(() => setIsLoading(false), 3500);
+  // }, []);
 
   return (
     <View style={styles.root}>
@@ -29,8 +53,16 @@ const MapModalContent: React.FC<Props> = ({trans, item, setModal}) => {
         </TouchableOpacity>
       </View>
       <View style={styles.mapCont}>
-        <ListItem item={item} />
-        <Image source={Resources.sampleMap} style={styles.map} />
+        <ListItem item={item} style={{marginBottom: 20}} />
+        <View style={styles.map}>
+          {isLoading && <ActivityIndicator style={styles.loader} />}
+          {/* <WebView
+            source={{
+              uri: 'https://shared-web-106819889753.asia-northeast3.run.app/map/DKNY'
+            }}
+          /> */}
+          <Image source={Resources.sampleMap} style={styles.map} />
+        </View>
         <Image source={Resources.sampleText} style={styles.sample} />
       </View>
     </View>
@@ -71,17 +103,35 @@ const styles = StyleSheet.create({
 
   mapCont: {
     flexDirection: 'row',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    gap: 20 * SCREEN_RATIO
   },
 
   map: {
-    width: 579 * SCREEN_RATIO,
-    height: 437 * SCREEN_RATIO
+    flexGrow: 1,
+    maxWidth: 579 * SCREEN_RATIO,
+    // maxWidth: 500 * SCREEN_RATIO,
+    maxHeight: 437 * SCREEN_RATIO,
+    borderRadius: 5,
+    // borderWidth: 1,
+    // borderColor: ROOT.text_white,
+    padding: 6
   },
 
   sample: {
     position: 'absolute',
     right: '15%',
     top: '25%'
+  },
+
+  loader: {
+    position: 'absolute',
+    flex: 1,
+    zIndex: 9999,
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: ROOT.grey
   }
 });

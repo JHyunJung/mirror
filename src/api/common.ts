@@ -16,8 +16,8 @@ export class CommonAPIController {
       postAPIWithArgs,
       'register',
       'mirror/user',
-      false,
-      false
+      true,
+      true
     );
   }
 

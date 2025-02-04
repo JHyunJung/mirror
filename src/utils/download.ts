@@ -2,7 +2,7 @@
 import {Alert} from 'react-native';
 import RNFS from 'react-native-fs';
 import {NativeModules} from 'react-native';
-const CURRENT_VERSION = 6;
+const CURRENT_VERSION = 9;
 
 export interface VersionInfo {
   version: string;
@@ -13,11 +13,12 @@ export interface VersionInfo {
 const {AppInstaller} = NativeModules;
 
 // (1) Retrieve version info from server
-async function getMirrorAppVersion(): Promise<VersionInfo | null> {
+async function getMirrorAppVersion(): Promise<VersionInfo | null | 'network'> {
   try {
     // For an emulator, replace localhost with 10.0.2.2 if needed
     const response = await fetch(
-      'https://closet.samatti.com/api/v1/app/version?type=MIRROR&company=강원도교육청'
+      'https://closet.samatti.com/api/v1/app/version?type=MIRROR&company=현대백화점천호',
+      {}
     );
     const json = await response.json();
 
@@ -31,7 +32,7 @@ async function getMirrorAppVersion(): Promise<VersionInfo | null> {
     }
   } catch (error) {
     console.error('Version check failed:', error);
-    return null;
+    return 'network';
   }
 }
 
@@ -72,6 +73,10 @@ export async function checkForMirrorUpdate() {
   if (!info) {
     Alert.alert('Update check failed', 'Could not retrieve version info.');
     return;
+  }
+
+  if (info === 'network') {
+    return 'network';
   }
 
   // 2) Compare versions

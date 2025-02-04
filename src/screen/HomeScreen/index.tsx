@@ -12,7 +12,6 @@ import {GenderKey, GenericRouteType} from '../../types/common';
 import {AppContext} from '../../app/context/AppContext';
 import {
   AppContextType,
-  ItemContextType,
   ItemMainDataObj,
   PermissionContextType
 } from '../../types';
@@ -21,8 +20,7 @@ import StatisticSection from './components/StatisticSection';
 import MainSection from './components/MainSection';
 import BasePopupModal from '../../components/BasePopupModal';
 import MapModalContent from './components/MapModalContent';
-import {HomeStatisticSentiments} from '../../api/types';
-import {ItemContext} from '../../app/context/ItemContext';
+import {HomeStatisticData, HomeStatisticSentiments} from '../../api/types';
 import {PermissionContext} from '../../app/context/PermissionContext';
 import {useQuery} from '@tanstack/react-query';
 import {ItemAPIController} from '../../api/item';
@@ -45,7 +43,6 @@ export type SentimentKeys = keyof typeof sentimentMapping;
 
 const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
   const {trans} = useContext<AppContextType>(AppContext);
-  const {statistic} = useContext<ItemContextType>(ItemContext);
   const {weather} = useContext<PermissionContextType>(PermissionContext);
   const [gender, setGender] = useState<GenderKey>('female');
   const [age, setAge] = useState(ageOptions[0]);
@@ -54,11 +51,22 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
 
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const getStatistic = async () => await ItemAPIController.getStatistic();
+
+  const [update, setUpdate] = useState(false);
+  const {data: statistic} = useQuery({
+    queryKey: ['item-statistic', update],
+    queryFn: getStatistic,
+    retry: true
+  });
+
   const dataList: SentimentType[] = useMemo(() => {
-    if (!statistic || !Object.keys(statistic.sentiments).length) return [];
+    if (!statistic?.success || !statistic.data.sentiments) return [];
+
+    const {sentiments} = statistic?.data as unknown as HomeStatisticData;
 
     return Object.entries(
-      statistic.sentiments as Partial<HomeStatisticSentiments>
+      sentiments as Partial<HomeStatisticSentiments>
     ).reduce((acc: Array<SentimentType>, [key, value]) => {
       acc.push({name: key, count: value});
 
@@ -125,7 +133,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
         <StatisticSection
           trans={trans}
           navigation={navigation}
-          data={statistic}
+          data={statistic?.data as HomeStatisticData}
           setActiveIndex={setActiveIndex}
           activeSentiment={activeSent}
           activeIndex={activeIndex}
