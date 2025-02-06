@@ -68,6 +68,9 @@ export interface ItemRecommendObj {
   mobile_link: string | null;
   scores: number;
   sentence: string;
+  sap_price: number | null;
+  event_words: string | null;
+  floorMap: string | null;
   coupon: string;
   normal_price: number;
   category_name4: string | null;
@@ -104,6 +107,7 @@ export interface ItemMainDataObj {
   manufactureDefineNumber: string;
   normalPrice: number;
   sapPrice: number;
+  floorMap: string;
   season: string;
   supplierName: string;
   thumbnail: string;

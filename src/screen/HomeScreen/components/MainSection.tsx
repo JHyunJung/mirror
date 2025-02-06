@@ -212,7 +212,7 @@ const PillButton: React.FC<PillBtnProps> = memo(
 
 const styles = StyleSheet.create({
   root: {
-    marginTop: 30 * SCREEN_RATIO,
+    marginTop: 11 * SCREEN_RATIO,
     borderWidth: 2 * SCREEN_RATIO,
     borderColor: ROOT.primary,
     borderRadius: 20 * SCREEN_RATIO,

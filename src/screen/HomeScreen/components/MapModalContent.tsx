@@ -1,23 +1,9 @@
-import React, {useEffect, useState} from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View
-} from 'react-native';
+import React from 'react';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {ItemMainDataObj, Translation} from '../../../types';
 import {ListItem} from './ItemList';
-import {
-  FONT,
-  hitSlop,
-  Resources,
-  ROOT,
-  SCREEN_RATIO,
-  SVGIcons
-} from '../../../global';
-import WebView from 'react-native-webview';
+import {FONT, hitSlop, ROOT, SCREEN_RATIO, SVGIcons} from '../../../global';
+import BaseImage from '../../../components/BaseImage';
 
 interface Props {
   trans: Translation;
@@ -25,24 +11,9 @@ interface Props {
   setModal: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const debugging = `
-     // Debug
-     console = new Object();
-     console.log = function(log) {
-       window.webViewBridge.send("console", log);
-     };
-     console.debug = console.log;
-     console.info = console.log;
-     console.warn = console.log;
-     console.error = console.log;
-     `;
-
 const MapModalContent: React.FC<Props> = ({trans, item, setModal}) => {
   const onClose = () => setModal(false);
-  const [isLoading, setIsLoading] = useState(false);
-  // useEffect(() => {
-  //   setTimeout(() => setIsLoading(false), 3500);
-  // }, []);
+  // const [isLoading, setIsLoading] = useState(false);
 
   return (
     <View style={styles.root}>
@@ -54,16 +25,11 @@ const MapModalContent: React.FC<Props> = ({trans, item, setModal}) => {
       </View>
       <View style={styles.mapCont}>
         <ListItem item={item} style={{marginBottom: 20}} />
-        <View style={styles.map}>
-          {isLoading && <ActivityIndicator style={styles.loader} />}
-          {/* <WebView
-            source={{
-              uri: 'https://shared-web-106819889753.asia-northeast3.run.app/map/DKNY'
-            }}
-          /> */}
-          <Image source={Resources.sampleMap} style={styles.map} />
+        <View style={styles.mapWrapper}>
+          {/* {isLoading && <ActivityIndicator style={styles.loader} />} */}
+          <BaseImage source={item.floorMap} noBorder style={styles.map} />
         </View>
-        <Image source={Resources.sampleText} style={styles.sample} />
+        {/* <Image source={Resources.sampleText} style={styles.sample} /> */}
       </View>
     </View>
   );
@@ -107,31 +73,20 @@ const styles = StyleSheet.create({
     gap: 20 * SCREEN_RATIO
   },
 
-  map: {
+  mapWrapper: {
     flexGrow: 1,
     maxWidth: 579 * SCREEN_RATIO,
     // maxWidth: 500 * SCREEN_RATIO,
     maxHeight: 437 * SCREEN_RATIO,
-    borderRadius: 5,
-    // borderWidth: 1,
-    // borderColor: ROOT.text_white,
-    padding: 6
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: ROOT.text_white,
+    padding: 20
   },
 
-  sample: {
-    position: 'absolute',
-    right: '15%',
-    top: '25%'
-  },
-
-  loader: {
-    position: 'absolute',
-    flex: 1,
-    zIndex: 9999,
+  map: {
     width: '100%',
     height: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: ROOT.grey
+    borderRadius: 10
   }
 });

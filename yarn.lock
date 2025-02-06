@@ -3156,6 +3156,7 @@ __metadata:
     react-native-linear-gradient: ^2.8.3
     react-native-mmkv: ^2.12.2
     react-native-modal: ^13.0.1
+    react-native-orientation-locker: ^1.7.0
     react-native-pager-view: ^6.3.3
     react-native-photo-manipulator: ^1.7.2
     react-native-reanimated: ^3.16.6
@@ -3164,6 +3165,7 @@ __metadata:
     react-native-svg: ^15.4.0
     react-native-tab-view: ^3.5.2
     react-native-video: ^6.8.2
+    react-native-vision-camera: ^4.6.3
     react-native-webview: ^13.12.5
     react-test-renderer: 18.2.0
     typescript: 5.0.4
@@ -8557,6 +8559,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-native-orientation-locker@npm:^1.7.0":
+  version: 1.7.0
+  resolution: "react-native-orientation-locker@npm:1.7.0"
+  peerDependencies:
+    react: ">=16.13.1"
+    react-native: ">=0.63.2"
+    react-native-windows: ">=0.63.3"
+  peerDependenciesMeta:
+    react-native-windows:
+      optional: true
+  checksum: 495010b3150adcbc1dcb24e0ca5c13838f02dbcee7c6ec391fe07bd47f9b75ac57b0ec1144aaab5d6ed62e7a354497e9fa5399359d896099ecbea439908817cf
+  languageName: node
+  linkType: hard
+
 "react-native-pager-view@npm:^6.3.3":
   version: 6.7.0
   resolution: "react-native-pager-view@npm:6.7.0"
@@ -8653,6 +8669,26 @@ __metadata:
     react: "*"
     react-native: "*"
   checksum: 6752e0d30bcb7e2c36861eacd8528e286b4831d1cdc6e903390e1ff361574816bad3c6a7ff0166546fa90386d71132f1e52a7d3ec93ecdb33f9413bee668f450
+  languageName: node
+  linkType: hard
+
+"react-native-vision-camera@npm:^4.6.3":
+  version: 4.6.3
+  resolution: "react-native-vision-camera@npm:4.6.3"
+  peerDependencies:
+    "@shopify/react-native-skia": "*"
+    react: "*"
+    react-native: "*"
+    react-native-reanimated: "*"
+    react-native-worklets-core: "*"
+  peerDependenciesMeta:
+    "@shopify/react-native-skia":
+      optional: true
+    react-native-reanimated:
+      optional: true
+    react-native-worklets-core:
+      optional: true
+  checksum: ea75d22d465caa054642d38b4953e92b7f88da1860ac0e1d3f8cdeab27ab8093dfcdbe1ac6dca2e2c9d38bd1eb07a361cde96438d29238c55662fb31fa6d6227
   languageName: node
   linkType: hard
 

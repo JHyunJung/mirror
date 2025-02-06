@@ -14,6 +14,7 @@ import {ScenceKey, SCREEN_RATIO} from '../../global';
 import {RouteProp, useIsFocused} from '@react-navigation/native';
 import {ItemAPIController} from '../../api/item';
 import {Camera, CameraType} from 'react-native-camera-kit';
+// import {Camera, useCameraDevice} from 'react-native-vision-camera';
 import {Image as Compressor} from 'react-native-compressor';
 import RNPhotoManipulator, {FlipMode} from 'react-native-photo-manipulator';
 import FastImage from 'react-native-fast-image';
@@ -49,11 +50,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
   // Handle Capture image from front Camera
   const handleCapture = async () => {
     const {uri} = await cameraRef.current.capture();
-    const flipped = await RNPhotoManipulator.flipImage(
-      uri,
-      FlipMode.Horizontal
-    );
-
+    const flipped = await RNPhotoManipulator.flipImage(uri, FlipMode.Vertical);
     Compressor.compress(flipped as unknown as string, {
       compressionMethod: 'auto',
       quality: 0.8
@@ -70,13 +67,11 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
     const countdown = setInterval(() => {
       setTimeLeft(state => state - 1);
     }, 1000);
-
     if (timeLeft === 0) {
       setBackDrop(true);
       handleCapture();
       clearInterval(countdown);
     }
-
     return () => {
       clearInterval(countdown);
       setBackDrop(false);
@@ -167,6 +162,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
   // }, [timeLeft])
 
   const isTimeout = useMemo(() => timeLeft < 6, [timeLeft]);
+  // const device = useCameraDevice('front');
 
   return (
     <View style={styles.root}>
@@ -187,11 +183,20 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
       <View style={[styles.cameraCont, isTimeout && styles.cameraTimeout]}>
         {photo && <Image src={photo} style={styles.photo} />}
         {/* Render Camera when no image capture */}
+        {/* {!photo && device && ( */}
+        {/* {device && (
+          <Camera
+            device={device}
+            style={styles.camera}
+            isActive
+            outputOrientation="preview"
+          />
+        )} */}
         {!photo && (
           <Camera
             ref={cameraRef}
-            cameraType={CameraType.Front}
             style={styles.camera}
+            cameraType={CameraType.Front}
           />
         )}
         <TextComponent trans={trans} timeLeft={timeLeft} />

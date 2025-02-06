@@ -1,8 +1,9 @@
-import React from 'react';
+import React, {useMemo, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {ItemRecommendObj, Translation} from '../../../types';
 import {
   FONT,
+  height,
   hitSlop,
   Resources,
   ROOT,
@@ -11,92 +12,134 @@ import {
 } from '../../../global';
 import BaseImage from '../../../components/BaseImage';
 import {formatText} from '../../../utils/node';
-import BaseTriangleIcon from '../../../components/BaseTriangleIcon';
+import BaseGestureView from '../../../components/BaseGestureView';
 
 interface Props {
   setModal: React.Dispatch<React.SetStateAction<boolean>>;
-  data: ItemRecommendObj | null;
+  data: ItemRecommendObj[] | null;
   trans: Translation;
   sentiment: string;
 }
 
 const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
   const handleClose = () => setModal(false);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const activeData = useMemo(() => data?.[activeIdx], [activeIdx, data]);
 
-  if (!data) {
+  if (!activeData) {
     return null;
   }
 
-  const {image_link, title, sentence, coupon, normal_price, brand} = data;
+  const {brand, coupon, image_link, normal_price, sentence, title} = activeData;
+
+  const onSwipeLeft = () =>
+    setActiveIdx(state => {
+      if (data && state < data.length - 1) {
+        return state + 1;
+      }
+
+      return state;
+    });
+
+  const onSwipeRight = () =>
+    setActiveIdx(state => {
+      if (state > 0) {
+        return state - 1;
+      }
+
+      return state;
+    });
 
   return (
     <View style={styles.root}>
       <View style={styles.header}>
-        <Text style={styles.step}>✨ AI분석 결과</Text>
+        <Text style={styles.step}>✨ 옷똑 AI가 알려주는</Text>
         <TouchableOpacity hitSlop={hitSlop} onPress={handleClose}>
           <SVGIcons.CloseButtonSVG />
         </TouchableOpacity>
       </View>
-      <Text style={styles.enjoyTxt}>어울리는 아이템을 추천해요!</Text>
-      <View
-        style={{
-          flexDirection: 'row',
-          marginTop: 40 * SCREEN_RATIO,
-          gap: 30 * SCREEN_RATIO
-        }}>
-        <BaseImage source={image_link} style={styles.img} resizeMode="cover" />
-        <View style={styles.main}>
-          <Text style={styles.brand}>{brand}</Text>
-          <Text style={styles.title}>{title}</Text>
-          <Text style={styles.price}>
-            {Number(coupon) > 0 && <Text style={styles.coupon}>{coupon}%</Text>}
-            {new Intl.NumberFormat('en-US').format(normal_price)}원
-          </Text>
-          <Text style={styles.sentence}>{sentence}</Text>
-        </View>
-      </View>
-      <View style={styles.separator} />
-      <View style={styles.notice}>
-        <View>{formatText(trans.aiRecommend.tryUs, styles.noticeTxt)}</View>
-      </View>
-      <View style={styles.qrCont}>
-        <BaseTriangleIcon
-          color={ROOT.text_white}
-          size={34}
-          style={{
-            transform: [
-              {
-                rotateZ: '180deg'
-              }
-            ],
-            marginTop: 24 * SCREEN_RATIO,
-            marginBottom: 32 * SCREEN_RATIO
-          }}
-        />
+      <Text style={styles.enjoyTxt}>당신을 위한 다섯 가지 아이템 추천!</Text>
+      <BaseGestureView onSwipeLeft={onSwipeLeft} onSwipeRight={onSwipeRight}>
         <View
           style={{
-            width: 200 * SCREEN_RATIO,
-            height: 200 * SCREEN_RATIO,
-            justifyContent: 'center',
-            alignItems: 'center'
+            flexDirection: 'row',
+            marginTop: 40 * SCREEN_RATIO,
+            gap: 30 * SCREEN_RATIO
           }}>
+          <BaseImage
+            source={image_link}
+            style={styles.img}
+            resizeMode="cover"
+          />
+          <View style={styles.main}>
+            <Text style={styles.brand}>{brand}</Text>
+            <Text style={styles.title}>{title}</Text>
+            <Text style={styles.price}>
+              {Number(coupon) > 0 && (
+                <Text style={styles.coupon}>{coupon}%</Text>
+              )}
+              {new Intl.NumberFormat('en-US').format(normal_price)}원
+            </Text>
+            <Text style={styles.sentence}>{sentence}</Text>
+          </View>
+        </View>
+      </BaseGestureView>
+      <View style={styles.btnCont}>
+        <TouchableOpacity onPress={onSwipeRight}>
+          <BaseImage
+            source={Resources.icons.left}
+            isLocal
+            noBorder
+            style={styles.arrowIcon}
+          />
+        </TouchableOpacity>
+        <Text style={styles.countTxt}>
+          {activeIdx + 1}/{data?.length}
+        </Text>
+        {activeIdx === 0 ? (
+          <BaseImage
+            source={Resources.swipeNotice}
+            isLocal
+            noBorder
+            resizeMode="contain"
+            style={styles.swipeNotice}
+          />
+        ) : null}
+        <TouchableOpacity onPress={onSwipeLeft}>
+          <BaseImage
+            source={Resources.icons.right}
+            isLocal
+            noBorder
+            style={styles.arrowIcon}
+          />
+        </TouchableOpacity>
+      </View>
+      <View style={styles.separator} />
+      <View style={styles.couponCont}>
+        <BaseImage
+          source={Resources.couponIcon}
+          style={styles.couponIcon}
+          isLocal
+          noBorder
+          resizeMode="contain"
+        />
+        <Text style={styles.discountTxt}>
+          신상품 구매 시, 10% 할인 두팩 반팔티 증정 (한정수량, 브랜드 멤버십
+          가입 시 적용 가능)
+        </Text>
+      </View>
+      <View style={styles.qrCont}>
+        <View style={styles.mapCont}>
           <BaseImage
             isLocal
             source={Resources.qrBarbour}
-            style={{width: 150 * SCREEN_RATIO, height: 150 * SCREEN_RATIO}}
-            noBorder
-          />
-          <BaseImage
-            isLocal
-            source={Resources.sampleText}
-            style={{
-              height: 200 * SCREEN_RATIO,
-              width: 200 * SCREEN_RATIO,
-              position: 'absolute'
-            }}
-            noBorder
+            style={{flex: 1, borderRadius: 8 * SCREEN_RATIO}}
             resizeMode="contain"
+            noBorder
           />
+        </View>
+        <View style={styles.notice}>
+          <View>{formatText(trans.aiRecommend.tryUs, styles.noticeTxt)}</View>
         </View>
       </View>
     </View>
@@ -108,13 +151,14 @@ export default PopupRecommendContent;
 const styles = StyleSheet.create({
   root: {
     paddingHorizontal: 50 * SCREEN_RATIO,
+    paddingTop: 52 * SCREEN_RATIO,
+    paddingBottom: 94 * SCREEN_RATIO,
     paddingVertical: 40 * SCREEN_RATIO,
     borderRadius: 10 * SCREEN_RATIO,
     borderWidth: 2 * SCREEN_RATIO,
     borderColor: ROOT.warm_grey,
     backgroundColor: ROOT.dark_grey,
-    marginHorizontal: 24 * SCREEN_RATIO,
-    bottom: 70
+    marginHorizontal: 24 * SCREEN_RATIO
   },
 
   step: {
@@ -146,6 +190,7 @@ const styles = StyleSheet.create({
   img: {
     flex: 1,
     height: '100%',
+    minHeight: 462 * SCREEN_RATIO,
     borderRadius: 10 * SCREEN_RATIO,
     borderWidth: 2 * SCREEN_RATIO,
     borderColor: ROOT.warm_grey
@@ -193,8 +238,9 @@ const styles = StyleSheet.create({
     backgroundColor: ROOT.gray_5c,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 48 * SCREEN_RATIO,
-    borderRadius: 121 * SCREEN_RATIO,
+    marginTop: 24 * SCREEN_RATIO,
+    width: '100%',
+    borderRadius: 10 * SCREEN_RATIO,
     borderWidth: 1 * SCREEN_RATIO,
     borderColor: ROOT.text_white,
     paddingVertical: 22 * SCREEN_RATIO
@@ -212,13 +258,71 @@ const styles = StyleSheet.create({
     height: 1 * SCREEN_RATIO,
     width: '100%',
     backgroundColor: ROOT.text_white,
-    marginTop: 102 * SCREEN_RATIO
+    marginTop: 69 * SCREEN_RATIO
   },
 
   qrCont: {
     alignSelf: 'center',
     justifyContent: 'center',
     alignItems: 'center',
+    width: 574 * SCREEN_RATIO,
     marginBottom: 24 * SCREEN_RATIO
+  },
+
+  discountTxt: {
+    color: ROOT.text_white,
+    fontFamily: FONT.pretendardSemiBold,
+    fontSize: 20 * SCREEN_RATIO
+  },
+
+  couponCont: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 8 * SCREEN_RATIO,
+    marginTop: 32 * SCREEN_RATIO,
+    marginBottom: 24 * SCREEN_RATIO
+  },
+
+  couponIcon: {
+    height: 30 * SCREEN_RATIO,
+    width: 30 * SCREEN_RATIO
+  },
+
+  mapCont: {
+    width: '100%',
+    height: 437 * SCREEN_RATIO,
+    paddingHorizontal: 17 * SCREEN_RATIO,
+    paddingVertical: 19 * SCREEN_RATIO,
+    borderRadius: 8 * SCREEN_RATIO,
+    borderWidth: 2,
+    borderColor: ROOT.text_white
+  },
+
+  btnCont: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 44 * SCREEN_RATIO,
+    marginTop: 54 * SCREEN_RATIO
+  },
+
+  countTxt: {
+    fontFamily: FONT.pretendardBold,
+    fontSize: 32 * SCREEN_RATIO,
+    color: ROOT.text_white
+  },
+
+  arrowIcon: {
+    width: 60 * SCREEN_RATIO,
+    height: 60 * SCREEN_RATIO
+  },
+
+  swipeNotice: {
+    position: 'absolute',
+    top: 70,
+    right: 20,
+    width: 338 * SCREEN_RATIO,
+    height: 70 * SCREEN_RATIO
   }
 });
