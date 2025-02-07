@@ -1,5 +1,5 @@
 import React, {useContext, useEffect, useMemo, useRef, useState} from 'react';
-import {Alert, Image, Text, View} from 'react-native';
+import {ActivityIndicator, Alert, Image, Text, View} from 'react-native';
 import styles from './styles';
 import TextComponent from './components/TextComponent';
 import {AppContext} from '../../app/context/AppContext';
@@ -16,9 +16,10 @@ import {ItemAPIController} from '../../api/item';
 import {Camera, CameraType} from 'react-native-camera-kit';
 // import {Camera, useCameraDevice} from 'react-native-vision-camera';
 import {Image as Compressor} from 'react-native-compressor';
-import RNPhotoManipulator, {FlipMode} from 'react-native-photo-manipulator';
+// import RNPhotoManipulator, {FlipMode} from 'react-native-photo-manipulator';
 import FastImage from 'react-native-fast-image';
 import GIFS from '../../../assets/gif';
+// import {useCustomFrameProcessor} from '../../hooks/useFrameProcessor';
 
 interface ParamsObject {
   age: number;
@@ -42,6 +43,9 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
   const [isLoading, setIsLoading] = useState(false);
   const [timeLeft, setTimeLeft] = useState(10);
   const isFocused = useIsFocused();
+  const [scanStatus, setScanStatus] = useState<
+    TaskStatusDataObj['status'] | undefined
+  >();
 
   useEffect(() => {
     setTimeLeft(10);
@@ -50,10 +54,10 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
   // Handle Capture image from front Camera
   const handleCapture = async () => {
     const {uri} = await cameraRef.current.capture();
-    const flipped = await RNPhotoManipulator.flipImage(uri, FlipMode.Vertical);
-    Compressor.compress(flipped as unknown as string, {
+    // const flipped = await RNPhotoManipulator.flipImage(uri, FlipMode.Vertical);
+    Compressor.compress(uri as unknown as string, {
       compressionMethod: 'auto',
-      quality: 0.8
+      quality: 1
     })
       .then(compress => {
         setPhoto(compress);
@@ -90,15 +94,12 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
       });
       formData.append('age', route.params.age);
       formData.append('gender', route.params.gender === 'male' ? 'M' : 'W');
-
       // For testing purpose
       // setTaskId(testTaskId);
-
       ItemAPIController.addItemTask(formData)
         .then(res => {
           if (res.success) {
             const {taskId: id} = res.data as AIScanResult;
-
             setTaskId(id);
             setBackDrop(false);
           } else {
@@ -114,10 +115,19 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
   }, [photo]);
 
   useEffect(() => {
+    if (scanStatus === 'FAILED') {
+      setTimeout(() => navigation.navigate(ScenceKey.HomeScreen), 3000);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scanStatus]);
+
+  useEffect(() => {
     if (taskId) {
       const interval = setInterval(
         () =>
           ItemAPIController.getTaskStatus(taskId).then(res => {
+            console.log(res);
+
             if (res?.success) {
               const {status} = res.data as TaskStatusDataObj;
 
@@ -138,6 +148,9 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
                     console.log(err);
                     setIsLoading(false);
                   });
+              } else if (status === 'FAILED') {
+                setScanStatus(status);
+                clearInterval(interval);
               }
 
               if (!isFocused) {
@@ -148,7 +161,10 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
         400
       );
 
-      return () => clearInterval(interval);
+      return () => {
+        clearInterval(interval);
+        setScanStatus(undefined);
+      };
     }
   }, [navigation, taskId, isFocused]);
 
@@ -162,6 +178,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
   // }, [timeLeft])
 
   const isTimeout = useMemo(() => timeLeft < 6, [timeLeft]);
+  const isScanFailed = useMemo(() => scanStatus === 'FAILED', [scanStatus]);
   // const device = useCameraDevice('front');
 
   return (
@@ -170,14 +187,29 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
         <View style={styles.timeOutCont}>
           <View style={styles.backDrop} />
           <View style={styles.analyzeCont}>
-            <Text style={styles.analyseTxt}>AI가 분석 중이에요!</Text>
-            <Text style={styles.analyseTxt}>잠시만 기다려주세요</Text>
+            <Text style={styles.analyseTxt}>
+              {isScanFailed
+                ? '분석이 완료되지 않았어요!'
+                : 'AI가 분석 중이에요!'}
+            </Text>
+            <Text style={styles.analyseTxt}>
+              {isScanFailed
+                ? '잠시 후 첫 화면으로 이동해요'
+                : '잠시만 기다려주세요'}
+            </Text>
           </View>
-          <FastImage
-            source={GIFS.sandClock}
-            style={{width: 200 * SCREEN_RATIO, height: 200 * SCREEN_RATIO}}
-            resizeMode="contain"
-          />
+          {isScanFailed ? (
+            <ActivityIndicator
+              size="large"
+              style={{marginTop: 145 * SCREEN_RATIO}}
+            />
+          ) : (
+            <FastImage
+              source={GIFS.sandClock}
+              style={{width: 200 * SCREEN_RATIO, height: 200 * SCREEN_RATIO}}
+              resizeMode="contain"
+            />
+          )}
         </View>
       )}
       <View style={[styles.cameraCont, isTimeout && styles.cameraTimeout]}>

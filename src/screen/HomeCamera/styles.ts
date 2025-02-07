@@ -18,13 +18,21 @@ const styles = StyleSheet.create({
   cameraCont: {
     flex: 1,
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.primary
+    borderColor: ROOT.primary,
+    justifyContent: 'center'
     // borderRadius: 20 * SCREEN_RATIO
   },
 
   camera: {
-    flex: 1
+    width: '100%',
+    maxHeight: '100%',
+    aspectRatio: 9 / 16
     // borderRadius: 20 * SCREEN_RATIO
+    // transform: [
+    //   {
+    //     rotate: '-90deg'
+    //   }
+    // ]
   },
 
   photo: {

@@ -119,6 +119,6 @@ export interface TaskStatusDataObj {
   closetId: number;
   defaultImagePath: string;
   itemList: any;
-  status: 'DONE' | 'PENDING';
+  status: 'DONE' | 'PENDING' | 'FAILED';
   taskId: string;
 }

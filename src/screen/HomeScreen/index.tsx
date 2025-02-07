@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     paddingHorizontal: 80 * SCREEN_RATIO,
-    paddingVertical: 64 * SCREEN_RATIO,
+    paddingBottom: 64 * SCREEN_RATIO,
     justifyContent: 'space-between'
   },
 
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.eliceBold,
     fontSize: 50 * SCREEN_RATIO,
     color: ROOT.text_white,
-    letterSpacing: -18
+    letterSpacing: -16
   },
   aiGreen: {
     fontFamily: FONT.pretendardXBold,

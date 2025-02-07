@@ -167,7 +167,9 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
           />
         </View>
         <View style={styles.notice}>
-          <View>{formatText(trans.aiRecommend.tryUs, styles.noticeTxt)}</View>
+          <Text style={styles.noticeTxt}>
+            지도에서 매장 위치를 확인하고 추천받은 상품을 바로 착용해 보세요!
+          </Text>
         </View>
       </View>
     </View>
@@ -180,7 +182,7 @@ const styles = StyleSheet.create({
   root: {
     paddingHorizontal: 50 * SCREEN_RATIO,
     paddingTop: 52 * SCREEN_RATIO,
-    paddingBottom: 94 * SCREEN_RATIO,
+    paddingBottom: 50 * SCREEN_RATIO,
     paddingVertical: 40 * SCREEN_RATIO,
     borderRadius: 10 * SCREEN_RATIO,
     borderWidth: 2 * SCREEN_RATIO,
@@ -263,20 +265,20 @@ const styles = StyleSheet.create({
   },
 
   notice: {
-    backgroundColor: ROOT.gray_5c,
+    // backgroundColor: ROOT.gray_5c,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 24 * SCREEN_RATIO,
     width: '100%',
-    borderRadius: 10 * SCREEN_RATIO,
-    borderWidth: 1 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
-    paddingVertical: 22 * SCREEN_RATIO
+    borderRadius: 10 * SCREEN_RATIO
+    // borderWidth: 1 * SCREEN_RATIO,
+    // borderColor: ROOT.text_white,
+    // paddingVertical: 22 * SCREEN_RATIO
   },
 
   noticeTxt: {
     fontFamily: FONT.pretendardBold,
-    fontSize: 30 * SCREEN_RATIO,
+    fontSize: 24 * SCREEN_RATIO,
     lineHeight: 45 * SCREEN_RATIO,
     color: ROOT.primary,
     textAlign: 'center'
@@ -293,7 +295,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     justifyContent: 'center',
     alignItems: 'center',
-    width: 574 * SCREEN_RATIO,
+    width: '100%',
     marginBottom: 24 * SCREEN_RATIO
   },
 
@@ -319,7 +321,7 @@ const styles = StyleSheet.create({
 
   mapCont: {
     width: '100%',
-    height: 437 * SCREEN_RATIO,
+    height: 619 * SCREEN_RATIO,
     paddingHorizontal: 17 * SCREEN_RATIO,
     paddingVertical: 19 * SCREEN_RATIO,
     borderRadius: 8 * SCREEN_RATIO,
@@ -351,7 +353,8 @@ const styles = StyleSheet.create({
     top: 70,
     right: 20,
     width: 338 * SCREEN_RATIO,
-    height: 70 * SCREEN_RATIO
+    height: 70 * SCREEN_RATIO,
+    zIndex: 9999
   },
 
   priceCont: {
