@@ -89,7 +89,7 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
 
   useEffect(() => {
     if (taskId) {
-      ItemAPIController.getItemRecommend(taskId)
+      ItemAPIController.getItemRecommend(taskId, 'DEFAULT')
         // ItemAPIController.getItemRecommend(testTaskId)
         .then(res => {
           if (res?.success) {

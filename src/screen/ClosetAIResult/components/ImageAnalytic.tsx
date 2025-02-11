@@ -412,7 +412,6 @@ const ImageAnalytic: React.FC<Props> = ({
       <ImageBackground
         style={styles.background}
         source={{uri: imgUrl}}
-        resizeMethod="resize"
         resizeMode="contain"
         borderRadius={10 * SCREEN_RATIO}>
         <Canvas style={styles.canvas}>

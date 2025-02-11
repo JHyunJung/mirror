@@ -10,7 +10,7 @@ import {
   SVGIcons
 } from '../../../global';
 import BaseImage from '../../../components/BaseImage';
-import {formatText} from '../../../utils/node';
+// import {formatText} from '../../../utils/node';
 import BaseGestureView from '../../../components/BaseGestureView';
 
 interface Props {
@@ -94,7 +94,8 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
                     }
                   ]
                 ]}>
-                {new Intl.NumberFormat('en-US').format(normal_price)}원
+                {normal_price !== sap_price &&
+                  `${new Intl.NumberFormat('en-US').format(normal_price)}원 `}
               </Text>
               <Text style={styles.price}>
                 {/* {Number(coupon) > 0 && (
@@ -105,6 +106,11 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
               </Text>
             </View>
             <Text style={styles.sentence}>{sentence}</Text>
+            {event_words && (
+              <View style={styles.eventCont}>
+                <Text style={styles.eventWord}>{event_words}</Text>
+              </View>
+            )}
           </View>
         </View>
       </BaseGestureView>
@@ -139,24 +145,6 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
         </TouchableOpacity>
       </View>
       <View style={styles.separator} />
-      {event_words ? (
-        <View style={styles.couponCont}>
-          <BaseImage
-            source={Resources.couponIcon}
-            style={styles.couponIcon}
-            isLocal
-            noBorder
-            resizeMode="contain"
-          />
-          <Text style={styles.discountTxt}>
-            {event_words}
-            {/* 신상품 구매 시, 10% 할인 두팩 반팔티 증정 (한정수량, 브랜드 멤버십
-          가입 시 적용 가능) */}
-          </Text>
-        </View>
-      ) : (
-        <View style={{height: 86 * SCREEN_RATIO}} />
-      )}
       <View style={styles.qrCont}>
         <View style={styles.mapCont}>
           <BaseImage
@@ -205,7 +193,7 @@ const styles = StyleSheet.create({
   },
 
   main: {
-    flex: 1
+    flex: 0.55
   },
 
   sentence: {
@@ -218,7 +206,7 @@ const styles = StyleSheet.create({
   },
 
   img: {
-    flex: 1,
+    flex: 0.45,
     height: '100%',
     minHeight: 462 * SCREEN_RATIO,
     borderRadius: 10 * SCREEN_RATIO,
@@ -241,8 +229,22 @@ const styles = StyleSheet.create({
     lineHeight: 36 * SCREEN_RATIO
   },
 
-  titleCont: {
-    justifyContent: 'space-between'
+  eventCont: {
+    backgroundColor: '#EF0000',
+    paddingVertical: 8,
+    marginTop: 12,
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+
+  eventWord: {
+    fontFamily: FONT.pretendardSemiBold,
+    fontSize: 20 * SCREEN_RATIO,
+    color: ROOT.text_white,
+    lineHeight: 30 * SCREEN_RATIO,
+    width: '80%',
+    textAlign: 'center'
   },
 
   title: {
@@ -257,11 +259,6 @@ const styles = StyleSheet.create({
     fontSize: 28 * SCREEN_RATIO,
     lineHeight: 39 * SCREEN_RATIO,
     color: ROOT.text_white
-  },
-
-  coupon: {
-    color: ROOT.red,
-    marginRight: 2 * SCREEN_RATIO
   },
 
   notice: {
@@ -288,7 +285,8 @@ const styles = StyleSheet.create({
     height: 1 * SCREEN_RATIO,
     width: '100%',
     backgroundColor: ROOT.text_white,
-    marginTop: 69 * SCREEN_RATIO
+    marginTop: 69 * SCREEN_RATIO,
+    marginBottom: 32 * SCREEN_RATIO
   },
 
   qrCont: {
@@ -297,26 +295,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     marginBottom: 24 * SCREEN_RATIO
-  },
-
-  discountTxt: {
-    color: ROOT.text_white,
-    fontFamily: FONT.pretendardSemiBold,
-    fontSize: 20 * SCREEN_RATIO
-  },
-
-  couponCont: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 8 * SCREEN_RATIO,
-    marginTop: 32 * SCREEN_RATIO,
-    marginBottom: 24 * SCREEN_RATIO
-  },
-
-  couponIcon: {
-    height: 30 * SCREEN_RATIO,
-    width: 30 * SCREEN_RATIO
   },
 
   mapCont: {

@@ -113,6 +113,9 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
       age,
       genderMappingBE[gender],
       weather?.weather?.msg
+        .split(' ')
+        .map(item => item.trim())
+        .join('')
     );
 
   // Get data item data by weather age & gender

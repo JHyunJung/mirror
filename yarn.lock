@@ -2307,6 +2307,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@react-native-community/image-editor@npm:^4.3.0":
+  version: 4.3.0
+  resolution: "@react-native-community/image-editor@npm:4.3.0"
+  peerDependencies:
+    react-native: ">=0.57.0"
+  peerDependenciesMeta:
+    react-native:
+      optional: true
+  checksum: 37c12e1188748d0cf58c5bf2123b7168835bd840ec40b0d680ccc23da4e829fe74c0362ec54a6ad0dd49698283a99a8195fafa9c4aa38b955fcb5162247fe555
+  languageName: node
+  linkType: hard
+
 "@react-native-community/netinfo@npm:^11.4.1":
   version: 11.4.1
   resolution: "@react-native-community/netinfo@npm:11.4.1"
@@ -3125,6 +3137,7 @@ __metadata:
     "@meedwire/react-native-image-rotate": ^0.2.1
     "@react-native-camera-roll/camera-roll": ^7.8.3
     "@react-native-community/geolocation": ^3.3.0
+    "@react-native-community/image-editor": ^4.3.0
     "@react-native-community/netinfo": ^11.4.1
     "@react-native/babel-preset": 0.74.85
     "@react-native/eslint-config": 0.74.85

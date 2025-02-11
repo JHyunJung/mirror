@@ -69,12 +69,12 @@ export class ItemAPIController {
     );
   }
 
-  static async getItemRecommend(taskId: string) {
+  static async getItemRecommend(taskId: string, status?: string) {
     return await genericAPIExecutionWithParams(
       'GET',
       'recommend',
       `mirror/item/list/${taskId}`,
-      undefined,
+      {status},
       true,
       true
     );
@@ -83,7 +83,7 @@ export class ItemAPIController {
   static async getMainItems(
     age: number = 10,
     gender: GenderBEType = 'W',
-    weatherMsg: string = '구름 많음'
+    weatherMsg: string = '구름많음'
   ) {
     return await genericAPIExecutionWithParams(
       'GET',

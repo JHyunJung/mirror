@@ -11,7 +11,7 @@ interface Props {
 }
 
 const TextComponent: React.FC<Props> = ({timeLeft}) => {
-  if (timeLeft < 6 && timeLeft > 0) {
+  if (timeLeft < 4 && timeLeft > 0) {
     return (
       <View style={styles.numberCont}>
         <FastImage

@@ -15,10 +15,12 @@ import {RouteProp, useIsFocused} from '@react-navigation/native';
 import {ItemAPIController} from '../../api/item';
 import {Camera, CameraType} from 'react-native-camera-kit';
 // import {Camera, useCameraDevice} from 'react-native-vision-camera';
-import {Image as Compressor} from 'react-native-compressor';
-// import RNPhotoManipulator, {FlipMode} from 'react-native-photo-manipulator';
+// import {Image as Compressor} from 'react-native-compressor';
+import RNPhotoManipulator, {FlipMode} from 'react-native-photo-manipulator';
 import FastImage from 'react-native-fast-image';
 import GIFS from '../../../assets/gif';
+import ImageEditor from '@react-native-community/image-editor';
+
 // import {useCustomFrameProcessor} from '../../hooks/useFrameProcessor';
 
 interface ParamsObject {
@@ -54,17 +56,37 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
   // Handle Capture image from front Camera
   const handleCapture = async () => {
     const {uri} = await cameraRef.current.capture();
-    // const flipped = await RNPhotoManipulator.flipImage(uri, FlipMode.Vertical);
-    Compressor.compress(uri as unknown as string, {
-      compressionMethod: 'auto',
-      quality: 1
-    })
-      .then(compress => {
-        setPhoto(compress);
-      })
-      .catch(err => {
-        console.log(err);
-      });
+
+    const cropped = await ImageEditor.cropImage(uri, {
+      offset: {
+        x: 561,
+        y: 51
+      },
+      size: {
+        height: 978,
+        width: 799
+      },
+      format: 'jpeg',
+      resizeMode: 'cover'
+    });
+
+    const flipped = await RNPhotoManipulator.flipImage(
+      cropped.uri,
+      FlipMode.Horizontal
+    );
+
+    setPhoto(flipped);
+
+    // Compressor.compress(uri as unknown as string, {
+    //   compressionMethod: 'auto',
+    //   quality: 1
+    // })
+    //   .then(compress => {
+    //     setPhoto(compress);
+    //   })
+    //   .catch(err => {
+    //     console.log(err);
+    //   });
   };
 
   useEffect(() => {
@@ -126,8 +148,6 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
       const interval = setInterval(
         () =>
           ItemAPIController.getTaskStatus(taskId).then(res => {
-            console.log(res);
-
             if (res?.success) {
               const {status} = res.data as TaskStatusDataObj;
 
@@ -177,7 +197,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
   //   // eslint-disable-next-line react-hooks/exhaustive-deps
   // }, [timeLeft])
 
-  const isTimeout = useMemo(() => timeLeft < 6, [timeLeft]);
+  const isTimeout = useMemo(() => timeLeft < 4, [timeLeft]);
   const isScanFailed = useMemo(() => scanStatus === 'FAILED', [scanStatus]);
   // const device = useCameraDevice('front');
 
