@@ -1,17 +1,21 @@
-import React, {useMemo, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {ItemRecommendObj, Translation} from '../../../types';
 import {
   FONT,
   hitSlop,
+  INACTIVE_TIMEOUT,
   Resources,
   ROOT,
+  ScenceKey,
   SCREEN_RATIO,
   SVGIcons
 } from '../../../global';
 import BaseImage from '../../../components/BaseImage';
 // import {formatText} from '../../../utils/node';
 import BaseGestureView from '../../../components/BaseGestureView';
+import ReactNativeInactivity from 'react-native-inactivity';
+import navigation from '../../../app/navigation';
 
 interface Props {
   setModal: React.Dispatch<React.SetStateAction<boolean>>;
@@ -24,6 +28,12 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
   const handleClose = () => setModal(false);
   const [activeIdx, setActiveIdx] = useState(0);
   const activeData = useMemo(() => data?.[activeIdx], [activeIdx, data]);
+
+  const [isActive, setIsActive] = useState(true);
+
+  useEffect(() => {
+    return () => setIsActive(false);
+  }, []);
 
   if (!activeData) {
     return null;
@@ -59,108 +69,121 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
       return state;
     });
 
+  const onInActive = () => {
+    console.log('inactive popup modal closet');
+    handleClose();
+    navigation.navigate(ScenceKey.HomeScreen);
+  };
+
   return (
-    <View style={styles.root}>
-      <View style={styles.header}>
-        <Text style={styles.step}>✨ 옷똑 AI가 알려주는</Text>
-        <TouchableOpacity hitSlop={hitSlop} onPress={handleClose}>
-          <SVGIcons.CloseButtonSVG />
-        </TouchableOpacity>
-      </View>
-      <Text style={styles.enjoyTxt}>당신을 위한 다섯 가지 아이템 추천!</Text>
-      <BaseGestureView onSwipeLeft={onSwipeLeft} onSwipeRight={onSwipeRight}>
-        <View
-          style={{
-            flexDirection: 'row',
-            marginTop: 40 * SCREEN_RATIO,
-            gap: 30 * SCREEN_RATIO
-          }}>
-          <BaseImage
-            source={image_link}
-            style={styles.img}
-            resizeMode="cover"
-          />
-          <View style={styles.main}>
-            <Text style={styles.brand}>{brand}</Text>
-            <Text style={styles.title}>{title}</Text>
-            <View style={styles.priceCont}>
-              <Text
-                style={[
-                  styles.price,
-                  ...[
-                    sap_price && {
-                      color: '#a3a3a3',
-                      textDecorationLine: 'line-through'
-                    }
-                  ]
-                ]}>
-                {normal_price !== sap_price &&
-                  `${new Intl.NumberFormat('en-US').format(normal_price)}원 `}
-              </Text>
-              <Text style={styles.price}>
-                {/* {Number(coupon) > 0 && (
+    <ReactNativeInactivity
+      isActive={isActive}
+      onInactive={onInActive}
+      restartTimerOnActivityAfterExpiration={false}
+      timeForInactivity={INACTIVE_TIMEOUT}
+      loop={false}>
+      <View style={styles.root}>
+        <View style={styles.header}>
+          <Text style={styles.step}>✨ 옷똑 AI가 알려주는</Text>
+          <TouchableOpacity hitSlop={hitSlop} onPress={handleClose}>
+            <SVGIcons.CloseButtonSVG />
+          </TouchableOpacity>
+        </View>
+        <Text style={styles.enjoyTxt}>당신을 위한 다섯 가지 아이템 추천!</Text>
+        <BaseGestureView onSwipeLeft={onSwipeLeft} onSwipeRight={onSwipeRight}>
+          <View
+            style={{
+              flexDirection: 'row',
+              marginTop: 40 * SCREEN_RATIO,
+              gap: 30 * SCREEN_RATIO
+            }}>
+            <BaseImage
+              source={image_link}
+              style={styles.img}
+              resizeMode="cover"
+            />
+            <View style={styles.main}>
+              <Text style={styles.brand}>{brand}</Text>
+              <Text style={styles.title}>{title}</Text>
+              <View style={styles.priceCont}>
+                <Text
+                  style={[
+                    styles.price,
+                    ...[
+                      sap_price && {
+                        color: '#a3a3a3',
+                        textDecorationLine: 'line-through'
+                      }
+                    ]
+                  ]}>
+                  {normal_price !== sap_price &&
+                    `${new Intl.NumberFormat('en-US').format(normal_price)}원 `}
+                </Text>
+                <Text style={styles.price}>
+                  {/* {Number(coupon) > 0 && (
                 <Text style={styles.coupon}>{coupon}%</Text>
               )} */}
-                {sap_price &&
-                  `${new Intl.NumberFormat('en-US').format(sap_price)}원`}
-              </Text>
-            </View>
-            <Text style={styles.sentence}>{sentence}</Text>
-            {event_words && (
-              <View style={styles.eventCont}>
-                <Text style={styles.eventWord}>{event_words}</Text>
+                  {sap_price &&
+                    `${new Intl.NumberFormat('en-US').format(sap_price)}원`}
+                </Text>
               </View>
-            )}
+              <Text style={styles.sentence}>{sentence}</Text>
+              {event_words && (
+                <View style={styles.eventCont}>
+                  <Text style={styles.eventWord}>{event_words}</Text>
+                </View>
+              )}
+            </View>
+          </View>
+        </BaseGestureView>
+        <View style={styles.btnCont}>
+          <TouchableOpacity onPress={onSwipeRight}>
+            <BaseImage
+              source={Resources.icons.left}
+              isLocal
+              noBorder
+              style={styles.arrowIcon}
+            />
+          </TouchableOpacity>
+          <Text style={styles.countTxt}>
+            {activeIdx + 1}/{data?.length}
+          </Text>
+          {activeIdx === 0 ? (
+            <BaseImage
+              source={Resources.swipeNotice}
+              isLocal
+              noBorder
+              resizeMode="contain"
+              style={styles.swipeNotice}
+            />
+          ) : null}
+          <TouchableOpacity onPress={onSwipeLeft}>
+            <BaseImage
+              source={Resources.icons.right}
+              isLocal
+              noBorder
+              style={styles.arrowIcon}
+            />
+          </TouchableOpacity>
+        </View>
+        <View style={styles.separator} />
+        <View style={styles.qrCont}>
+          <View style={styles.mapCont}>
+            <BaseImage
+              source={floorMap}
+              style={{flex: 1, borderRadius: 8 * SCREEN_RATIO}}
+              resizeMode="contain"
+              noBorder
+            />
+          </View>
+          <View style={styles.notice}>
+            <Text style={styles.noticeTxt}>
+              지도에서 매장 위치를 확인하고 추천받은 상품을 바로 착용해 보세요!
+            </Text>
           </View>
         </View>
-      </BaseGestureView>
-      <View style={styles.btnCont}>
-        <TouchableOpacity onPress={onSwipeRight}>
-          <BaseImage
-            source={Resources.icons.left}
-            isLocal
-            noBorder
-            style={styles.arrowIcon}
-          />
-        </TouchableOpacity>
-        <Text style={styles.countTxt}>
-          {activeIdx + 1}/{data?.length}
-        </Text>
-        {activeIdx === 0 ? (
-          <BaseImage
-            source={Resources.swipeNotice}
-            isLocal
-            noBorder
-            resizeMode="contain"
-            style={styles.swipeNotice}
-          />
-        ) : null}
-        <TouchableOpacity onPress={onSwipeLeft}>
-          <BaseImage
-            source={Resources.icons.right}
-            isLocal
-            noBorder
-            style={styles.arrowIcon}
-          />
-        </TouchableOpacity>
       </View>
-      <View style={styles.separator} />
-      <View style={styles.qrCont}>
-        <View style={styles.mapCont}>
-          <BaseImage
-            source={floorMap}
-            style={{flex: 1, borderRadius: 8 * SCREEN_RATIO}}
-            resizeMode="contain"
-            noBorder
-          />
-        </View>
-        <View style={styles.notice}>
-          <Text style={styles.noticeTxt}>
-            지도에서 매장 위치를 확인하고 추천받은 상품을 바로 착용해 보세요!
-          </Text>
-        </View>
-      </View>
-    </View>
+    </ReactNativeInactivity>
   );
 };
 

@@ -1,12 +1,25 @@
-import React, {useCallback, useContext, useMemo, useState} from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState
+} from 'react';
 import {Text, TextInput, TouchableOpacity, View} from 'react-native';
 import styles from './styles';
-import {ROOT, ScenceKey, SCREEN_RATIO, SVGIcons} from '../../global';
+import {
+  INACTIVE_TIMEOUT,
+  ROOT,
+  ScenceKey,
+  SCREEN_RATIO,
+  SVGIcons
+} from '../../global';
 import {AppContext} from '../../app/context/AppContext';
 import {AppContextType, GenericRouteType} from '../../types';
 import Keypad from './components/Keypad';
 import {AuthAPIController} from '../../api/auth';
 import {RouteProp} from '@react-navigation/native';
+import ReactNativeInactivity from 'react-native-inactivity';
 
 const PHONE_REGEX = /(\d)(\d)(\d)(\d)(\d)(\d)(\d)(\d)(\d)(\d)/;
 
@@ -27,6 +40,12 @@ const HomeShareOne: React.FC<Props> = ({route, navigation}) => {
   const {trans} = useContext<AppContextType>(AppContext);
   const [phone, setPhone] = useState('010');
   const isActive = useMemo(() => phone.length === 11, [phone]);
+
+  const [isScreenActive, setScreenIsActive] = useState(true);
+
+  useEffect(() => {
+    return () => setScreenIsActive(false);
+  }, []);
 
   const onPress = useCallback(
     (key: string) => {
@@ -60,45 +79,56 @@ const HomeShareOne: React.FC<Props> = ({route, navigation}) => {
       })
       .catch(err => console.log(err));
 
+  const onInActive = () => {
+    navigation.navigate(ScenceKey.HomeScreen);
+  };
+
   return (
-    <View style={styles.root}>
-      <TouchableOpacity style={styles.goBack} onPress={goBack}>
-        <SVGIcons.ArrowLeft />
-      </TouchableOpacity>
-      <View
-        // eslint-disable-next-line react-native/no-inline-styles
-        style={{
-          alignSelf: 'center',
-          justifyContent: 'center',
-          alignItems: 'center',
-          marginTop: 90 * SCREEN_RATIO
-        }}>
-        <Text style={styles.whiteTxt}>
-          카카오톡으로 <Text style={styles.selectTxt}>분석 결과</Text>를
-          받으려면
-        </Text>
-        <Text style={styles.whiteTxt}>전화번호를 입력해 주세요!</Text>
-      </View>
-      <View style={styles.inputCont}>
-        <TextInput
-          style={styles.input}
-          placeholder={trans.shareOne.noOnly}
-          showSoftInputOnFocus={false}
-          placeholderTextColor={ROOT.warm_grey}
-          value={phone.replace(PHONE_REGEX, '$1$2$3-$4$5$6$7-$8$9$10')}
-          maxLength={13}
-        />
-        <TouchableOpacity
-          onPress={sendPhone}
-          style={[styles.sentBtn, isActive && styles.sentBtnActive]}
-          disabled={!isActive}>
-          <Text style={[styles.sendTxt, isActive && styles.sentTxtActive]}>
-            {trans.shareOne.send}
-          </Text>
+    <ReactNativeInactivity
+      isActive={isScreenActive}
+      onInactive={onInActive}
+      restartTimerOnActivityAfterExpiration={false}
+      timeForInactivity={INACTIVE_TIMEOUT}
+      loop={false}>
+      <View style={styles.root}>
+        <TouchableOpacity style={styles.goBack} onPress={goBack}>
+          <SVGIcons.ArrowLeft />
         </TouchableOpacity>
+        <View
+          // eslint-disable-next-line react-native/no-inline-styles
+          style={{
+            alignSelf: 'center',
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginTop: 90 * SCREEN_RATIO
+          }}>
+          <Text style={styles.whiteTxt}>
+            카카오톡으로 <Text style={styles.selectTxt}>분석 결과</Text>를
+            받으려면
+          </Text>
+          <Text style={styles.whiteTxt}>전화번호를 입력해 주세요!</Text>
+        </View>
+        <View style={styles.inputCont}>
+          <TextInput
+            style={styles.input}
+            placeholder={trans.shareOne.noOnly}
+            showSoftInputOnFocus={false}
+            placeholderTextColor={ROOT.warm_grey}
+            value={phone.replace(PHONE_REGEX, '$1$2$3-$4$5$6$7-$8$9$10')}
+            maxLength={13}
+          />
+          <TouchableOpacity
+            onPress={sendPhone}
+            style={[styles.sentBtn, isActive && styles.sentBtnActive]}
+            disabled={!isActive}>
+            <Text style={[styles.sendTxt, isActive && styles.sentTxtActive]}>
+              {trans.shareOne.send}
+            </Text>
+          </TouchableOpacity>
+        </View>
+        <Keypad onPress={onPress} />
       </View>
-      <Keypad onPress={onPress} />
-    </View>
+    </ReactNativeInactivity>
   );
 };
 

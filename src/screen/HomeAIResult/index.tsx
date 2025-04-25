@@ -2,6 +2,7 @@
 import React, {useContext, useEffect, useMemo, useState} from 'react';
 import {
   backgroundGradColors,
+  INACTIVE_TIMEOUT,
   ROOT,
   ScenceKey,
   SCREEN_RATIO
@@ -15,8 +16,14 @@ import {
 } from '../../types';
 import {AppContext} from '../../app/context/AppContext';
 import styles from './styles';
-import {Image, LayoutChangeEvent, Text, View} from 'react-native';
-import {RouteProp} from '@react-navigation/native';
+import {
+  Image,
+  LayoutChangeEvent,
+  Text,
+  TouchableWithoutFeedback,
+  View
+} from 'react-native';
+import {RouteProp, useIsFocused} from '@react-navigation/native';
 import {ItemAPIController} from '../../api/item';
 import BasePillButton from '../../components/BasePillButton';
 import ImageAnalytic from './components/ImageAnalytic';
@@ -31,6 +38,7 @@ import Animated, {
   useSharedValue,
   withSpring
 } from 'react-native-reanimated';
+import ReactNativeInactivity from 'react-native-inactivity';
 
 interface ParamsObject {
   aiScanResult: AIAnalyseResult;
@@ -57,6 +65,17 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
     width: 0,
     height: 0
   });
+  const isFocused = useIsFocused();
+
+  const [isActive, setIsActive] = useState(true);
+
+  useEffect(() => {
+    if (isFocused) {
+      setIsActive(true);
+    }
+
+    return () => setIsActive(false);
+  }, [isFocused]);
 
   const [isLoading, setIsLoading] = useState(true);
   const contOpacity = useSharedValue(0);
@@ -139,77 +158,93 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
     };
   }, [contOpacity.value]);
 
+  const onInActive = () => {
+    console.log('inactive Home AI Result');
+    navigation.navigate(ScenceKey.HomeScreen);
+  };
+
   return (
-    <GradientBackgroundWrapper
-      styles={styles.root}
-      colors={backgroundGradColors}>
-      <Text style={styles.yourStyle}>✨ AI 분석 완료!</Text>
-      {isLoading ? (
-        <View>
-          <FastImage
-            source={GIFS.loading}
-            style={{width: 155 * SCREEN_RATIO, height: 112 * SCREEN_RATIO}}
-            resizeMode="contain"
-          />
-        </View>
-      ) : null}
-      <View style={[styles.container, {opacity: isLoading ? 0 : 1}]}>
-        <Text style={styles.basicLook}>
-          {aiScanResult.predict?.look_title ||
-            (data?.data as AIAnalyseResult)?.predict?.look_title}
-        </Text>
-        <View style={styles.descCont}>
-          {/* <BaseImage
-            source={Resources.robot}
-            style={styles.robot}
-            isLocal
-            noBorder
-          /> */}
-          <AnimatedText
-            description={aiScanResult.description}
-            style={styles.desc}
-            onComplete={() => {
-              contOpacity.value = 1;
-            }}
-          />
-          {/* <Text style={styles.desc}>{aiScanResult.description}</Text> */}
-        </View>
-        <View style={styles.btnContainer}>
-          <BasePillButton
-            color={ROOT.text_white}
-            tintColor={ROOT.black}
-            text={trans.aiResult.share}
-            height={60 * SCREEN_RATIO}
-            width={250 * SCREEN_RATIO}
-            onPress={handleShare}
-            style={styles.leftBtn}
-          />
-          <BasePillButton
-            color={ROOT.black}
-            tintColor={ROOT.text_white}
-            text={trans.aiResult.reAnalyze}
-            height={60 * SCREEN_RATIO}
-            width={250 * SCREEN_RATIO}
-            onPress={handleGoBack}
-            withBorder
-          />
-        </View>
-        <Animated.View style={[styles.main, animatedStyle]} onLayout={onLayout}>
-          <ImageAnalytic
-            // data={sample}
-            data={aiScanResult}
-            measure={measure}
-            imgSize={imgSize}
-            // imgUrl="https://storage.googleapis.com/closet-proto/MAIN_ITEM/2410211642565592f192-5b08-41c7-9941-e7301a63e840.jpg"
-            imgUrl={aiScanResult.thumbnail}
-            widthGap={widthGap}
-            trans={trans}
-            isLoading={isLoading}
-            setIsLoading={setIsLoading}
-          />
-        </Animated.View>
-      </View>
-    </GradientBackgroundWrapper>
+    <ReactNativeInactivity
+      isActive={isActive}
+      onInactive={onInActive}
+      restartTimerOnActivityAfterExpiration={false}
+      timeForInactivity={INACTIVE_TIMEOUT + 10000}
+      loop={false}>
+      <TouchableWithoutFeedback>
+        <GradientBackgroundWrapper
+          styles={styles.root}
+          colors={backgroundGradColors}>
+          <Text style={styles.yourStyle}>✨ AI 분석 완료!</Text>
+          {isLoading ? (
+            <View>
+              <FastImage
+                source={GIFS.loading}
+                style={{width: 155 * SCREEN_RATIO, height: 112 * SCREEN_RATIO}}
+                resizeMode="contain"
+              />
+            </View>
+          ) : null}
+          <View style={[styles.container, {opacity: isLoading ? 0 : 1}]}>
+            <Text style={styles.basicLook}>
+              {aiScanResult.predict?.look_title ||
+                (data?.data as AIAnalyseResult)?.predict?.look_title}
+            </Text>
+            <View style={styles.descCont}>
+              {/* <BaseImage
+                    source={Resources.robot}
+                    style={styles.robot}
+                    isLocal
+                    noBorder
+                  /> */}
+              <AnimatedText
+                description={aiScanResult.description}
+                style={styles.desc}
+                onComplete={() => {
+                  contOpacity.value = 1;
+                }}
+              />
+              {/* <Text style={styles.desc}>{aiScanResult.description}</Text> */}
+            </View>
+            <View style={styles.btnContainer}>
+              <BasePillButton
+                color={ROOT.text_white}
+                tintColor={ROOT.black}
+                text={trans.aiResult.share}
+                height={60 * SCREEN_RATIO}
+                width={250 * SCREEN_RATIO}
+                onPress={handleShare}
+                style={styles.leftBtn}
+              />
+              <BasePillButton
+                color={ROOT.black}
+                tintColor={ROOT.text_white}
+                text={trans.aiResult.reAnalyze}
+                height={60 * SCREEN_RATIO}
+                width={250 * SCREEN_RATIO}
+                onPress={handleGoBack}
+                withBorder
+              />
+            </View>
+            <Animated.View
+              style={[styles.main, animatedStyle]}
+              onLayout={onLayout}>
+              <ImageAnalytic
+                // data={sample}
+                data={aiScanResult}
+                measure={measure}
+                imgSize={imgSize}
+                // imgUrl="https://storage.googleapis.com/closet-proto/MAIN_ITEM/2410211642565592f192-5b08-41c7-9941-e7301a63e840.jpg"
+                imgUrl={aiScanResult.thumbnail}
+                widthGap={widthGap}
+                trans={trans}
+                isLoading={isLoading}
+                setIsLoading={setIsLoading}
+              />
+            </Animated.View>
+          </View>
+        </GradientBackgroundWrapper>
+      </TouchableWithoutFeedback>
+    </ReactNativeInactivity>
   );
 };
 

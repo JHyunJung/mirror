@@ -1,5 +1,10 @@
 import React, {useContext, useEffect, useMemo, useState} from 'react';
-import {SCREEN_RATIO, SVGIcons} from '../../global';
+import {
+  INACTIVE_TIMEOUT,
+  ScenceKey,
+  SCREEN_RATIO,
+  SVGIcons
+} from '../../global';
 import {
   AIAnalyseResult,
   AIScanResult,
@@ -16,12 +21,13 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
-import {RouteProp} from '@react-navigation/native';
+import {RouteProp, useIsFocused} from '@react-navigation/native';
 import {useQuery} from '@tanstack/react-query';
 import {ItemAPIController} from '../../api/item';
 import {ItemContext} from '../../app/context/ItemContext';
 import {ItemRecommendData} from '../../api/types';
 import ImageAnalytic from './components/ImageAnalytic';
+import ReactNativeInactivity from 'react-native-inactivity';
 
 interface ParamsObject {
   aiScanResult: AIScanResult;
@@ -48,6 +54,17 @@ const ClosetAIResult: React.FC<Props> = ({navigation, route}) => {
     width: 0,
     height: 0
   });
+  const isFocused = useIsFocused();
+
+  const [isActive, setIsActive] = useState(true);
+
+  useEffect(() => {
+    if (isFocused) {
+      setIsActive(true);
+    }
+
+    return () => setIsActive(false);
+  }, [isFocused]);
 
   // Get analyse data by task id
   const getAnalyzeData = async () =>
@@ -84,7 +101,9 @@ const ClosetAIResult: React.FC<Props> = ({navigation, route}) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route.params?.aiScanResult?.taskId]);
 
-  const handleGoBack = () => navigation.goBack();
+  const handleGoBack = () => {
+    navigation.goBack();
+  };
 
   // Get layout measurement i.e. width and height
   const onLayout = (e: LayoutChangeEvent) => {
@@ -110,40 +129,54 @@ const ClosetAIResult: React.FC<Props> = ({navigation, route}) => {
     return 0;
   }, [imgSize, measure]);
 
+  const onInActive = () => {
+    navigation.navigate(ScenceKey.HomeNavigator, {
+      screen: ScenceKey.HomeScreen
+    });
+    console.log('inactive closet AI result');
+  };
+
   return (
-    <View style={styles.root}>
-      <View style={styles.container}>
-        <TouchableOpacity style={styles.backBtn} onPress={handleGoBack}>
-          <SVGIcons.ArrowLeft />
-          <Text style={styles.goBack}>{trans.common.goBack}</Text>
-        </TouchableOpacity>
-        <Text style={styles.yourStyle}>{trans.aiResult.yourStyle}</Text>
-        <Text style={styles.basicLook}>
-          {(data?.data as AIAnalyseResult)?.predict?.look_title ||
-            trans.aiResult.basicLook}
-        </Text>
-        <View style={styles.descCont}>
-          {/* <BaseImage
+    <ReactNativeInactivity
+      isActive={isActive}
+      onInactive={onInActive}
+      restartTimerOnActivityAfterExpiration={false}
+      timeForInactivity={INACTIVE_TIMEOUT}
+      loop={false}>
+      <View style={styles.root}>
+        <View style={styles.container}>
+          <TouchableOpacity style={styles.backBtn} onPress={handleGoBack}>
+            <SVGIcons.ArrowLeft />
+            <Text style={styles.goBack}>{trans.common.goBack}</Text>
+          </TouchableOpacity>
+          <Text style={styles.yourStyle}>{trans.aiResult.yourStyle}</Text>
+          <Text style={styles.basicLook}>
+            {(data?.data as AIAnalyseResult)?.predict?.look_title ||
+              trans.aiResult.basicLook}
+          </Text>
+          <View style={styles.descCont}>
+            {/* <BaseImage
             source={Resources.robot}
             style={styles.robot}
             isLocal
             noBorder
           /> */}
-          <Text style={styles.desc}>{data?.data?.description}</Text>
-        </View>
-        <View style={styles.main} onLayout={onLayout}>
-          <ImageAnalytic
-            // data={sample}
-            data={data?.data as any}
-            measure={measure}
-            imgSize={imgSize}
-            widthGap={widthGap}
-            imgUrl={route.params.thumbnail}
-            trans={trans}
-          />
+            <Text style={styles.desc}>{data?.data?.description}</Text>
+          </View>
+          <View style={styles.main} onLayout={onLayout}>
+            <ImageAnalytic
+              // data={sample}
+              data={data?.data as any}
+              measure={measure}
+              imgSize={imgSize}
+              widthGap={widthGap}
+              imgUrl={route.params.thumbnail}
+              trans={trans}
+            />
+          </View>
         </View>
       </View>
-    </View>
+    </ReactNativeInactivity>
   );
 };
 

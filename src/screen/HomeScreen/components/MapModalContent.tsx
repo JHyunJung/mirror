@@ -1,9 +1,17 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {ItemMainDataObj, Translation} from '../../../types';
 import {ListItem} from './ItemList';
-import {FONT, hitSlop, ROOT, SCREEN_RATIO, SVGIcons} from '../../../global';
+import {
+  FONT,
+  hitSlop,
+  INACTIVE_TIMEOUT,
+  ROOT,
+  SCREEN_RATIO,
+  SVGIcons
+} from '../../../global';
 import BaseImage from '../../../components/BaseImage';
+import ReactNativeInactivity from 'react-native-inactivity';
 
 interface Props {
   trans: Translation;
@@ -15,29 +23,51 @@ const MapModalContent: React.FC<Props> = ({trans, item, setModal}) => {
   const onClose = () => setModal(false);
   // const [isLoading, setIsLoading] = useState(false);
 
+  const [isActive, setIsActive] = useState(true);
+
+  useEffect(() => {
+    return () => setIsActive(false);
+  }, []);
+
+  const onInActive = () => {
+    console.log('inactive Home MapModal');
+
+    setModal(false);
+  };
+
   return (
-    <View style={styles.root}>
-      <View style={styles.header}>
-        <Text style={styles.title}>{trans.common.storeLocation}</Text>
-        <TouchableOpacity hitSlop={hitSlop} onPress={onClose}>
-          <SVGIcons.CloseButtonSVG style={styles.closeSvg} />
-        </TouchableOpacity>
-      </View>
-      <View style={styles.mapCont}>
-        <ListItem item={item} style={{marginBottom: 20}} />
-        <View style={styles.mapWrapper}>
-          {/* {isLoading && <ActivityIndicator style={styles.loader} />} */}
-          <BaseImage source={item.floorMap} noBorder style={styles.map} />
+    <ReactNativeInactivity
+      isActive={isActive}
+      onInactive={onInActive}
+      restartTimerOnActivityAfterExpiration={false}
+      timeForInactivity={INACTIVE_TIMEOUT}
+      style={styles.wrapper}
+      loop={false}>
+      <View style={styles.root}>
+        <View style={styles.header}>
+          <Text style={styles.title}>{trans.common.storeLocation}</Text>
+          <TouchableOpacity hitSlop={hitSlop} onPress={onClose}>
+            <SVGIcons.CloseButtonSVG style={styles.closeSvg} />
+          </TouchableOpacity>
         </View>
-        {/* <Image source={Resources.sampleText} style={styles.sample} /> */}
+        <View style={styles.mapCont}>
+          <ListItem item={item} style={styles.list} />
+          <View style={styles.mapWrapper}>
+            {/* {isLoading && <ActivityIndicator style={styles.loader} />} */}
+            <BaseImage source={item.floorMap} noBorder style={styles.map} />
+          </View>
+          {/* <Image source={Resources.sampleText} style={styles.sample} /> */}
+        </View>
       </View>
-    </View>
+    </ReactNativeInactivity>
   );
 };
 
 export default MapModalContent;
 
 const styles = StyleSheet.create({
+  wrapper: {width: '100%', height: '100%', justifyContent: 'center'},
+  list: {marginBottom: 20},
   root: {
     backgroundColor: ROOT.grey,
     borderRadius: 10 * SCREEN_RATIO,

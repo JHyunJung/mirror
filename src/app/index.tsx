@@ -5,7 +5,6 @@ import MainNavigator from './navigation/MainNavigator';
 import BasePopupNotice from '../components/BasePopupNotice';
 import {AppContext} from './context/AppContext';
 import {AppContextType} from '../types';
-
 const NavContainer: React.FC = () => {
   const {
     openErrorModal,

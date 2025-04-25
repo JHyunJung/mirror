@@ -21,6 +21,7 @@ interface Props {
   listLength: number;
   setActiveIndex: React.Dispatch<React.SetStateAction<number>>;
   resetState?: () => void;
+  resetTimer: () => void;
 }
 
 const CENTER_SIZE = 210 * SCREEN_RATIO;
@@ -32,12 +33,14 @@ const BaseCircularGraph: React.FC<Props> = ({
   activeIndex,
   listLength,
   setActiveIndex,
-  resetState
+  resetState,
+  resetTimer
 }) => {
   const handleNext = () => {
     if (activeIndex < listLength - 1) {
       setActiveIndex(state => state + 1);
       resetState && resetState();
+      resetTimer();
     }
   };
 
@@ -45,6 +48,7 @@ const BaseCircularGraph: React.FC<Props> = ({
     if (activeIndex > 0) {
       setActiveIndex(state => state - 1);
       resetState && resetState();
+      resetTimer();
     }
   };
 

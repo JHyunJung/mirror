@@ -19,6 +19,7 @@ interface Props {
   gender: GenderKey;
   activeIdx: number;
   navigation: NavigationProp<ParamListBase>;
+  resetTimer: () => void;
 }
 
 const GAP = 17 * SCREEN_RATIO;
@@ -30,15 +31,23 @@ const ItemList: React.FC<Props> = ({
   isLast,
   gender,
   activeIdx,
-  navigation
+  navigation,
+  resetTimer
 }) => {
   const renderItem = useCallback(
     (obj: ListRenderItemInfo<ClosetItemDataObject>) => {
       const {item, index} = obj;
 
-      return <ListItem item={item} index={index} navigation={navigation} />;
+      return (
+        <ListItem
+          item={item}
+          index={index}
+          navigation={navigation}
+          resetTimer={resetTimer}
+        />
+      );
     },
-    [navigation]
+    [navigation, resetTimer]
   );
 
   const onEndReached = useCallback(() => {
@@ -71,25 +80,29 @@ interface ListItemProps {
   item: ClosetItemDataObject;
   index: number;
   navigation: NavigationProp<ParamListBase>;
+  resetTimer: () => void;
 }
 
-const ListItem: React.FC<ListItemProps> = memo(({item, index, navigation}) => {
-  const isMiddle = useMemo(() => (index + 2) % 3 === 0, [index]);
-  const onPress = () =>
-    navigation.navigate(ScenceKey.ClosetAIResult, {
-      aiScanResult: {taskId: item.taskId},
-      thumbnail: item.thumbnail,
-      isCloset: true
-    });
-
-  return (
-    <TouchableOpacity
-      style={[styles.btnCont, isMiddle && styles.btnContMid]}
-      onPress={onPress}>
-      <BaseImage source={item.thumbnail} style={styles.image} />
-    </TouchableOpacity>
-  );
-});
+const ListItem: React.FC<ListItemProps> = memo(
+  ({item, index, navigation, resetTimer}) => {
+    const isMiddle = useMemo(() => (index + 2) % 3 === 0, [index]);
+    const onPress = () => {
+      navigation.navigate(ScenceKey.ClosetAIResult, {
+        aiScanResult: {taskId: item.taskId},
+        thumbnail: item.thumbnail,
+        isCloset: true
+      });
+      resetTimer();
+    };
+    return (
+      <TouchableOpacity
+        style={[styles.btnCont, isMiddle && styles.btnContMid]}
+        onPress={onPress}>
+        <BaseImage source={item.thumbnail} style={styles.image} />
+      </TouchableOpacity>
+    );
+  }
+);
 
 const styles = StyleSheet.create({
   root: {

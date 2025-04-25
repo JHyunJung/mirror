@@ -1,15 +1,19 @@
-import React, {useContext, useMemo} from 'react';
+import React, {useContext, useMemo, useState} from 'react';
 import {MaterialTopTabBarProps} from '@react-navigation/material-top-tabs';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {
   FONT,
+  hitSlop,
   ROOT,
   ScenceKey,
   SCREEN_RATIO,
-  SCREEN_WIDTH
+  SCREEN_WIDTH,
+  SVGIcons
 } from '../../../global';
 import {AppContextType} from '../../../types';
 import {AppContext} from '../../context/AppContext';
+import BasePopupModal from '../../../components/BasePopupModal';
+import LogoutModalContent from './LogoutModalContent';
 
 interface Props {
   navigation: MaterialTopTabBarProps['navigation'];
@@ -19,6 +23,7 @@ interface Props {
 const TabHeader: React.FC<Props> = ({state, navigation}) => {
   const {trans, setShowQRButton, backdrop} =
     useContext<AppContextType>(AppContext);
+  const [isVisible, setIsVisible] = useState(false);
 
   const goHome = () => {
     setShowQRButton(true);
@@ -36,32 +41,42 @@ const TabHeader: React.FC<Props> = ({state, navigation}) => {
   );
 
   return (
-    <View style={styles.root}>
-      {backdrop && (
-        <View style={styles.timeOutCont}>
-          <View style={styles.backDrop} />
-        </View>
-      )}
+    <>
+      <View style={styles.root}>
+        {backdrop && (
+          <View style={styles.timeOutCont}>
+            <View style={styles.backDrop} />
+          </View>
+        )}
 
-      <View style={styles.container}>
-        <View style={styles.btnCont}>
+        <View style={styles.container}>
+          <View style={styles.btnCont}>
+            <TouchableOpacity
+              style={[styles.btn, isHomeScreen && styles.btnActive]}
+              onPress={goHome}>
+              <Text style={[styles.btnText, isHomeScreen && styles.txtActive]}>
+                {trans.home.tab.home}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={goCloset}
+              style={[styles.btn, !isHomeScreen && styles.btnActive]}>
+              <Text style={[styles.btnText, !isHomeScreen && styles.txtActive]}>
+                {trans.home.tab.closet}
+              </Text>
+            </TouchableOpacity>
+          </View>
           <TouchableOpacity
-            style={[styles.btn, isHomeScreen && styles.btnActive]}
-            onPress={goHome}>
-            <Text style={[styles.btnText, isHomeScreen && styles.txtActive]}>
-              {trans.home.tab.home}
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={goCloset}
-            style={[styles.btn, !isHomeScreen && styles.btnActive]}>
-            <Text style={[styles.btnText, !isHomeScreen && styles.txtActive]}>
-              {trans.home.tab.closet}
-            </Text>
+            hitSlop={hitSlop}
+            onPress={() => setIsVisible(true)}>
+            <SVGIcons.LogoutSVG />
           </TouchableOpacity>
         </View>
       </View>
-    </View>
+      <BasePopupModal isVisible={isVisible} setVisible={setIsVisible}>
+        <LogoutModalContent setIsVisible={setIsVisible} />
+      </BasePopupModal>
+    </>
   );
 };
 

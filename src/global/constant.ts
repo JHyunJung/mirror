@@ -79,3 +79,6 @@ export const sentimentMapping = {
   WILD: 'UTILITY',
   NATURAL: 'CASUAL'
 };
+
+export const INACTIVE_TIMEOUT = 30000;
+export const INACTIVE_TIME = 30;

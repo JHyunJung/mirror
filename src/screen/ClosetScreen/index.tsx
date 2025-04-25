@@ -3,6 +3,7 @@ import GradientBackgroundWrapper from '../../components/GradientBackgroundWrappe
 import {
   backgroundGradColors,
   genderMappingBE,
+  INACTIVE_TIME,
   ROOT,
   ScenceKey,
   SCREEN_RATIO,
@@ -40,6 +41,31 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
   const [listData, setListData] = useState<ClosetItemDataObject[]>([]);
   const isFocused = useIsFocused();
   const [isLoading, setIsLoading] = useState(false);
+
+  const [timer, setTimer] = useState(0);
+
+  useEffect(() => {
+    if (isFocused) {
+      setTimer(INACTIVE_TIME);
+    }
+  }, [isFocused]);
+
+  useEffect(() => {
+    if (timer && isFocused) {
+      const interval = setInterval(() => setTimer(state => state - 1), 1000);
+
+      return () => clearInterval(interval);
+    }
+
+    if (!timer) {
+      console.log('inactive Closet Screen');
+
+      navigation.navigate(ScenceKey.HomeNavigator, {
+        screen: ScenceKey.HomeScreen
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isFocused, timer]);
 
   const todaySplit = useMemo(
     () => trans.closet.today.split('/'),
@@ -128,6 +154,8 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
     refetchOnMount: 'always'
   });
 
+  const resetTimer = () => setTimer(INACTIVE_TIME);
+
   useEffect(() => {
     if (itemData?.data) {
       setUpdateList(state => !state);
@@ -151,7 +179,10 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
   }, [isLoading, itemData?.data]);
 
   // Navigate to AI Scan screen
-  const goAIScan = () => navigation.navigate(ScenceKey.HomeAIScan);
+  const goAIScan = () => {
+    navigation.navigate(ScenceKey.HomeAIScan);
+    resetTimer();
+  };
 
   return (
     <GradientBackgroundWrapper
@@ -194,6 +225,7 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
           listLength={dataList.length}
           setActiveIndex={setActiveIndex}
           resetState={resetState}
+          resetTimer={resetTimer}
         />
       </View>
       <View style={styles.genderCont}>
@@ -201,16 +233,23 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
           const onPress = () => {
             setGender(value);
             resetState();
+            resetTimer();
           };
-          const isActive = value === gender;
+          const isOptionActive = value === gender;
 
           return (
             <TouchableOpacity
-              style={[styles.genderBtn, isActive && styles.genderBtnActive]}
+              style={[
+                styles.genderBtn,
+                isOptionActive && styles.genderBtnActive
+              ]}
               onPress={onPress}
               key={value}>
               <Text
-                style={[styles.genderTxt, isActive && styles.genderTxtActive]}>
+                style={[
+                  styles.genderTxt,
+                  isOptionActive && styles.genderTxtActive
+                ]}>
                 {trans.common.gender[value]}
               </Text>
             </TouchableOpacity>
@@ -224,6 +263,7 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
         gender={gender}
         activeIdx={activeIndex}
         navigation={navigation}
+        resetTimer={resetTimer}
       />
     </GradientBackgroundWrapper>
   );

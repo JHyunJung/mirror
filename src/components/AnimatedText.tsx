@@ -25,6 +25,7 @@ const AnimatedText: React.FC<Props> = ({description, onComplete, style}) => {
     firstNewLineTimeout: undefined,
     secondNewLineTimeout: undefined
   });
+  const [isAnimated, setIsAnimated] = useState(true);
 
   const textRef = useRef(text);
   textRef.current = text;
@@ -99,12 +100,15 @@ const AnimatedText: React.FC<Props> = ({description, onComplete, style}) => {
 
   const stopAnim = () => {
     messageIndexRef.current = description.length - 1;
-    setTimeout(() => setText(description), 200);
+    clearInterval(timeoutsRef.current.cursorTimeout);
+    setCursorColor('transparent');
+    setIsAnimated(false);
+    onComplete && setTimeout(onComplete, 300);
   };
 
   return (
     <Text style={style} onPress={stopAnim}>
-      {text}
+      {isAnimated ? text : description}
       <Text style={{color: cursorColor, fontSize: 35}}>|</Text>
     </Text>
   );

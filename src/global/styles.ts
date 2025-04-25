@@ -23,7 +23,9 @@ export const ROOT = {
   slate_grey: '#595b5d',
   almost_white: '#e8e8e8',
   gray_5c: '#5C5C5C',
-  gray45: '#45474E'
+  gray45: '#45474E',
+  grey70: '#707074',
+  greyDe: '#DEDEDE'
 };
 
 export const FONT = {

@@ -3166,6 +3166,7 @@ __metadata:
     react-native-fast-image: ^8.6.3
     react-native-fs: ^2.20.0
     react-native-gesture-handler: ^2.17.1
+    react-native-inactivity: ^0.1.8
     react-native-linear-gradient: ^2.8.3
     react-native-mmkv: ^2.12.2
     react-native-modal: ^13.0.1
@@ -8536,6 +8537,16 @@ __metadata:
     react: "*"
     react-native: "*"
   checksum: ad4ada2221d16ce56ecff0c5ab1d4a0220937e9e408c85729d9150b2eb3fdc0c5a92597bd4068a9b3e1b951380c28691f5e401071cc257c69008d39c9269f0d4
+  languageName: node
+  linkType: hard
+
+"react-native-inactivity@npm:^0.1.8":
+  version: 0.1.8
+  resolution: "react-native-inactivity@npm:0.1.8"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 30325b400617271be1f1e14cbf82287f8e25d8d3c243ac33009435884b72b3d5ef2a9b0090798ca4ffb45fc21f253c5e12602128421531f805c3c81cd593bbe6
   languageName: node
   linkType: hard
 

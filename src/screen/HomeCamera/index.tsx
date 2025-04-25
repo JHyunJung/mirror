@@ -1,5 +1,5 @@
 import React, {useContext, useEffect, useMemo, useRef, useState} from 'react';
-import {ActivityIndicator, Alert, Image, Text, View} from 'react-native';
+import {ActivityIndicator, Image, Text, View} from 'react-native';
 import styles from './styles';
 import TextComponent from './components/TextComponent';
 import {AppContext} from '../../app/context/AppContext';
@@ -14,14 +14,10 @@ import {ScenceKey, SCREEN_RATIO} from '../../global';
 import {RouteProp, useIsFocused} from '@react-navigation/native';
 import {ItemAPIController} from '../../api/item';
 import {Camera, CameraType} from 'react-native-camera-kit';
-// import {Camera, useCameraDevice} from 'react-native-vision-camera';
-// import {Image as Compressor} from 'react-native-compressor';
 import RNPhotoManipulator, {FlipMode} from 'react-native-photo-manipulator';
 import FastImage from 'react-native-fast-image';
 import GIFS from '../../../assets/gif';
 import ImageEditor from '@react-native-community/image-editor';
-
-// import {useCustomFrameProcessor} from '../../hooks/useFrameProcessor';
 
 interface ParamsObject {
   age: number;
@@ -76,17 +72,6 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
     );
 
     setPhoto(flipped);
-
-    // Compressor.compress(uri as unknown as string, {
-    //   compressionMethod: 'auto',
-    //   quality: 1
-    // })
-    //   .then(compress => {
-    //     setPhoto(compress);
-    //   })
-    //   .catch(err => {
-    //     console.log(err);
-    //   });
   };
 
   useEffect(() => {
@@ -118,6 +103,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
       formData.append('gender', route.params.gender === 'male' ? 'M' : 'W');
       // For testing purpose
       // setTaskId(testTaskId);
+
       ItemAPIController.addItemTask(formData)
         .then(res => {
           if (res.success) {
@@ -125,7 +111,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
             setTaskId(id);
             setBackDrop(false);
           } else {
-            Alert.alert('ai scan failed');
+            console.log('ai scan failed');
           }
         })
         .catch(err => {
@@ -199,7 +185,6 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
 
   const isTimeout = useMemo(() => timeLeft < 4, [timeLeft]);
   const isScanFailed = useMemo(() => scanStatus === 'FAILED', [scanStatus]);
-  // const device = useCameraDevice('front');
 
   return (
     <View style={styles.root}>
@@ -234,16 +219,6 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
       )}
       <View style={[styles.cameraCont, isTimeout && styles.cameraTimeout]}>
         {photo && <Image src={photo} style={styles.photo} />}
-        {/* Render Camera when no image capture */}
-        {/* {!photo && device && ( */}
-        {/* {device && (
-          <Camera
-            device={device}
-            style={styles.camera}
-            isActive
-            outputOrientation="preview"
-          />
-        )} */}
         {!photo && (
           <Camera
             ref={cameraRef}

@@ -1,4 +1,4 @@
-import React, {useContext, useMemo, useState} from 'react';
+import React, {useContext, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {
   ageOptions,
@@ -22,7 +22,6 @@ import GradientBackgroundWrapper from '../../components/GradientBackgroundWrappe
 import MainSection from './components/MainSection';
 import BasePopupModal from '../../components/BasePopupModal';
 import MapModalContent from './components/MapModalContent';
-import {HomeStatisticData, HomeStatisticSentiments} from '../../api/types';
 import {PermissionContext} from '../../app/context/PermissionContext';
 import {useQuery} from '@tanstack/react-query';
 import {ItemAPIController} from '../../api/item';
@@ -52,56 +51,6 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
   const [mapModal, setMapModal] = useState(false);
   const [selectedItem, setSelectdItem] = useState();
 
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const getStatistic = async () => await ItemAPIController.getStatistic();
-
-  const [update, setUpdate] = useState(false);
-  const {data: statistic} = useQuery({
-    queryKey: ['item-statistic', update],
-    queryFn: getStatistic,
-    retry: true
-  });
-
-  const dataList: SentimentType[] = useMemo(() => {
-    if (!statistic?.success || !statistic.data.sentiments) return [];
-
-    const {sentiments} = statistic?.data as unknown as HomeStatisticData;
-
-    return Object.entries(
-      sentiments as Partial<HomeStatisticSentiments>
-    ).reduce((acc: Array<SentimentType>, [key, value]) => {
-      acc.push({name: key, count: value});
-
-      return acc;
-    }, []);
-  }, [statistic]);
-
-  // Active Sentiment
-  const activeSent = useMemo(() => {
-    if (!dataList) {
-      return {
-        data: {
-          name: 'Natural',
-          color: ROOT.black,
-          value: 250,
-          angle: 0
-        }
-      };
-    }
-
-    const activeSentiment = dataList[activeIndex];
-
-    return {
-      data: {
-        name: activeSentiment?.name.toLowerCase(),
-        color: ROOT.black,
-        value: activeSentiment?.count,
-        angle: 0
-      }
-    };
-  }, [activeIndex, dataList]);
-
   const resetState = () => {
     setAge(10);
     setGender('female');
@@ -115,7 +64,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
       weather?.weather?.msg
         .split(' ')
         .map(item => item.trim())
-        .join('')
+        .join('') || '대체로맑음'
     );
 
   // Get data item data by weather age & gender
