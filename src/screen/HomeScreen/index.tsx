@@ -87,7 +87,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
         colors={backgroundGradColors}
         styles={styles.root}>
         <View style={styles.mainCont}>
-          <Text style={styles.brand}>사맛디 X 현대백화점</Text>
+          <Text style={styles.brand}>사맛디 X 무신사</Text>
           <View style={styles.aiTxtCont}>
             <Text style={styles.aiWhite}>
               팝업스토어에서만 가능한 특별한 경험,
@@ -98,7 +98,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
             </Text>
           </View>
           <TouchableOpacity style={styles.button} onPress={goAIScan}>
-            <Text style={styles.btnText}>현대 백화점에서 내 스타일 찾기 →</Text>
+            <Text style={styles.btnText}>무신사에서 내 스타일 찾기 →</Text>
           </TouchableOpacity>
           <BaseImage
             source={Resources.homeRecommend}
