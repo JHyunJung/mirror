@@ -40,7 +40,7 @@ type ActiveField = 'email' | 'password';
 const controlKeys = ['up', 'back', '!#1', '1/2', 'ABC', '2/2'];
 
 const AdminLogin: React.FC<GenericRouteType> = ({navigation}) => {
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState('hd@mirror.com');
   const [password, setPassword] = useState('');
   const {
     trans: {auth},
