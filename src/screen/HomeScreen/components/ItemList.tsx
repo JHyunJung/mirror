@@ -1,4 +1,4 @@
-import React, {useCallback} from 'react';
+import React, {useCallback, useMemo} from 'react';
 import {
   ActivityIndicator,
   ListRenderItemInfo,
@@ -9,46 +9,59 @@ import {
   View,
   ViewStyle
 } from 'react-native';
-import {FONT, ROOT, SCREEN_RATIO} from '../../../global';
+import {FONT, ROOT, SCREEN_RATIO, SCREEN_WIDTH} from '../../../global';
 import {ItemMainDataObj} from '../../../types';
 import {FlatList} from 'react-native-gesture-handler';
 import BaseImage from '../../../components/BaseImage';
 import WebView from 'react-native-webview';
+
+const chunkArray = <T,>(arr: T[], size: number): T[][] => {
+  const pages: T[][] = [];
+  for (let i = 0; i < arr.length; i += size) {
+    pages.push(arr.slice(i, i + size));
+  }
+  return pages;
+};
 
 interface Props {
   data?: ItemMainDataObj[];
   selectItem: (item: any) => void;
 }
 
-const ItemList: React.FC<Props> = ({data, selectItem}) => {
-  const renderItem = useCallback(
-    (obj: ListRenderItemInfo<ItemMainDataObj>) => {
-      const {item} = obj;
-      return <ListItem item={item} selectItem={selectItem} />;
-    },
+const ItemList: React.FC<Props> = ({ data = [], selectItem }) => {
+  // 2) 6개씩 묶인 페이지 배열
+  const pages = useMemo(() => chunkArray(data, 6), [data]);
+
+  const renderPage = useCallback(
+    ({ item: page }: ListRenderItemInfo<ItemMainDataObj[]>) => (
+      <View style={styles.pageContainer}>
+        {/* 첫 번째 행: 0~2 */}
+        <View style={styles.row}>
+          {page.slice(0, 3).map(i => (
+            <ListItem key={i.id} item={i} selectItem={selectItem} style={styles.cell} />
+          ))}
+        </View>
+        {/* 두 번째 행: 3~5 */}
+        <View style={styles.row}>
+          {page.slice(3, 6).map(i => (
+            <ListItem key={i.id} item={i} selectItem={selectItem} style={styles.cell} />
+          ))}
+        </View>
+      </View>
+    ),
     [selectItem]
   );
 
-  if (!data) {
-    return (
-      <View style={styles.root}>
-        <ActivityIndicator style={styles.spinner} size="large" />
-      </View>
-    );
-  }
-
   return (
-    <View style={styles.root}>
-      <FlatList
-        horizontal
-        data={data}
-        style={styles.list}
-        renderItem={renderItem}
-        keyExtractor={item => item.id}
-        contentContainerStyle={styles.listCont}
-        nestedScrollEnabled
-      />
-    </View>
+    <FlatList
+      data={pages}
+      horizontal
+      pagingEnabled
+      showsHorizontalScrollIndicator={false}
+      keyExtractor={(_, idx) => idx.toString()}
+      renderItem={renderPage}
+      contentContainerStyle={styles.listContainer}
+    />
   );
 };
 
@@ -85,7 +98,8 @@ const styles = StyleSheet.create({
 
   itemDetails: {
     paddingBottom: 10 * SCREEN_RATIO,
-    flexGrow: 1
+    flexGrow: 1,
+    height: 80 * SCREEN_RATIO,
   },
 
   brand: {
@@ -114,7 +128,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     fontSize: 28 * SCREEN_RATIO,
     lineHeight: 36 * SCREEN_RATIO,
-    marginTop: 4 * SCREEN_RATIO,
+    // marginTop: 4 * SCREEN_RATIO,
     color: ROOT.red,
     marginLeft: 14 * SCREEN_RATIO
   },
@@ -125,7 +139,25 @@ const styles = StyleSheet.create({
 
   spinner: {
     flex: 1
-  }
+  },
+
+  listContainer: {
+    // 좌우 패딩이 필요하면 추가
+  },
+  pageContainer: {
+    width: SCREEN_WIDTH-600,       // 페이지 하나가 화면 전체 너비
+    paddingRight: 5,     // 필요에 따라 조정
+    justifyContent: 'space-between',
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    marginBottom: 40,
+  },
+  cell: {
+    width: (SCREEN_WIDTH-70) / 3,
+    // 계산: 화면폭 - 양쪽 패딩 - (아이템 사이 간격) 비율에 맞춰 조정
+  },
 });
 
 interface ListItemProps {
@@ -135,10 +167,10 @@ interface ListItemProps {
 }
 
 export const ListItem: React.FC<ListItemProps> = ({
-  item,
-  selectItem,
-  style
-}) => {
+                                                    item,
+                                                    selectItem,
+                                                    style
+                                                  }) => {
   const {thumbnail, coupon, normalPrice, title, brand} = item;
 
   const onPress = () => selectItem && selectItem(item);

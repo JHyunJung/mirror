@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 45 * SCREEN_RATIO,
     marginBottom: -1.5,
-    width: 193 * SCREEN_RATIO
+    width: 220 * SCREEN_RATIO
     // flex: 1,
     // maxWidth: 193 * SCREEN_RATIO
   },

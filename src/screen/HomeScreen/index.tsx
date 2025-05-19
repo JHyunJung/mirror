@@ -87,7 +87,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
         colors={backgroundGradColors}
         styles={styles.root}>
         <View style={styles.mainCont}>
-          <Text style={styles.brand}>사맛디 X 무신사</Text>
+          {/*<Text style={styles.brand}>사맛디 X 무신사</Text>*/}
           <View style={styles.aiTxtCont}>
             <Text style={styles.aiWhite}>
               팝업스토어에서만 가능한 특별한 경험,

@@ -73,7 +73,7 @@ const MainSection: React.FC<Props> = ({
         setGender={setGender}
         isLarge
       />
-      <AgeOptions trans={trans} age={age} setAge={setAge} />
+      {/*<AgeOptions trans={trans} age={age} setAge={setAge} />*/}
       <ItemList data={items} selectItem={selectItem} />
     </View>
   );
