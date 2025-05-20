@@ -4,7 +4,7 @@ import {FONT, ROOT, SCREEN_RATIO} from '../../global';
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: ROOT.black,
+    backgroundColor: ROOT.white,
     paddingHorizontal: 80 * SCREEN_RATIO
   },
 
@@ -15,14 +15,14 @@ const styles = StyleSheet.create({
   },
 
   goBackTxt: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardBold,
     fontSize: 32 * SCREEN_RATIO
   },
 
   selectTxt: {
     fontFamily: FONT.eliceBold,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontSize: 45 * SCREEN_RATIO,
     lineHeight: 65 * SCREEN_RATIO,
     letterSpacing: -8,
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.pretendardReg,
     fontSize: 25 * SCREEN_RATIO,
     lineHeight: 34 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     textAlign: 'center'
   },
 
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
   },
 
   browseTxt: {
-    color: ROOT.black,
+    color: ROOT.white,
     fontFamily: FONT.pretendardBold,
     fontSize: 35 * SCREEN_RATIO,
     letterSpacing: -0.7,
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   },
 
   sentTxtActive: {
-    color: ROOT.black
+    color: ROOT.white
   },
 
   handImg: {
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
     transform: [{rotateZ: '180deg'}]
   },
   scanTxt: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardSemiBold,
     fontSize: 30 * SCREEN_RATIO,
     lineHeight: 36 * SCREEN_RATIO
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
   deviceTxt: {
     fontFamily: FONT.pretendardBold,
     fontSize: 30 * SCREEN_RATIO,
-    color: ROOT.text_white
+    color: ROOT.black
   }
 });
 

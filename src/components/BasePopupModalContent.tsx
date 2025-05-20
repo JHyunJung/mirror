@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.pretendardMed,
     fontSize: 30 * SCREEN_RATIO,
     lineHeight: 40 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     textAlign: 'center'
   },
 

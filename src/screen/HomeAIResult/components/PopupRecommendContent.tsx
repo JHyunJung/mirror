@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
   step: {
     fontFamily: FONT.pretendardSemiBold,
     fontSize: 36 * SCREEN_RATIO,
-    color: ROOT.primary,
+    color: ROOT.oceanBlue,
     lineHeight: 54 * SCREEN_RATIO
   },
 
@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
   sentence: {
     maxWidth: '100%',
     marginTop: 24 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.white,
     fontFamily: FONT.pretendardMed,
     fontSize: 24 * SCREEN_RATIO,
     lineHeight: 36 * SCREEN_RATIO
@@ -241,13 +241,13 @@ const styles = StyleSheet.create({
     fontFamily: FONT.eliceBold,
     fontSize: 45 * SCREEN_RATIO,
     lineHeight: 58 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.white,
     letterSpacing: -12 * SCREEN_RATIO
   },
 
   brand: {
     fontFamily: FONT.pretendardMed,
-    color: ROOT.text_white,
+    color: ROOT.white,
     fontSize: 24 * SCREEN_RATIO,
     lineHeight: 36 * SCREEN_RATIO
   },
@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
   eventWord: {
     fontFamily: FONT.pretendardSemiBold,
     fontSize: 20 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     lineHeight: 30 * SCREEN_RATIO,
     width: '80%',
     textAlign: 'center'
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
 
   title: {
     fontFamily: FONT.pretendardBold,
-    color: ROOT.primary,
+    color: ROOT.oceanBlue,
     fontSize: 30 * SCREEN_RATIO,
     lineHeight: 45 * SCREEN_RATIO
   },
@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.pretendardBold,
     fontSize: 28 * SCREEN_RATIO,
     lineHeight: 39 * SCREEN_RATIO,
-    color: ROOT.text_white
+    color: ROOT.white
   },
 
   notice: {
@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
     width: '100%',
     borderRadius: 10 * SCREEN_RATIO
     // borderWidth: 1 * SCREEN_RATIO,
-    // borderColor: ROOT.text_white,
+    // borderColor: ROOT.black,
     // paddingVertical: 22 * SCREEN_RATIO
   },
 
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
   separator: {
     height: 1 * SCREEN_RATIO,
     width: '100%',
-    backgroundColor: ROOT.text_white,
+    backgroundColor: ROOT.white,
     marginTop: 69 * SCREEN_RATIO,
     marginBottom: 32 * SCREEN_RATIO
   },
@@ -327,7 +327,7 @@ const styles = StyleSheet.create({
     paddingVertical: 19 * SCREEN_RATIO,
     borderRadius: 8 * SCREEN_RATIO,
     borderWidth: 2,
-    borderColor: ROOT.text_white
+    borderColor: ROOT.white
   },
 
   btnCont: {
@@ -341,7 +341,7 @@ const styles = StyleSheet.create({
   countTxt: {
     fontFamily: FONT.pretendardBold,
     fontSize: 32 * SCREEN_RATIO,
-    color: ROOT.text_white
+    color: ROOT.white
   },
 
   arrowIcon: {

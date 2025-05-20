@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   btnCont: {
     marginBottom: GAP,
     borderWidth: 1 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     borderRadius: 5 * SCREEN_RATIO
   },
 

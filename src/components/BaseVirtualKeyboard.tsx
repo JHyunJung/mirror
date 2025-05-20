@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   },
   keyButton: {
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     width: KEY_SIZE,
     height: KEY_SIZE,
     justifyContent: 'center',
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
     borderRadius: 10 * SCREEN_RATIO
   },
   key: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardMed,
     fontSize: 31 * SCREEN_RATIO
   },

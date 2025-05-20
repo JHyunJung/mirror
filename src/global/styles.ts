@@ -6,8 +6,9 @@ export const SCREEN_HEIGHT = width < height ? height : width;
 export const SCREEN_RATIO = 2 / (1080 / SCREEN_WIDTH + 1920 / SCREEN_HEIGHT);
 
 export const ROOT = {
-  primary: '#4ED993',
+  primary: 'rgb(26, 27, 31)',
   text_white: '#ffffff',
+  white: '#eceaea',
   black: '#000',
   warm_grey: '#808080',
   blue_deep: '#071630',
@@ -25,7 +26,8 @@ export const ROOT = {
   gray_5c: '#5C5C5C',
   gray45: '#45474E',
   grey70: '#707074',
-  greyDe: '#DEDEDE'
+  greyDe: '#DEDEDE',
+  oceanBlue: '#007AFF',
 };
 
 export const FONT = {
@@ -45,10 +47,10 @@ export const FONT = {
 };
 
 export const backgroundGradColors = [
-  ROOT.black,
-  ROOT.black,
-  ROOT.black,
-  ROOT.blue_deep
+  ROOT.white,
+  ROOT.white,
+  ROOT.white,
+  ROOT.almost_white
 ];
 
 export const hitSlop = {

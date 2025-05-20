@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
 
   todayCont: {
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     alignSelf: 'flex-start',
     borderRadius: 52 * SCREEN_RATIO
   },
@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
   tag: {
     fontFamily: FONT.pretendardSemiBold,
     fontSize: 25 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     lineHeight: 30 * SCREEN_RATIO,
     paddingHorizontal: 30 * SCREEN_RATIO,
     paddingVertical: 11 * SCREEN_RATIO
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   },
 
   todayTxt: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.eliceRegular,
     fontSize: 45 * SCREEN_RATIO,
     letterSpacing: -5
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
 
   popularTxt: {
     fontFamily: FONT.eliceBold,
-    color: ROOT.text_white,
+    color: ROOT.black,
     marginTop: 16 * SCREEN_RATIO,
     fontSize: 45 * SCREEN_RATIO,
     lineHeight: 65 * SCREEN_RATIO,
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.pretendardBold,
     fontSize: 35 * SCREEN_RATIO,
     lineHeight: 42 * SCREEN_RATIO,
-    color: ROOT.black,
+    color: ROOT.white,
     letterSpacing: -0.7
   },
   arrowSVG: {},
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
 
   genderCont: {
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     marginTop: 60 * SCREEN_RATIO,
     borderRadius: 10 * SCREEN_RATIO,
     height: 70 * SCREEN_RATIO,
@@ -100,17 +100,17 @@ const styles = StyleSheet.create({
   },
 
   genderBtnActive: {
-    backgroundColor: ROOT.text_white
+    backgroundColor: ROOT.black
   },
 
   genderTxt: {
     fontFamily: FONT.pretendardMed,
     fontSize: 35 * SCREEN_RATIO,
-    color: ROOT.text_white
+    color: ROOT.black
   },
 
   genderTxtActive: {
-    color: ROOT.black
+    color: ROOT.white
   }
 });
 

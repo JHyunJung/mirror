@@ -28,8 +28,8 @@ const Resources = {
   handImg: require('./hand.png'),
   robot: require('./robot.png'),
   qrBarbour: require('./qr_barbour.png'),
-  samLogo: require('./sam_logo.png'),
-  homeRecommend: require('./home_recommend.png'),
+  samLogo: require('./sam_logo_black.png'),
+  homeRecommend: require('./home_recommend_black.png'),
   couponIcon: require('./coupon_icon.png'),
   icons: {
     left: require('./left_btn.png'),

@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
 
   title: {
     fontFamily: FONT.eliceBold,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontSize: 35 * SCREEN_RATIO,
     letterSpacing: -4
   },
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     maxHeight: 437 * SCREEN_RATIO,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     padding: 20
   },
 

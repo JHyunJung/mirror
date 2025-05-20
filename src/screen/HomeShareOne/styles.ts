@@ -4,7 +4,7 @@ import {FONT, ROOT, SCREEN_RATIO} from '../../global';
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: ROOT.black,
+    backgroundColor: ROOT.white,
     paddingHorizontal: 80 * SCREEN_RATIO
   },
 
@@ -15,18 +15,18 @@ const styles = StyleSheet.create({
   },
 
   goBackTxt: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardBold,
     fontSize: 32 * SCREEN_RATIO
   },
 
   step: {
     marginTop: 40 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardBold,
     fontSize: 25 * SCREEN_RATIO,
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     alignSelf: 'flex-start',
     borderRadius: 52 * SCREEN_RATIO,
     paddingHorizontal: 30 * SCREEN_RATIO,
@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
 
   whiteTxt: {
     fontFamily: FONT.eliceBold,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontSize: 45 * SCREEN_RATIO,
     lineHeight: 65 * SCREEN_RATIO,
     letterSpacing: -12
@@ -50,14 +50,14 @@ const styles = StyleSheet.create({
   },
 
   selectTxtWhite: {
-    color: ROOT.text_white
+    color: ROOT.black
   },
 
   note: {
     fontFamily: FONT.pretendardReg,
     fontSize: 25 * SCREEN_RATIO,
     lineHeight: 34 * SCREEN_RATIO,
-    color: ROOT.text_white
+    color: ROOT.black
   },
 
   inputCont: {
@@ -72,8 +72,8 @@ const styles = StyleSheet.create({
   input: {
     fontFamily: FONT.pretendardReg,
     fontSize: 40 * SCREEN_RATIO,
-    color: ROOT.text_white,
-    borderBottomColor: ROOT.text_white,
+    color: ROOT.black,
+    borderBottomColor: ROOT.black,
     borderBottomWidth: 2 * SCREEN_RATIO,
     height: 108 * SCREEN_RATIO,
     width: 545 * SCREEN_RATIO,
@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
 
   sentBtn: {
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 68 * SCREEN_RATIO,
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   },
 
   sendTxt: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardBold,
     fontSize: 30 * SCREEN_RATIO,
     lineHeight: 36 * SCREEN_RATIO,
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
   },
 
   sentTxtActive: {
-    color: ROOT.black
+    color: ROOT.white
   }
 });
 

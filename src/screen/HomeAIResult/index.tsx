@@ -207,8 +207,8 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
             </View>
             <View style={styles.btnContainer}>
               <BasePillButton
-                color={ROOT.text_white}
-                tintColor={ROOT.black}
+                color={ROOT.black}
+                tintColor={ROOT.white}
                 text={trans.aiResult.share}
                 height={60 * SCREEN_RATIO}
                 width={250 * SCREEN_RATIO}
@@ -216,8 +216,8 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
                 style={styles.leftBtn}
               />
               <BasePillButton
-                color={ROOT.black}
-                tintColor={ROOT.text_white}
+                color={ROOT.white}
+                tintColor={ROOT.black}
                 text={trans.aiResult.reAnalyze}
                 height={60 * SCREEN_RATIO}
                 width={250 * SCREEN_RATIO}

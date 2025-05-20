@@ -16,7 +16,7 @@ const ArrowLeft: React.FC<Props> = ({
     <Path
       d="m-11742.039-2.106 3.472 3.363-12.931 12.524h40.36v4.778h-40.821l13.392 12.972-3.472 3.363-19.1-18.5z"
       transform="translate(11761.138 2.106)"
-      fill="#fff"
+      fill="#000"
     />
   </Svg>
 );

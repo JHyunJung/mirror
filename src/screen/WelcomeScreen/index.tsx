@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
 
   smartTxt: {
     fontFamily: FONT.eliceBold,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontSize: 60 * SCREEN_RATIO,
     lineHeight: 87 * SCREEN_RATIO,
     letterSpacing: -18 * SCREEN_RATIO,
@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
 
   description: {
     fontFamily: FONT.pretendardMed,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontSize: 35 * SCREEN_RATIO,
     lineHeight: 53 * SCREEN_RATIO,
     textAlign: 'center'
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
 
   btnText: {
     fontFamily: FONT.pretendardBold,
-    color: ROOT.black,
+    color: ROOT.white,
     fontSize: 40 * SCREEN_RATIO,
     lineHeight: 60 * SCREEN_RATIO,
     paddingVertical: 30 * SCREEN_RATIO

@@ -9,17 +9,17 @@ const styles = StyleSheet.create({
 
   container: {
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     borderRadius: 20 * SCREEN_RATIO,
     paddingTop: 40 * SCREEN_RATIO
   },
 
   step: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardBold,
     fontSize: 25 * SCREEN_RATIO,
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     alignSelf: 'flex-start',
     borderRadius: 52 * SCREEN_RATIO,
     paddingHorizontal: 30 * SCREEN_RATIO,
@@ -38,14 +38,14 @@ const styles = StyleSheet.create({
   },
 
   selectTxtWhite: {
-    color: ROOT.text_white
+    color: ROOT.black
   },
 
   description: {
     fontFamily: FONT.pretendardReg,
     fontSize: 25 * SCREEN_RATIO,
     lineHeight: 34 * SCREEN_RATIO,
-    color: ROOT.text_white
+    color: ROOT.black
   },
 
   header: {
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   optionTxt: {
     fontFamily: FONT.pretendardBold,
     fontSize: 38 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     marginBottom: 35 * SCREEN_RATIO
   },
 
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   aiBtnTxt: {
     fontFamily: FONT.pretendardBold,
     fontSize: 40 * SCREEN_RATIO,
-    color: ROOT.black,
+    color: ROOT.white,
     letterSpacing: -0.8,
     lineHeight: 48 * SCREEN_RATIO,
     paddingVertical: 22 * SCREEN_RATIO
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
   },
 
   noticeText: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardSemiBold,
     fontSize: 24 * SCREEN_RATIO,
     textAlign: 'center',

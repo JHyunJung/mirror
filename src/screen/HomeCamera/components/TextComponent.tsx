@@ -63,14 +63,14 @@ const styles = StyleSheet.create({
   guideDesc: {
     fontFamily: FONT.eliceBold,
     fontSize: 45 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.white,
     letterSpacing: -15,
     marginTop: 15 * SCREEN_RATIO,
     lineHeight: 54 * SCREEN_RATIO
   },
 
   guideGreen: {
-    color: ROOT.primary
+    color: ROOT.oceanBlue
   },
 
   numberCont: {

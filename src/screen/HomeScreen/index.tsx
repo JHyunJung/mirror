@@ -87,10 +87,10 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
         colors={backgroundGradColors}
         styles={styles.root}>
         <View style={styles.mainCont}>
-          {/*<Text style={styles.brand}>사맛디 X 무신사</Text>*/}
-          <View style={styles.aiTxtCont}>
+          <Text style={styles.brand}>SAMATTI X MUSINSA</Text>
+          <View>
             <Text style={styles.aiWhite}>
-              팝업스토어에서만 가능한 특별한 경험,
+              소담상회 성수에서만 가능한 특별한 경험,
             </Text>
             <Text style={styles.aiWhite}>
               <Text style={styles.aiGreen}>사맛디 AI</Text> 가 당신의 패션을
@@ -98,7 +98,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
             </Text>
           </View>
           <TouchableOpacity style={styles.button} onPress={goAIScan}>
-            <Text style={styles.btnText}>무신사에서 내 스타일 찾기 →</Text>
+            <Text style={styles.btnText}>소담상회에서 내 스타일 찾기 →</Text>
           </TouchableOpacity>
           <BaseImage
             source={Resources.homeRecommend}
@@ -123,6 +123,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
           isLocal
           noBorder
           style={styles.samLogo}
+          resizeMode="contain"
         />
       </GradientBackgroundWrapper>
       <BasePopupModal isVisible={mapModal} setVisible={setMapModal}>
@@ -150,7 +151,7 @@ const styles = StyleSheet.create({
     // position: 'absolute',
     height: 70 * SCREEN_RATIO,
     width: 416 * SCREEN_RATIO,
-    bottom: 10,
+    bottom: 0,
     zIndex: 99999,
     alignSelf: 'center'
   },
@@ -170,7 +171,7 @@ const styles = StyleSheet.create({
   aiWhite: {
     fontFamily: FONT.eliceBold,
     fontSize: 50 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     letterSpacing: -16
   },
   aiGreen: {
@@ -196,7 +197,7 @@ const styles = StyleSheet.create({
 
   btnText: {
     fontFamily: FONT.pretendardBold,
-    color: ROOT.black,
+    color: ROOT.white,
     fontSize: 35 * SCREEN_RATIO,
     paddingVertical: 15 * SCREEN_RATIO
   }

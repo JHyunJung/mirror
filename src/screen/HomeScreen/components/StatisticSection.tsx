@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
 
   todayStat: {
     alignSelf: 'flex-start',
-    backgroundColor: ROOT.black,
+    backgroundColor: ROOT.white,
     borderRadius: 50 * SCREEN_RATIO
   },
 
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.pretendardSemiBold,
     fontSize: 25 * SCREEN_RATIO,
     lineHeight: 30 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     paddingHorizontal: 20 * SCREEN_RATIO,
     paddingVertical: 9 * SCREEN_RATIO
   },
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
 
   numCont: {
     borderWidth: 3 * SCREEN_RATIO,
-    borderColor: ROOT.black,
+    borderColor: ROOT.white,
     borderRadius: 65 * SCREEN_RATIO,
     marginRight: 6 * SCREEN_RATIO,
     justifyContent: 'center',
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     lineHeight: 50 * SCREEN_RATIO,
     paddingVertical: 8 * SCREEN_RATIO,
     paddingHorizontal: 21 * SCREEN_RATIO,
-    color: ROOT.black,
+    color: ROOT.white,
     fontWeight: 'bold'
   },
 
@@ -128,13 +128,13 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: FONT.eliceBold,
     fontSize: 45 * SCREEN_RATIO,
-    color: ROOT.black,
+    color: ROOT.white,
     letterSpacing: -16,
     lineHeight: 72 * SCREEN_RATIO
   },
 
   button: {
-    backgroundColor: ROOT.black,
+    backgroundColor: ROOT.white,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
 
   btnText: {
     fontFamily: FONT.pretendardBold,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontSize: 35 * SCREEN_RATIO,
     paddingVertical: 15 * SCREEN_RATIO
   },

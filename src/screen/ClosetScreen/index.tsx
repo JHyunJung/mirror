@@ -210,7 +210,7 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
           <TouchableOpacity style={styles.aiBtn} onPress={goAIScan}>
             <Text style={styles.aiText}>{trans.closet.aiButton}</Text>
             <SVGIcons.ArrowRight
-              color={ROOT.black}
+              color={ROOT.white}
               style={styles.arrowSVG}
               size={72 * SCREEN_RATIO}
             />

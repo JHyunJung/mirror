@@ -10,7 +10,7 @@ import {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: ROOT.black,
+    backgroundColor: ROOT.white,
     paddingHorizontal: 80 * SCREEN_RATIO,
     paddingBottom: 80 * SCREEN_RATIO
   },
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     height: SCREEN_HEIGHT - 95.5,
     width: SCREEN_WIDTH,
-    backgroundColor: ROOT.black,
+    backgroundColor: ROOT.white,
     opacity: 0.8
   },
 
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   },
 
   analyseTxt: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardBold,
     fontSize: 45 * SCREEN_RATIO
   },

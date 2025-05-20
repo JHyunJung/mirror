@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
 
   key: {
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     justifyContent: 'center',
     alignItems: 'center',
     height: 100 * SCREEN_RATIO,
@@ -63,13 +63,13 @@ const styles = StyleSheet.create({
   },
 
   text: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardMed,
     fontSize: 45 * SCREEN_RATIO
   },
 
   delete: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardReg,
     fontSize: 24 * SCREEN_RATIO
   }

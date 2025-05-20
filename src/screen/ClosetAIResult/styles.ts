@@ -5,7 +5,7 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     paddingHorizontal: 80 * SCREEN_RATIO,
-    backgroundColor: ROOT.black
+    backgroundColor: ROOT.white
   },
 
   container: {
@@ -13,11 +13,11 @@ const styles = StyleSheet.create({
   },
 
   step: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardBold,
     fontSize: 25 * SCREEN_RATIO,
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     alignSelf: 'flex-start',
     borderRadius: 52 * SCREEN_RATIO,
     paddingHorizontal: 30 * SCREEN_RATIO,
@@ -27,9 +27,9 @@ const styles = StyleSheet.create({
   yourStyle: {
     fontFamily: FONT.eliceRegular,
     fontSize: 35 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     letterSpacing: -4,
-    borderBottomColor: ROOT.text_white,
+    borderBottomColor: ROOT.black,
     borderBottomWidth: 1,
     alignSelf: 'flex-start',
     paddingBottom: 6 * SCREEN_RATIO,
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
   },
 
   goBack: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardBold,
     fontSize: 32 * SCREEN_RATIO
   },
@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     fontFamily: FONT.pretendardSemiBold,
     fontSize: 30 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     width: '100%',
     textAlign: 'justify'
   },
@@ -92,6 +92,9 @@ const styles = StyleSheet.create({
     height: 55 * SCREEN_RATIO,
     marginRight: 12
     // flexShrink: 1
+  },
+  arrow: {
+    color: ROOT.black,
   }
 });
 

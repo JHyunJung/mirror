@@ -60,7 +60,7 @@ const HomeShareOne: React.FC<GenericRouteType> = ({navigation}) => {
             </Text>
             <View>{formatText(trans.shareTwo.note, styles.note)}</View>
             <BaseTriangleIcon
-              color={ROOT.text_white}
+              color={ROOT.black}
               size={34}
               style={{
                 transform: [

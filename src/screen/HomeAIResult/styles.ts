@@ -14,7 +14,7 @@ const styles = StyleSheet.create({
   yourStyle: {
     fontFamily: FONT.pretendardBold,
     fontSize: 35 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     alignSelf: 'flex-start',
     paddingBottom: 6 * SCREEN_RATIO,
   },
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     flexWrap: 'nowrap',
     fontFamily: FONT.pretendardMed,
     fontSize: 30 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     // width: '80%',
     alignSelf: 'stretch'
   },

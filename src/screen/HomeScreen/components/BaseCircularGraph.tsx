@@ -54,7 +54,7 @@ const BaseCircularGraph: React.FC<Props> = ({
 
   const backButtonColor = useMemo(() => {
     if (activeIndex > 0) {
-      return isCloset ? ROOT.text_white : ROOT.black;
+      return isCloset ? ROOT.black : ROOT.white;
     } else {
       return isCloset ? ROOT.warm_grey : ROOT.blue_grey;
     }
@@ -64,7 +64,7 @@ const BaseCircularGraph: React.FC<Props> = ({
     if (activeIndex === listLength - 1) {
       return isCloset ? ROOT.warm_grey : ROOT.blue_grey;
     } else {
-      return isCloset ? ROOT.text_white : ROOT.black;
+      return isCloset ? ROOT.black : ROOT.white;
     }
   }, [activeIndex, isCloset, listLength]);
 
@@ -117,11 +117,11 @@ const styles = StyleSheet.create({
     right: 30 * SCREEN_RATIO
     // flex: 1
     // maxWidth: 50 * SCREEN_WIDTH,
-    // backgroundColor: ROOT.black
+    // backgroundColor: ROOT.white
   },
 
   graphCenter: {
-    backgroundColor: ROOT.text_white,
+    backgroundColor: ROOT.black,
     width: CENTER_SIZE,
     height: CENTER_SIZE,
     borderRadius: CENTER_SIZE,
@@ -132,13 +132,13 @@ const styles = StyleSheet.create({
   sentimentTxt: {
     fontFamily: FONT.timelessBold,
     fontSize: 42 * SCREEN_RATIO,
-    color: ROOT.black,
+    color: ROOT.white,
     textTransform: 'capitalize'
   },
 
   noOfPeople: {
     fontFamily: FONT.pretendardBold,
     fontSize: 28 * SCREEN_RATIO,
-    color: ROOT.black
+    color: ROOT.white
   }
 });

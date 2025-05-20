@@ -5,7 +5,7 @@ const styles = StyleSheet.create({
   root: {flex: 1, padding: 120 * SCREEN_RATIO},
   title: {
     fontFamily: FONT.eliceBold,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontSize: 55 * SCREEN_RATIO,
     lineHeight: 80 * SCREEN_RATIO,
     letterSpacing: -8
@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
   },
   adminNote: {
     fontFamily: FONT.pretendardMed,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontSize: 30 * SCREEN_RATIO,
     lineHeight: 40 * SCREEN_RATIO,
     letterSpacing: -0.6,
@@ -24,11 +24,11 @@ const styles = StyleSheet.create({
 
   input: {
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     marginTop: 40 * SCREEN_RATIO,
     borderRadius: 10 * SCREEN_RATIO,
     paddingHorizontal: 25 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardMed,
     letterSpacing: -0.6
   },
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   buttonInactive: {
     backgroundColor: undefined,
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white
+    borderColor: ROOT.black
   },
 
   buttonTxt: {
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.pretendardBold,
     fontSize: 40 * SCREEN_RATIO,
     lineHeight: 48 * SCREEN_RATIO,
-    color: ROOT.black,
+    color: ROOT.white,
     paddingVertical: 22 * SCREEN_RATIO,
     letterSpacing: -0.6
   },
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   },
 
   btnTxtInactive: {
-    color: ROOT.text_white
+    color: ROOT.black
   }
 });
 

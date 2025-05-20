@@ -84,7 +84,7 @@ export default TabHeader;
 
 const styles = StyleSheet.create({
   root: {
-    backgroundColor: ROOT.black
+    backgroundColor: ROOT.white
   },
 
   container: {
@@ -106,13 +106,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 45 * SCREEN_RATIO,
     marginBottom: -1.5,
-    width: 220 * SCREEN_RATIO
+    width: 240 * SCREEN_RATIO
     // flex: 1,
     // maxWidth: 193 * SCREEN_RATIO
   },
 
   btnActive: {
-    borderBottomColor: ROOT.text_white,
+    borderBottomColor: ROOT.black,
     borderBottomWidth: 3 * SCREEN_RATIO
   },
 
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   },
 
   txtActive: {
-    color: ROOT.text_white
+    color: ROOT.black
   },
 
   timeOutCont: {
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
     top: 0,
     height: '100%',
     width: '100%',
-    backgroundColor: ROOT.black,
+    backgroundColor: ROOT.white,
     opacity: 0.8
   }
 });

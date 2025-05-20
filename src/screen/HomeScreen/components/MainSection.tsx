@@ -73,7 +73,7 @@ const MainSection: React.FC<Props> = ({
         setGender={setGender}
         isLarge
       />
-      {/*<AgeOptions trans={trans} age={age} setAge={setAge} />*/}
+      <AgeOptions trans={trans} age={age} setAge={setAge} />
       <ItemList data={items} selectItem={selectItem} />
     </View>
   );
@@ -108,7 +108,7 @@ export const GenderOptions: React.FC<GenderProps> = memo(
             isLeft={idx < genders.length - 1}
             isLarge={isLarge}
             textStyle={{
-              color: ROOT.black,
+              color: ROOT.white,
               fontFamily: FONT.pretendardSemiBold,
               fontSize: 30 * SCREEN_RATIO
             }}
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
   recommendTxt: {
     fontFamily: FONT.eliceBold,
     fontSize: 34 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     lineHeight: 46 * SCREEN_RATIO,
     letterSpacing: -8,
     marginBottom: 50 * SCREEN_RATIO
@@ -280,19 +280,19 @@ const styles = StyleSheet.create({
 
   pillCont: {
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     borderRadius: 48 * SCREEN_RATIO
   },
 
   pillCont__isLeft: {marginRight: 0 * SCREEN_RATIO},
 
   pillContActive: {
-    backgroundColor: ROOT.text_white
+    backgroundColor: ROOT.black
   },
 
   pillTxt: {
     fontFamily: FONT.pretendardSemiBold,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontSize: 25 * SCREEN_RATIO,
     lineHeight: 30 * SCREEN_RATIO,
     paddingHorizontal: 85 * SCREEN_RATIO,
@@ -300,7 +300,7 @@ const styles = StyleSheet.create({
   },
 
   pillTxtActive: {
-    color: ROOT.black
+    color: ROOT.white
   },
 
   pillSmall: {

@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   },
 
   rotateCloset: {
-    backgroundColor: ROOT.black
+    backgroundColor: ROOT.white
   },
 
   childNode: {

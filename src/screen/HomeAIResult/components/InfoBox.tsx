@@ -166,7 +166,7 @@ const InfoBox: React.FC<Props> = ({
           style={{
             width: '80%',
             height: 2 * SCREEN_RATIO,
-            backgroundColor: ROOT.text_white
+            backgroundColor: ROOT.primary
           }}
         />
         <View style={[styles.hashCont, {width: width - 4}]}>
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: FONT.pretendardBold,
     fontSize: 32 * SCREEN_RATIO,
-    color: ROOT.black,
+    color: ROOT.white,
     lineHeight: 35 * SCREEN_RATIO,
     paddingVertical: 15 * SCREEN_RATIO,
     borderTopLeftRadius: 8 * SCREEN_RATIO,
@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
   },
 
   percentage: {
-    color: ROOT.text_white,
+    color: ROOT.white,
     fontFamily: FONT.pretendardBold,
     fontSize: 45 * SCREEN_RATIO,
     lineHeight: 46 * SCREEN_RATIO,
@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
   btnText: {
     fontFamily: FONT.pretendardBold,
     fontSize: 26 * SCREEN_RATIO,
-    color: ROOT.black,
+    color: ROOT.white,
     lineHeight: 30 * SCREEN_RATIO,
     textAlign: 'center',
     paddingVertical: 10 * SCREEN_RATIO
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
     marginLeft: '10%',
     width: '90%',
     textAlign: 'left',
-    color: ROOT.text_white,
+    color: ROOT.white,
     fontFamily: FONT.pretendardReg,
     fontSize: 28 * SCREEN_RATIO,
     lineHeight: 42 * SCREEN_RATIO,
@@ -278,7 +278,7 @@ const styles = StyleSheet.create({
 
   line: {
     height: 3 * SCREEN_RATIO,
-    backgroundColor: ROOT.primary,
+    backgroundColor: ROOT.white,
     zIndex: 0
   },
 
@@ -286,6 +286,6 @@ const styles = StyleSheet.create({
     height: 15 * SCREEN_RATIO,
     width: 15 * SCREEN_RATIO,
     borderRadius: 15 * SCREEN_RATIO,
-    backgroundColor: ROOT.primary
+    backgroundColor: ROOT.white
   }
 });

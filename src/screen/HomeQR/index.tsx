@@ -51,7 +51,7 @@ const HomeQR: React.FC<GenericRouteType> = ({navigation}) => {
       <View style={styles.qrCont}>
         <View style={styles.arrowCont}>
           <BaseTriangleIcon
-            color={ROOT.text_white}
+            color={ROOT.black}
             size={18 * SCREEN_RATIO}
             style={{transform: [{rotateZ: '180deg'}]}}
           />
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   },
 
   goBackTxt: {
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontFamily: FONT.pretendardBold,
     fontSize: 32 * SCREEN_RATIO,
     lineHeight: 39 * SCREEN_RATIO
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
 
   eventCont: {
     borderWidth: 2 * SCREEN_RATIO,
-    borderColor: ROOT.text_white,
+    borderColor: ROOT.black,
     alignSelf: 'flex-start',
     marginTop: 40 * SCREEN_RATIO,
     borderRadius: 62 * SCREEN_RATIO,
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
 
   eventTxt: {
     fontFamily: FONT.pretendardMed,
-    color: ROOT.text_white,
+    color: ROOT.black,
     paddingVertical: 13 * SCREEN_RATIO,
     paddingHorizontal: 33 * SCREEN_RATIO
   },
@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
 
   titleBottomLine: {
     fontFamily: FONT.eliceBold,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontSize: 50 * SCREEN_RATIO,
     letterSpacing: -8,
     lineHeight: 74 * SCREEN_RATIO
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
 
   stepTxt: {
     fontFamily: FONT.pretendardMed,
-    color: ROOT.text_white,
+    color: ROOT.black,
     fontSize: 30 * SCREEN_RATIO,
     letterSpacing: -0.6 * SCREEN_RATIO,
     lineHeight: 40 * SCREEN_RATIO
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
   arrowTxt: {
     fontFamily: FONT.pretendardBold,
     fontSize: 30 * SCREEN_RATIO,
-    color: ROOT.text_white,
+    color: ROOT.black,
     lineHeight: 36 * SCREEN_RATIO,
     paddingVertical: 16 * SCREEN_RATIO
   },
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
 
   qrText: {
     fontFamily: FONT.pretendardSemiBold,
-    color: ROOT.text_white,
+    color: ROOT.black,
     marginTop: 20 * SCREEN_RATIO,
     lineHeight: 36 * SCREEN_RATIO
   }

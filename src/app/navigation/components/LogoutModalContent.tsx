@@ -63,7 +63,7 @@ export default LogoutModalContent;
 
 const styles = StyleSheet.create({
   root: {
-    backgroundColor: ROOT.text_white,
+    backgroundColor: ROOT.black,
     marginHorizontal: 35,
     paddingHorizontal: 30 * SCREEN_RATIO,
     paddingTop: 30 * SCREEN_RATIO,
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.pretendardBold,
     fontSize: 40 * SCREEN_RATIO,
     textAlign: 'center',
-    color: ROOT.black,
+    color: ROOT.white,
     marginTop: 56 * SCREEN_RATIO,
     marginBottom: 98 * SCREEN_RATIO
   },
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   confirmTxt: {
     fontFamily: FONT.pretendardSemiBold,
     fontSize: 36 * SCREEN_RATIO,
-    color: ROOT.black
+    color: ROOT.white
   },
 
   spinner: {
