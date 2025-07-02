@@ -79,6 +79,7 @@ export const isValidToken = async (
     }
   } else {
     console.log('isValidToken - access token valid');
+    console.log(accessToken);
     hasReissued = false;
     return accessToken.token;
   }

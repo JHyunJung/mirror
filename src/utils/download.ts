@@ -2,7 +2,7 @@
 import {Alert} from 'react-native';
 import RNFS from 'react-native-fs';
 import {NativeModules} from 'react-native';
-const CURRENT_VERSION = 1;
+const CURRENT_VERSION = 6;
 
 export interface VersionInfo {
   version: string;
@@ -50,7 +50,7 @@ async function handleUpdate(versionInfo: VersionInfo): Promise<void> {
 
     Alert.alert(
       '업데이트 준비 중',
-      '업데이트 준비 중입니다. 잠시만 기다려주세요.\n업데이트가 완료되면 확인을 누르고 앱을 이용하세요.'
+      '설치화면이 뜰 때까지 잠시만 기다려주세요.'
     );
 
     const {statusCode} = await RNFS.downloadFile(downloadOptions).promise;

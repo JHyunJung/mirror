@@ -1,5 +1,8 @@
+
+
+
 import React, {useContext, useEffect, useMemo, useRef, useState} from 'react';
-import {ActivityIndicator, Image, Text, View} from 'react-native';
+import {ActivityIndicator, Image, Text, View, Platform} from 'react-native';
 import styles from './styles';
 import TextComponent from './components/TextComponent';
 import {AppContext} from '../../app/context/AppContext';
@@ -44,6 +47,9 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
   const [scanStatus, setScanStatus] = useState<
     TaskStatusDataObj['status'] | undefined
   >();
+  const isEmulator =
+    Platform.OS === 'android' &&
+    Platform.constants.Release?.includes('Android SDK built for');
 
   useEffect(() => {
     setTimeLeft(10);
@@ -223,7 +229,7 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
           <Camera
             ref={cameraRef}
             style={styles.camera}
-            cameraType={CameraType.Front}
+            cameraType={isEmulator ? CameraType.Back : CameraType.Front}
           />
         )}
         <TextComponent trans={trans} timeLeft={timeLeft} />

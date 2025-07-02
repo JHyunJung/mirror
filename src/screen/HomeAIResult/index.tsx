@@ -33,11 +33,6 @@ import {useQuery} from '@tanstack/react-query';
 import FastImage from 'react-native-fast-image';
 import GIFS from '../../../assets/gif';
 import AnimatedText from '../../components/AnimatedText';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring
-} from 'react-native-reanimated';
 import ReactNativeInactivity from 'react-native-inactivity';
 
 interface ParamsObject {
@@ -73,19 +68,16 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
     if (isFocused) {
       setIsActive(true);
     }
-
     return () => setIsActive(false);
   }, [isFocused]);
 
   const [isLoading, setIsLoading] = useState(true);
-  const contOpacity = useSharedValue(0);
 
   const {aiScanResult, taskId} = route.params;
 
   const getAnalyzeData = async () =>
     await ItemAPIController.getTaskDetail(route.params.taskId);
 
-  // Handle async get ai scan result by task Id
   const {data} = useQuery({
     queryKey: ['ai-scan-result', route.params?.taskId],
     queryFn: getAnalyzeData,
@@ -97,7 +89,6 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
   useEffect(() => {
     if (aiScanResult.thumbnail)
       Image.getSize(
-        // 'https://storage.googleapis.com/closet-proto/MAIN_ITEM/240828062329716d7706-56cc-4bb0-be32-23723a868b25.jpg',
         aiScanResult.thumbnail,
         (w: number, h: number) => {
           setImgSize({width: w, height: h});
@@ -109,7 +100,6 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
   useEffect(() => {
     if (taskId) {
       ItemAPIController.getItemRecommend(taskId, 'DEFAULT')
-        // ItemAPIController.getItemRecommend(testTaskId)
         .then(res => {
           if (res?.success) {
             setItemRecommend(res.data as ItemRecommendData);
@@ -117,12 +107,8 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
         })
         .catch(err => console.log(err));
     }
+  }, [taskId, setItemRecommend]);
 
-    // }, []);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [taskId]);
-
-  // Go to enter phone number screen
   const handleShare = () =>
     navigation.navigate(ScenceKey.HomeShareOne, {taskId});
   const handleGoBack = () => navigation.navigate(ScenceKey.HomeAIScan);
@@ -132,7 +118,6 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
         layout: {height, width}
       }
     } = e;
-
     if (height && width) {
       setMeasure({height, width});
     }
@@ -142,21 +127,10 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
     if (imgSize.height && measure.height) {
       const ratio = measure.height / imgSize.height;
       const gap = (measure.width - ratio * imgSize.width) * SCREEN_RATIO;
-
       return gap > 0 ? gap : 0;
     }
-
     return 0;
   }, [imgSize, measure]);
-
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      opacity: withSpring(contOpacity.value, {
-        duration: 2000,
-        stiffness: 100
-      })
-    };
-  }, [contOpacity.value]);
 
   const onInActive = () => {
     console.log('inactive Home AI Result');
@@ -169,13 +143,15 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
       onInactive={onInActive}
       restartTimerOnActivityAfterExpiration={false}
       timeForInactivity={INACTIVE_TIMEOUT + 10000}
-      loop={false}>
+      loop={false}
+    >
       <TouchableWithoutFeedback>
         <GradientBackgroundWrapper
           styles={styles.root}
-          colors={backgroundGradColors}>
+          colors={backgroundGradColors}
+        >
           <Text style={styles.yourStyle}>✨ AI 분석 완료!</Text>
-          {isLoading ? (
+          {isLoading && (
             <View>
               <FastImage
                 source={GIFS.loading}
@@ -183,27 +159,17 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
                 resizeMode="contain"
               />
             </View>
-          ) : null}
-          <View style={[styles.container, {opacity: isLoading ? 0 : 1}]}>
+          )}
+          <View style={styles.container}>
             <Text style={styles.basicLook}>
               {aiScanResult.predict?.look_title ||
                 (data?.data as AIAnalyseResult)?.predict?.look_title}
             </Text>
             <View style={styles.descCont}>
-              {/* <BaseImage
-                    source={Resources.robot}
-                    style={styles.robot}
-                    isLocal
-                    noBorder
-                  /> */}
               <AnimatedText
                 description={aiScanResult.description}
                 style={styles.desc}
-                onComplete={() => {
-                  contOpacity.value = 1;
-                }}
               />
-              {/* <Text style={styles.desc}>{aiScanResult.description}</Text> */}
             </View>
             <View style={styles.btnContainer}>
               <BasePillButton
@@ -225,22 +191,18 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
                 withBorder
               />
             </View>
-            <Animated.View
-              style={[styles.main, animatedStyle]}
-              onLayout={onLayout}>
+            <View style={styles.main} onLayout={onLayout}>
               <ImageAnalytic
-                // data={sample}
                 data={aiScanResult}
                 measure={measure}
                 imgSize={imgSize}
-                // imgUrl="https://storage.googleapis.com/closet-proto/MAIN_ITEM/2410211642565592f192-5b08-41c7-9941-e7301a63e840.jpg"
                 imgUrl={aiScanResult.thumbnail}
                 widthGap={widthGap}
                 trans={trans}
                 isLoading={isLoading}
                 setIsLoading={setIsLoading}
               />
-            </Animated.View>
+            </View>
           </View>
         </GradientBackgroundWrapper>
       </TouchableWithoutFeedback>
@@ -249,5 +211,3 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
 };
 
 export default HomeAIResult;
-
-// const testTaskId = 'e6a212ba-0463-44e8-9d9d-f60d1f600486';

@@ -8,7 +8,7 @@ export const SCREEN_RATIO = 2 / (1080 / SCREEN_WIDTH + 1920 / SCREEN_HEIGHT);
 export const ROOT = {
   primary: 'rgb(26, 27, 31)',
   text_white: '#ffffff',
-  white: '#eceaea',
+  white: '#ffffff',
   black: '#000',
   warm_grey: '#808080',
   blue_deep: '#071630',
@@ -50,7 +50,7 @@ export const backgroundGradColors = [
   ROOT.white,
   ROOT.white,
   ROOT.white,
-  ROOT.almost_white
+  ROOT.white
 ];
 
 export const hitSlop = {

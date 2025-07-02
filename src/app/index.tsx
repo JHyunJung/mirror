@@ -31,6 +31,9 @@ const NavContainer: React.FC = () => {
     routeNameRef.current = currentRouteName;
   };
 
+  console.log('routeNameRef', routeNameRef.current);
+  console.log('initialRoute', initialRoute);
+
   return (
     <>
       <NavigationContainer

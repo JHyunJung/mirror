@@ -11,6 +11,7 @@ export type Translation = {
     smart: string;
     specialGift: string;
     button: string;
+    musinsa: string;
   };
   home: {
     tab: {

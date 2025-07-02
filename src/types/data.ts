@@ -76,6 +76,7 @@ export interface ItemRecommendObj {
   category_name4: string | null;
   category_name3: string | null;
   brand: string;
+  qr: string | null;
 }
 
 export interface GeocodeDataObj {
@@ -113,6 +114,7 @@ export interface ItemMainDataObj {
   thumbnail: string;
   title: string;
   brand: string;
+  qr: string | null;
 }
 
 export interface TaskStatusDataObj {

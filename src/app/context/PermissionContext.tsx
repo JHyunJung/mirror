@@ -79,8 +79,10 @@ const PermissionContextProvider: React.FC<{children: React.ReactNode}> = ({
       // 129.136013, //Bexco
       // 37.9074692, // gwe
       // 127.7260065, // gwe
-      37.53887013667205, //hyundai
-      127.12447441893507, //hyunda
+      // 37.53887013667205, //hyundai
+      // 127.12447441893507, //hyundai
+      37.54447518224102,
+      127.05533931628308,
       today
     );
 

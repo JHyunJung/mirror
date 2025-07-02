@@ -5,6 +5,7 @@ export const ScenceKey = {
   AdminLogin: 'AdminLogin',
 
   WelcomeScreen: 'WelcomeScreen',
+  WelcomeScreenMusinsa: 'WelcomeScreenMusinsa',
 
   //Tab Navigation
   TabNavigator: 'TabNavigator',

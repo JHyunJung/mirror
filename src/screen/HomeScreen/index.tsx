@@ -87,10 +87,10 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
         colors={backgroundGradColors}
         styles={styles.root}>
         <View style={styles.mainCont}>
-          <Text style={styles.brand}>SAMATTI X MUSINSA</Text>
+          <Text style={styles.brand}>SAMATTI X 소담상회 with MUSINSA</Text>
           <View>
             <Text style={styles.aiWhite}>
-              소담상회 성수에서만 가능한 특별한 경험,
+              소담상회 with 무신사만의 특별한 경험,
             </Text>
             <Text style={styles.aiWhite}>
               <Text style={styles.aiGreen}>사맛디 AI</Text> 가 당신의 패션을
@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.eliceBold,
     fontSize: 50 * SCREEN_RATIO,
     color: ROOT.black,
-    letterSpacing: -16
+    letterSpacing: -13
   },
   aiGreen: {
     fontFamily: FONT.pretendardXBold,

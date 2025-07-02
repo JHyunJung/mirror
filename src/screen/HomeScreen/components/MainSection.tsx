@@ -75,6 +75,7 @@ const MainSection: React.FC<Props> = ({
       />
       <AgeOptions trans={trans} age={age} setAge={setAge} />
       <ItemList data={items} selectItem={selectItem} />
+      {}
     </View>
   );
 };

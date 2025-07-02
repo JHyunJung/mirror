@@ -48,7 +48,8 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
     event_words,
     floorMap,
     sentence,
-    title
+    title,
+    qr
   } = activeData;
 
   const onSwipeLeft = () =>
@@ -169,17 +170,32 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
         <View style={styles.separator} />
         <View style={styles.qrCont}>
           <View style={styles.mapCont}>
-            <BaseImage
-              source={floorMap}
-              style={{flex: 1, borderRadius: 8 * SCREEN_RATIO}}
-              resizeMode="contain"
-              noBorder
-            />
-          </View>
-          <View style={styles.notice}>
-            <Text style={styles.noticeTxt}>
-              지도에서 매장 위치를 확인하고 추천받은 상품을 바로 착용해 보세요!
-            </Text>
+            <View style={{
+              position:'relative',
+              width: '100%',
+              height: 619 * SCREEN_RATIO,
+            }}>
+              <BaseImage
+                isLocal
+                source={Resources.musinsaQR}
+                style={{flex: 1, borderRadius: 8 * SCREEN_RATIO}}
+                resizeMode="contain"
+                noBorder
+              />
+              <BaseImage
+                source={qr}
+                style={{
+                  position: 'absolute',      // ← 포인트
+                  top: 220 * SCREEN_RATIO,   // 원하는 Y 좌표
+                  left: 50 * SCREEN_RATIO,   // 원하는 X 좌표
+                  width: 200 * SCREEN_RATIO, // 실제 QR 크기
+                  height: 200 * SCREEN_RATIO,
+                  borderRadius: 8 * SCREEN_RATIO,
+                }}
+                resizeMode="contain"
+                noBorder
+              />
+            </View>
           </View>
         </View>
       </View>
