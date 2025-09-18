@@ -2,7 +2,7 @@
 import {Alert} from 'react-native';
 import RNFS from 'react-native-fs';
 import {NativeModules} from 'react-native';
-const CURRENT_VERSION = 6;
+const CURRENT_VERSION = 7;
 
 export interface VersionInfo {
   version: string;
