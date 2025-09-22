@@ -87,18 +87,21 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
         colors={backgroundGradColors}
         styles={styles.root}>
         <View style={styles.mainCont}>
-          <Text style={styles.brand}>SAMATTI X 소담상회 with MUSINSA</Text>
+          <Text style={styles.brand}>SAMATTI X 2025 설텍x스타일테크</Text>
           <View>
-            <Text style={styles.aiWhite}>
-              소담상회 with 무신사만의 특별한 경험,
-            </Text>
+            <View style={{display:'flex', flexDirection:'row'}}>
+              <Text style={styles.aiNumber}>2025 </Text>
+              <Text style={styles.aiWhite}>
+                 설텍만의 특별한 경험,
+              </Text>
+            </View>
             <Text style={styles.aiWhite}>
               <Text style={styles.aiGreen}>사맛디 AI</Text> 가 당신의 패션을
               분석해 드려요!
             </Text>
           </View>
           <TouchableOpacity style={styles.button} onPress={goAIScan}>
-            <Text style={styles.btnText}>소담상회에서 내 스타일 찾기 →</Text>
+            <Text style={styles.btnText}>2025 설텍에서 내 스타일 찾기 →</Text>
           </TouchableOpacity>
           <BaseImage
             source={Resources.homeRecommend}
@@ -167,6 +170,12 @@ const styles = StyleSheet.create({
     fontFamily: FONT.pretendardSemiBold,
     fontSize: 32 * SCREEN_RATIO,
     marginBottom: 18 * SCREEN_RATIO
+  },
+  aiNumber: {
+    fontFamily: FONT.eliceBold,
+    fontSize: 50 * SCREEN_RATIO,
+    color: ROOT.black,
+    letterSpacing: -3
   },
   aiWhite: {
     fontFamily: FONT.eliceBold,
