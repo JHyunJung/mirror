@@ -2,7 +2,7 @@
 import {Alert, NativeModules} from 'react-native';
 import RNFS from 'react-native-fs';
 
-export const CURRENT_VERSION = 14;
+export const CURRENT_VERSION = 1;
 
 export interface VersionInfo {
   version: string;
@@ -17,7 +17,7 @@ const {AppInstaller} = NativeModules;
 export async function getMirrorAppVersion(): Promise<VersionInfo | null | 'network'> {
   try {
     const response = await fetch(
-      'https://closet.samatti.com/api/v1/app/version?type=MIRROR&company=musinsa'
+      'https://closet.samatti.com/api/v1/app/version?type=MIRROR&company=samatti'
     );
     const json = await response.json();
     console.log('Version check result:', json);

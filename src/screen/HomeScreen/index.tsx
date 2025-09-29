@@ -87,12 +87,15 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
         colors={backgroundGradColors}
         styles={styles.root}>
         <View style={styles.mainCont}>
-          <Text style={styles.brand}>SAMATTI X 2025 설텍x스타일테크</Text>
+          <Text style={styles.brand}>SAMATTI X 설텍 2025</Text>
           <View>
             <View style={{display:'flex', flexDirection:'row'}}>
-              <Text style={styles.aiNumber}>2025 </Text>
               <Text style={styles.aiWhite}>
-                 설텍만의 특별한 경험,
+              설텍
+            </Text>
+              <Text style={styles.aiNumber}> 2025</Text>
+              <Text style={styles.aiWhite}>
+                에서 만나는 특별한 경험,
               </Text>
             </View>
             <Text style={styles.aiWhite}>
@@ -101,7 +104,7 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
             </Text>
           </View>
           <TouchableOpacity style={styles.button} onPress={goAIScan}>
-            <Text style={styles.btnText}>2025 설텍에서 내 스타일 찾기 →</Text>
+            <Text style={styles.btnText}>설텍 2025에서 내 스타일 찾기 →</Text>
           </TouchableOpacity>
           <BaseImage
             source={Resources.homeRecommend}
