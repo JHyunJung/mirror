@@ -103,10 +103,9 @@ const HomeShareOne: React.FC<Props> = ({route, navigation}) => {
             marginTop: 90 * SCREEN_RATIO
           }}>
           <Text style={styles.whiteTxt}>
-            카카오톡으로 <Text style={styles.selectTxt}>분석 결과</Text>를
-            받으려면
+            카 카 오 톡 으 로   분 석 결 과   받 고
           </Text>
-          <Text style={styles.whiteTxt}>전화번호를 입력해 주세요!</Text>
+          <Text style={styles.whiteTxt}>코 스 메 틱   1  만 원   할 인 권 도   받 으 세 요 !</Text>
         </View>
         <View style={styles.inputCont}>
           <TextInput
