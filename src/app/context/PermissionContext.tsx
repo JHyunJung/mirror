@@ -5,7 +5,10 @@ import React, {useEffect, useLayoutEffect, useMemo, useState} from 'react';
 import {Permission, PermissionsAndroid} from 'react-native';
 import moment from 'moment';
 import {CommonAPIController} from '../../api/common';
-import {APIGetWeatherByLatLngSuccessData} from '../../api/types';
+import {
+  APIGetWeatherByLatLngSuccessData,
+  GenericAPIResponseSuccess
+} from '../../api/types';
 import {getMirrorAppVersion, VersionInfo} from '../../utils/download';
 
 const PermissionContext = React.createContext<any>(null);
@@ -34,8 +37,36 @@ const today = moment().format('YYYY-MM-DD');
 
 // 하드코딩 폴백 좌표 (필요 시 파트너별로 분기 가능)
 const FALLBACK_LOCATION = {
-  latitude: 37.54443228916348,   // 무신사
-  longitude: 127.05554296662223,
+  latitude: 37.528650,   // 무신사
+  longitude: 127.040755,
+};
+
+const DEFAULT_WEATHER_RESPONSE: GenericAPIResponseSuccess = {
+  success: true,
+  data: {
+    // GeocodeDataObj (기본값)
+    geocode: {
+      fullAddress: '',
+      region1: '',
+      region2: '',
+      region3: '',
+      region4: '',
+    },
+    // WeatherDataObj ('대체로맑음' 기준)
+    weather: {
+      sentence: "파란 하늘엔 상큼한 캡모자가 필수☀️",
+      msg: "대체로맑음",
+      pcp: null,
+      pop: null,
+      pty: null,
+      reh: null,
+      sky: null,
+      sno: null,
+      tmn: null,
+      tmx: null,
+      wsd: null,
+    }
+  } as APIGetWeatherByLatLngSuccessData // (타입 단언)
 };
 
 const PermissionContextProvider: React.FC<{children: React.ReactNode}> = ({children}) => {
@@ -114,6 +145,9 @@ const PermissionContextProvider: React.FC<{children: React.ReactNode}> = ({child
     queryKey: ['weather', resolvedLat, resolvedLng, today, updateWeather],
     queryFn: () => CommonAPIController.getWeather(resolvedLat, resolvedLng, today),
     enabled: !!resolvedLat && !!resolvedLng,
+
+    // '대체로맑음' 객체를 기본값으로 사용
+    placeholderData: DEFAULT_WEATHER_RESPONSE
   });
 
   return (

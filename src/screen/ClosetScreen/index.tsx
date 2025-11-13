@@ -40,7 +40,7 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
   const [isLast, setIsLast] = useState(false);
   const [listData, setListData] = useState<ClosetItemDataObject[]>([]);
   const isFocused = useIsFocused();
-  const [isLoading, setIsLoading] = useState(false);
+  // const [isLoading, setIsLoading] = useState(false);
 
   const [timer, setTimer] = useState(0);
 
@@ -133,7 +133,7 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
 
   const getItems = async () => {
     let result;
-    setIsLoading(true);
+    // setIsLoading(true);
 
     result = await ItemAPIController.getClosetFilteredItems({
       gender: genderMappingBE[gender],
@@ -148,10 +148,15 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
 
     return {data: []};
   };
-  const {data: itemData} = useQuery({
+  // const {data: itemData} = useQuery({
+  //   queryKey: ['closet-item', gender, page, activeSent?.data.name],
+  //   queryFn: getItems,
+  //   refetchOnMount: 'always'
+  // });
+  const {data: itemData, isLoading} = useQuery({
     queryKey: ['closet-item', gender, page, activeSent?.data.name],
     queryFn: getItems,
-    refetchOnMount: 'always'
+    refetchOnMount: true
   });
 
   const resetTimer = () => setTimer(INACTIVE_TIME);
@@ -163,20 +168,48 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [itemData?.data]);
 
+  // useEffect(() => {
+  //   !isLoading && setIsLoading(true);
+  //   if (itemData?.data) {
+  //     if ((itemData?.data as ClosetItemDataObject[]).length < 9) {
+  //       setIsLast(true);
+  //     }
+  //
+  //     setListData(state => [
+  //       ...state,
+  //       ...(itemData.data as ClosetItemDataObject[])
+  //     ]);
+  //   }
+  //   setIsLoading(false);
+  // }, [isLoading, itemData?.data]);
   useEffect(() => {
-    !isLoading && setIsLoading(true);
-    if (itemData?.data) {
-      if ((itemData?.data as ClosetItemDataObject[]).length < 9) {
+    // 데이터가 있고, 로딩이 끝났을 때만 실행
+    if (itemData?.data && !isLoading) {
+      const newItems = itemData.data as ClosetItemDataObject[];
+
+      // 새로 받은 데이터가 9개 미만이면 마지막 페이지로 간주
+      if (newItems.length < 9) {
         setIsLast(true);
+      } else {
+        setIsLast(false); // (중요) 필터 변경 시 isLast 초기화
       }
 
-      setListData(state => [
-        ...state,
-        ...(itemData.data as ClosetItemDataObject[])
-      ]);
+      // **핵심 로직**
+      // page가 0이면(필터변경/첫진입) 데이터를 *교체*
+      // page가 1 이상이면(더보기) 데이터를 *추가*
+      if (page === 0) {
+        setListData(newItems);
+      } else {
+        // 중복 데이터가 실수로 들어오는 것을 방지 (선택 사항이지만 권장)
+        setListData(state => {
+          const existingIds = new Set(state.map(item => item.id));
+          const filteredNewItems = newItems.filter(item => !existingIds.has(item.id));
+          return [...state, ...filteredNewItems];
+        });
+      }
     }
-    setIsLoading(false);
-  }, [isLoading, itemData?.data]);
+    // itemData와 page를 기준으로 이 로직을 실행합니다.
+  }, [itemData, page, isLoading]);
 
   // Navigate to AI Scan screen
   const goAIScan = () => {
@@ -264,6 +297,7 @@ const ClosetScreen: React.FC<GenericRouteType> = ({navigation}) => {
         activeIdx={activeIndex}
         navigation={navigation}
         resetTimer={resetTimer}
+        isLoading={isLoading}
       />
     </GradientBackgroundWrapper>
   );

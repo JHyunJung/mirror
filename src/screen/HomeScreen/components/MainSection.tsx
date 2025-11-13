@@ -41,7 +41,7 @@ const MainSection: React.FC<Props> = ({
   const msg = useMemo(() => {
     return weather && 'weather' in weather
       ? weather.weather.sentence
-      : '정보 없음';
+      : '파란 하늘엔 상큼한 캡모자가 필수☀️';
   }, [weather]);
 
   const weatherImg = useMemo(

@@ -57,21 +57,53 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
   };
 
   // API get item data
-  const getItemData = async () =>
-    await ItemAPIController.getMainItems(
+  // const getItemData = async () =>
+  //   await ItemAPIController.getMainItems(
+  //     age,
+  //     genderMappingBE[gender],
+  //     weather?.weather?.msg
+  //       .split(' ')
+  //       .map(item => item.trim())
+  //       .join('') || '대체로맑음'
+  //   );
+  //
+  // // Get data item data by weather age & gender
+  // const {data: itemData} = useQuery({
+  //   queryKey: ['main-item-data', age, gender, weather?.weather?.msg],
+  //   queryFn: getItemData,
+  //   enabled: weather ? true : false
+  // });
+  const getItemData = async () => {
+    // [수정 1]
+    // 'weather'가 undefined일 수 있으므로, 'weather?.weather?.msg'를 먼저 시도하고
+    // 없으면 '대체로맑음'을 기본값으로 사용합니다.
+    const weatherMsg = weather?.weather?.msg || '대체로맑음';
+
+    // [수정 2]
+    // weatherMsg가 '대체로맑음'이든 '구름 많음'이든 공백을 제거합니다.
+    const processedMsg = weatherMsg
+      .split(' ')
+      .map(item => item.trim())
+      .join('');
+    // || '대체로맑음' 부분은 이미 위에서 처리했으므로 제거하거나 남겨도 됩니다.
+
+    return await ItemAPIController.getMainItems(
       age,
       genderMappingBE[gender],
-      weather?.weather?.msg
-        .split(' ')
-        .map(item => item.trim())
-        .join('') || '대체로맑음'
+      processedMsg // 수정된 'processedMsg' 사용
     );
+  };
 
   // Get data item data by weather age & gender
   const {data: itemData} = useQuery({
-    queryKey: ['main-item-data', age, gender, weather?.weather?.msg],
+    // [수정 3]
+    // queryKey도 'weather'가 undefined일 때를 대비해 '대체로맑음'을 기본값으로 사용합니다.
+    queryKey: ['main-item-data', age, gender, weather?.weather?.msg || '대체로맑음'],
     queryFn: getItemData,
-    enabled: weather ? true : false
+
+    // [수정 4]
+    // enabled 플래그를 제거합니다. (이제 이 쿼리는 항상 활성화됩니다)
+    // enabled: weather ? true : false
   });
 
   const selectItem = (item: any) => {
@@ -87,16 +119,12 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
         colors={backgroundGradColors}
         styles={styles.root}>
         <View style={styles.mainCont}>
-          <Text style={styles.brand}>SAMATTI X 설텍 2025</Text>
+          <Text style={styles.brand}>THE GALLERIA LUXURY HALL</Text>
           <View>
-            <View style={{display:'flex', flexDirection:'row'}}>
-              <Text style={styles.aiWhite}>
-              설텍
-            </Text>
-              <Text style={styles.aiNumber}> 2025</Text>
-              <Text style={styles.aiWhite}>
-                에서 만나는 특별한 경험,
-              </Text>
+            <View style={{display: 'flex', flexDirection: 'row'}}>
+              <Text style={styles.aiWhite}>갤러리아 명품관</Text>
+              <Text style={styles.aiNumber}></Text>
+              <Text style={styles.aiWhite}>에서만 가능한 특별한 경험,</Text>
             </View>
             <Text style={styles.aiWhite}>
               <Text style={styles.aiGreen}>사맛디 AI</Text> 가 당신의 패션을
@@ -104,7 +132,9 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
             </Text>
           </View>
           <TouchableOpacity style={styles.button} onPress={goAIScan}>
-            <Text style={styles.btnText}>설텍 2025에서 내 스타일 찾기 →</Text>
+            <Text style={styles.btnText}>
+              갤러리아에서 내 향수 스타일 찾기 {'>'}
+            </Text>
           </TouchableOpacity>
           <BaseImage
             source={Resources.homeRecommend}

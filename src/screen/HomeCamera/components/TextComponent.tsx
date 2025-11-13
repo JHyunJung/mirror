@@ -30,9 +30,9 @@ const TextComponent: React.FC<Props> = ({timeLeft}) => {
   return (
     <View style={styles.container}>
       <View style={styles.root}>
-        <Text style={styles.guideDesc}>곧 촬영이 시작돼요!</Text>
+        <Text style={styles.guideDesc}>곧    촬  영  이     시  작  돼  요  !</Text>
         <Text style={styles.guideDesc}>
-          <Text style={styles.guideGreen}>전신</Text>이 보이도록 서주세요
+          <Text style={styles.guideGreen}>전  신  </Text>이     보  이  도  록     서  주  세  요
         </Text>
       </View>
     </View>

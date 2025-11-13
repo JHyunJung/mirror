@@ -55,26 +55,7 @@ const MapModalContent: React.FC<Props> = ({trans, item, setModal}) => {
         <View style={styles.mapCont}>
           <MapListItem item={item} style={styles.list} />
           <View style={styles.mapWrapper}>
-            {/* {isLoading && <ActivityIndicator style={styles.loader} />} */}
-            <ImageBackground
-              source={Resources.musinsaQR}
-              style={StyleSheet.flatten([styles.mapWrapper, { padding: 0 }])}
-              imageStyle={styles.mapImage}
-            >
-            <BaseImage
-              source={item.qr}
-              style={{
-                position: 'absolute',      // ← 포인트
-                top: 110 * SCREEN_RATIO,   // 원하는 Y 좌표
-                left: 55 * SCREEN_RATIO,   // 원하는 X 좌표
-                width: 180 * SCREEN_RATIO, // 실제 QR 크기
-                height: 180 * SCREEN_RATIO,
-                borderRadius: 8 * SCREEN_RATIO,
-              }}
-              resizeMode="contain"
-              noBorder
-            />
-            </ImageBackground>
+            <BaseImage source={item.floorMap} noBorder style={styles.map} />
           </View>
           {/* <Image source={Resources.sampleText} style={styles.sample} /> */}
         </View>
