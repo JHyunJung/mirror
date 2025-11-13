@@ -42,7 +42,8 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
   const [photo, setPhoto] = useState<string | null>(null);
   const [taskId, setTaskId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(10);
+  // [수정 1] timeLeft의 초기값을 5로 변경 (딜레이 2초 + 카운트 3초 = 총 5초)
+  const [timeLeft, setTimeLeft] = useState(5);
   const isFocused = useIsFocused();
   const [scanStatus, setScanStatus] = useState<
     TaskStatusDataObj['status'] | undefined
@@ -51,9 +52,35 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
     Platform.OS === 'android' &&
     Platform.constants.Release?.includes('Android SDK built for');
 
+  // [수정 2] 타이머 로직을 isFocused 기반의 안정적인 구조로 변경
   useEffect(() => {
-    setTimeLeft(10);
-  }, []);
+    // 화면이 포커스될 때만 타이머를 실행합니다.
+    if (isFocused) {
+      // (1) 카운트다운 시작 값을 5로 설정
+      setTimeLeft(5);
+
+      const countdown = setInterval(() => {
+        setTimeLeft(state => {
+          // (2) state가 1 이하로 내려가면 (즉, 1초 -> 0초가 될 때)
+          if (state <= 1) {
+            clearInterval(countdown);
+            setBackDrop(true);
+            handleCapture(); // 캡처 실행
+            return 0; // 0으로 스톱
+          }
+          // (3) 그 외에는 1초 감소
+          return state - 1;
+        });
+      }, 1000);
+
+      // 화면을 벗어나거나 컴포넌트가 unmount될 때 타이머를 정리합니다.
+      return () => {
+        clearInterval(countdown);
+        setBackDrop(false);
+      };
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isFocused]); // [수정 3] 의존성 배열에서 timeLeft를 제거하고 isFocused만 남김
 
   // Handle Capture image from front Camera
   const handleCapture = async () => {
@@ -80,21 +107,22 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
     setPhoto(flipped);
   };
 
-  useEffect(() => {
-    const countdown = setInterval(() => {
-      setTimeLeft(state => state - 1);
-    }, 1000);
-    if (timeLeft === 0) {
-      setBackDrop(true);
-      handleCapture();
-      clearInterval(countdown);
-    }
-    return () => {
-      clearInterval(countdown);
-      setBackDrop(false);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [timeLeft]);
+  // [기존 타이머 로직 삭제]
+  // useEffect(() => {
+  //   const countdown = setInterval(() => {
+  //     setTimeLeft(state => state - 1);
+  //   }, 1000);
+  //   if (timeLeft === 0) {
+  //     setBackDrop(true);
+  //     handleCapture();
+  //     clearInterval(countdown);
+  //   }
+  //   return () => {
+  //     clearInterval(countdown);
+  //     setBackDrop(false);
+  //   };
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [timeLeft]);
 
   useEffect(() => {
     if (photo) {
@@ -189,6 +217,8 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
   //   // eslint-disable-next-line react-hooks/exhaustive-deps
   // }, [timeLeft])
 
+  // [수정 4] isTimeout 로직은 '3'초 이하일 때 (3, 2, 1)만 true가 됩니다.
+  // 5, 4일 때는 false (딜레이 2초)
   const isTimeout = useMemo(() => timeLeft < 4, [timeLeft]);
   const isScanFailed = useMemo(() => scanStatus === 'FAILED', [scanStatus]);
 
