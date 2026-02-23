@@ -493,6 +493,7 @@ const ImageAnalytic: React.FC<Props> = ({
           sentiment={outfitSentiment?.top}
           part="top"
           name={outfitSentiment?.topName || trans.parts.etc}
+          userImg={imgUrl}
         />
         <InfoBox
           data={outfitObject?.bottom}
@@ -501,6 +502,7 @@ const ImageAnalytic: React.FC<Props> = ({
           part="bottom"
           setHeight={setBtmBoxHeight}
           name={outfitSentiment?.bottomName || trans.parts.etc}
+          userImg={imgUrl}
         />
       </ImageBackground>
     </View>

@@ -36,6 +36,7 @@ interface Props {
   part: 'top' | 'bottom';
   setHeight?: React.Dispatch<React.SetStateAction<number>>;
   name: string;
+  userImg: string;
 }
 
 interface SentimentData {
@@ -55,6 +56,7 @@ const InfoBox: React.FC<Props> = ({
   data,
   sentiment,
   setHeight,
+  userImg,
   name
 }) => {
   const {trans} = useContext<AppContextType>(AppContext);
@@ -185,6 +187,7 @@ const InfoBox: React.FC<Props> = ({
           sentiment={sentiment?.value}
           data={selected}
           trans={trans}
+          userImg={userImg}
         />
       </BasePopupModal>
     </>

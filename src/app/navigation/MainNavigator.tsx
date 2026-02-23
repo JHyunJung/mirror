@@ -5,6 +5,7 @@ import WelcomeScreen from '../../screen/WelcomeScreen';
 import TabNavigator from './TabNavigator';
 import AdminLogin from '../../screen/AdminLogin';
 import WelcomeScreenMusinsa from "../../screen/WelcomeScreen/musinsa.tsx";
+import VtonResult from "../../screen/VtonResult";
 
 const Stack = createStackNavigator();
 
@@ -21,6 +22,7 @@ const CalendarNavigator: React.FC<Props> = ({initialRoute}) => {
       <Stack.Screen name={ScenceKey.WelcomeScreen} component={WelcomeScreen} />
       {/*<Stack.Screen name={ScenceKey.WelcomeScreen} component={WelcomeScreen} />*/}
       <Stack.Screen name={ScenceKey.TabNavigator} component={TabNavigator} />
+      <Stack.Screen name={ScenceKey.VtonResult} component={VtonResult} />
     </Stack.Navigator>
   );
 };

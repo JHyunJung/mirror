@@ -22,9 +22,10 @@ interface Props {
   data: ItemRecommendObj[] | null;
   trans: Translation;
   sentiment: string;
+  userImg: string;
 }
 
-const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
+const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans, userImg}) => {
   const handleClose = () => setModal(false);
   const [activeIdx, setActiveIdx] = useState(0);
   const activeData = useMemo(() => data?.[activeIdx], [activeIdx, data]);
@@ -51,6 +52,20 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
     title,
     qr
   } = activeData;
+
+  // 가상 착장 버튼 클릭 핸들러
+  const handleVtonPress = () => {
+    // 1. 현재 팝업 닫기
+    setModal(false);
+
+    // 2. VtonResultContent 화면으로 이동 (필요한 데이터 전달)
+    // 현재 activeData와 taskId 등을 함께 넘겨줍니다.
+    navigation.navigate(ScenceKey.VtonResult, {
+      itemName: activeData.title,
+      itemImg: activeData.image_link,
+      userImg: userImg
+    });
+  };
 
   const onSwipeLeft = () =>
     setActiveIdx(state => {
@@ -129,6 +144,13 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans}) => {
                 </Text>
               </View>
               <Text style={styles.sentence}>{sentence}</Text>
+              {/* vton 기능 추가 */}
+              <TouchableOpacity
+                style={styles.vtonBtn}
+                onPress={handleVtonPress}
+              >
+                <Text style={styles.vtonBtnText}>✨ 이 아이템 바로 입어보기</Text>
+              </TouchableOpacity>
               {event_words && (
                 <View style={styles.eventCont}>
                   <Text style={styles.eventWord}>{event_words}</Text>
@@ -238,6 +260,29 @@ const styles = StyleSheet.create({
     fontSize: 24 * SCREEN_RATIO,
     lineHeight: 36 * SCREEN_RATIO
   },
+
+  vtonBtn: {
+    backgroundColor: ROOT.oceanBlue,
+    paddingVertical: 14 * SCREEN_RATIO,
+    borderRadius: 12 * SCREEN_RATIO,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4.65,
+    elevation: 8,
+    marginTop: 10 * SCREEN_RATIO
+  },
+
+  vtonBtnText: {
+    fontFamily: FONT.pretendardBold,
+    fontSize: 26 * SCREEN_RATIO,
+    color: ROOT.white,
+  },
+
 
   img: {
     flex: 0.45,

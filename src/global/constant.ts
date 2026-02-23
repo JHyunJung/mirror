@@ -25,7 +25,9 @@ export const ScenceKey = {
   // Closet AI Result
   ClosetAIResult: 'ClosetAIResult',
 
-  ClosetScreen: 'ClosetScreen'
+  ClosetScreen: 'ClosetScreen',
+  // Vton Result
+  VtonResult: 'VtonResult'
 };
 
 export const ageOptions = [10, 20, 30, 40, 50];
