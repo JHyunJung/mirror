@@ -96,10 +96,8 @@ export const genericAPIExecutionWithParams = async <
       isFormData
     );
 
-    if ('success' in res && res?.success) {
-      console.log(`$API - ${baseUrl + query} - success`);
-    } else {
-      console.log(`API - ${baseUrl + query} - failed`, res);
+    if (!('success' in res && res?.success)) {
+      console.log(`API - ${baseUrl + query} - failed`);
     }
 
     return res;
@@ -205,16 +203,7 @@ export const genericPostAPIExecutionWithArgs = async <T>(
       isFormData
     );
 
-    if (
-      (res && 'success' in res && res.success) ||
-      (res && 'data' in res && 'accessToken' in res.data)
-    ) {
-      console.log(`POST ${name} - success`);
-      return res;
-    } else {
-      console.log(`POST ${name} - fail`, res, args);
-      return res;
-    }
+    return res;
   } catch (err) {
     throw new Error('Network Error');
   }
@@ -233,7 +222,6 @@ export const postAPIWithArgs = async <T>(
   isFormData?: boolean
 ) => {
   const url = `/${apiType}` + (name ? `/${name}` : '');
-  console.log('POST - ', url, args);
 
   return await sendAPIRequest(
     method || 'POST',

@@ -1,16 +1,14 @@
 import React, {useLayoutEffect, useState} from 'react';
 import {lang} from '../../../assets/lang';
-import {PopupModalContentName} from '../../types';
+import {AppContextType, PopupModalContentName} from '../../types';
 import {isValidToken} from '../../utils/auth';
 import {
   ScenceKey
-  // secureStorage
 } from '../../global';
-// import {secureRemoveAValue, removeLocalDataAll} from '../../utils/data';
 
-const AppContext = React.createContext<any>(null);
+const AppContext = React.createContext<AppContextType>({} as AppContextType);
 
-const langObj: any = {
+const langObj: Record<string, object> = {
   en: lang.en,
   ko: lang.ko
 };
@@ -73,7 +71,7 @@ const AppContextProvider: React.FC<{children: React.ReactNode}> = ({
         setErrorModal,
         initialRoute,
         setInitialRoute
-      }}>
+      } as AppContextType}>
       {children}
     </AppContext.Provider>
   );

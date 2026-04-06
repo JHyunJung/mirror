@@ -9,13 +9,14 @@ import {Translation} from './settings';
 export interface AppContextType {
   trans: Translation;
   lang: string;
+  language: string;
   setShowQRButton: React.Dispatch<React.SetStateAction<boolean>>;
   showQRButton: boolean;
   setBackDrop: React.Dispatch<React.SetStateAction<boolean>>;
-  setInitialRoute: React.Dispatch<React.SetStateAction<string | null>>;
-  initialRoute: string | null;
+  setInitialRoute: React.Dispatch<React.SetStateAction<string | undefined>>;
+  initialRoute: string | undefined;
   backdrop: boolean;
-  errorModal: PopupModalContentName;
+  errorModal: PopupModalContentName | undefined;
   setErrorModal: React.Dispatch<
     React.SetStateAction<PopupModalContentName | undefined>
   >;
@@ -36,4 +37,6 @@ export interface ItemContextType {
 export interface PermissionContextType {
   weather: APIGetWeatherByLatLngSuccessData;
   setUpdateWeather: React.Dispatch<React.SetStateAction<boolean>>;
+  coords: {latitude: number; longitude: number};
+  permission: Record<string, boolean | string>;
 }

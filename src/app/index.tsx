@@ -17,8 +17,7 @@ const NavContainer: React.FC = () => {
   const routeNameRef = useRef<string>();
 
   const onReady = () => {
-    console.log('navigation ready');
-    //@ts-ignore
+    // @ts-ignore
     isReadyRef.current = true;
   };
 
@@ -30,9 +29,6 @@ const NavContainer: React.FC = () => {
     const currentRouteName = navigationRef.current?.getCurrentRoute()?.name;
     routeNameRef.current = currentRouteName;
   };
-
-  console.log('routeNameRef', routeNameRef.current);
-  console.log('initialRoute', initialRoute);
 
   return (
     <>

@@ -32,6 +32,7 @@ interface Props {
   imgUrl: string;
   trans: Translation;
   widthGap: number;
+  taskId?: string;
 }
 
 const ADJUST_RATIO_HEIGHT = 1;
@@ -46,7 +47,8 @@ const ImageAnalytic: React.FC<Props> = ({
   imgSize,
   imgUrl,
   trans,
-  widthGap
+  widthGap,
+  taskId
 }) => {
   const {width, height} = measure;
   const [isLoading, setIsLoading] = useState(true);
@@ -159,7 +161,8 @@ const ImageAnalytic: React.FC<Props> = ({
   }, [data?.predict?.sentiment, trans.parts]);
 
   useEffect(() => {
-    setTimeout(() => setIsLoading(false), 600);
+    const timer = setTimeout(() => setIsLoading(false), 600);
+    return () => clearTimeout(timer);
   }, []);
 
   const topMeasurement = useMemo(() => {
@@ -494,6 +497,7 @@ const ImageAnalytic: React.FC<Props> = ({
           part="top"
           name={outfitSentiment?.topName || trans.parts.etc}
           userImg={imgUrl}
+          taskId={taskId}
         />
         <InfoBox
           data={outfitObject?.bottom}
@@ -503,6 +507,7 @@ const ImageAnalytic: React.FC<Props> = ({
           setHeight={setBtmBoxHeight}
           name={outfitSentiment?.bottomName || trans.parts.etc}
           userImg={imgUrl}
+          taskId={taskId}
         />
       </ImageBackground>
     </View>

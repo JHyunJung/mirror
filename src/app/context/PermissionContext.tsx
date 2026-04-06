@@ -10,8 +10,9 @@ import {
   GenericAPIResponseSuccess
 } from '../../api/types';
 import {getMirrorAppVersion, VersionInfo} from '../../utils/download';
+import {PermissionContextType} from '../../types';
 
-const PermissionContext = React.createContext<any>(null);
+const PermissionContext = React.createContext<PermissionContextType>({} as PermissionContextType);
 
 // 위치 권한 삭제: 카메라/이미지/쓰기만 남김
 const initialPermissions = [

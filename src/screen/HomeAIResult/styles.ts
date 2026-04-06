@@ -65,7 +65,11 @@ const styles = StyleSheet.create({
     width: 55 * SCREEN_RATIO,
     height: 55 * SCREEN_RATIO,
     marginRight: 12
-    // flexShrink: 1
+  },
+
+  loadingGif: {
+    width: 155 * SCREEN_RATIO,
+    height: 112 * SCREEN_RATIO
   }
 });
 

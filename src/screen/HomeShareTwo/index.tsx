@@ -16,7 +16,7 @@ import BaseImage from '../../components/BaseImage';
 import BaseTriangleIcon from '../../components/BaseTriangleIcon';
 import ReactNativeInactivity from 'react-native-inactivity';
 
-const HomeShareOne: React.FC<GenericRouteType> = ({navigation}) => {
+const HomeShareTwo: React.FC<GenericRouteType> = ({navigation}) => {
   const {trans} = useContext<AppContextType>(AppContext);
   const transferTxtSplit = useMemo(
     () => trans.shareTwo.completed.split('/'),
@@ -98,4 +98,4 @@ const HomeShareOne: React.FC<GenericRouteType> = ({navigation}) => {
   );
 };
 
-export default HomeShareOne;
+export default HomeShareTwo;

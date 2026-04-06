@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   View,
   Text,
@@ -10,48 +10,78 @@ import {
 import FastImage from 'react-native-fast-image';
 import GIFS from '../../../assets/gif';
 import {ROOT, SCREEN_RATIO, FONT, ScenceKey} from '../../global';
+import {Config} from '../../global/config';
+import {isValidToken} from '../../utils/auth';
+import {NavigationProp, ParamListBase, RouteProp} from '@react-navigation/native';
 
 //API 사용 스위치 (false : 호출 가능 / true : 호출 중지)
 const DEBUG_MODE = false;
 
-const VtonResult = ({route, navigation}: any) => {
-  const {userImg, itemImg, itemName} = route.params;
+interface VtonResultParams {
+  userImg: string;
+  itemImg: string;
+  itemName: string;
+  taskId?: string;
+}
+
+type VtonResultRoute = {
+  VtonResult: VtonResultParams;
+};
+
+interface Props {
+  navigation: NavigationProp<ParamListBase>;
+  route: RouteProp<VtonResultRoute, 'VtonResult'>;
+}
+
+const VtonResult: React.FC<Props> = ({route, navigation}) => {
+  const {userImg, itemImg, itemName, taskId} = route.params;
 
   const [isLoading, setIsLoading] = useState(true);
   const [resultImage, setResultImage] = useState<string | null>(null);
+  const [vtonId, setVtonId] = useState<string | null>(null);
   const [error, setError] = useState(false);
+  const isMounted = useRef(true);
 
   useEffect(() => {
-    // 디버그 모드가 아닐 때만 실제 API 호출
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
     if (!DEBUG_MODE) {
       handleGenerateVton();
     } else {
-      // 디버그 모드일 때는 1초 뒤에 샘플 이미지 세팅
-      setTimeout(() => {
-        setResultImage(userImg);
-        setIsLoading(false);
+      const timer = setTimeout(() => {
+        if (isMounted.current) {
+          setResultImage(userImg);
+          setIsLoading(false);
+        }
       }, 1000);
+      return () => clearTimeout(timer);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleGenerateVton = async () => {
     try {
-      setIsLoading(true);
-      setError(false);
+      if (isMounted.current) {
+        setIsLoading(true);
+        setError(false);
+      }
 
-      // 1. FormData 구성 (서버 스펙에 맞춘 키값 사용)
+      const token = await isValidToken();
+
       const formData = new FormData();
-      formData.append('user_image_url', userImg);
-      formData.append('product_image_urls', itemImg);
-      formData.append('product_note', itemName);
+      formData.append('userImageUrl', userImg);
+      formData.append('productImageUrls', itemImg);
+      formData.append('productNote', itemName);
 
-      console.log('--- VTON 생성 요청 시작 ---');
-
-      // 2. API 호출
-      const response = await fetch('https://api.samatti.com/v2/vton/generate', {
+      const response = await fetch(Config.VTON_API_URL, {
         method: 'POST',
         headers: {
           'Accept': 'application/json',
+          ...(token ? {Authorization: token} : {}),
         },
         body: formData,
       });
@@ -59,28 +89,32 @@ const VtonResult = ({route, navigation}: any) => {
       const data = await response.json();
 
       if (!response.ok) {
-        console.log('서버 에러 상세:', data);
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      // 3. 응답 데이터 처리
-      if (data && data.result_image_base64) {
-        console.log('이미지 생성 성공!');
-        // Base64 접두사 체크 및 추가
-        const base64Data = data.result_image_base64.startsWith('data:image')
-          ? data.result_image_base64
-          : `data:image/png;base64,${data.result_image_base64}`;
+      const resultBase64 = data?.data?.resultImageBase64;
+      if (data?.success && resultBase64) {
+        const base64Data = resultBase64.startsWith('data:image')
+          ? resultBase64
+          : `data:image/png;base64,${resultBase64}`;
 
-        setResultImage(base64Data);
+        if (isMounted.current) {
+          setResultImage(base64Data);
+          setVtonId(data.data.resultId);
+        }
       } else {
-        console.log('응답에 이미지 데이터가 없습니다.');
-        setError(true);
+        if (isMounted.current) {
+          setError(true);
+        }
       }
     } catch (err) {
-      console.error('VTON API 호출 실패:', err);
-      setError(true);
+      if (isMounted.current) {
+        setError(true);
+      }
     } finally {
-      setIsLoading(false);
+      if (isMounted.current) {
+        setIsLoading(false);
+      }
     }
   };
 
@@ -94,6 +128,7 @@ const VtonResult = ({route, navigation}: any) => {
           </View>
           <FastImage
             source={GIFS.sandClock}
+            // eslint-disable-next-line react-native/no-inline-styles
             style={{width: 200 * SCREEN_RATIO, height: 200 * SCREEN_RATIO}}
             resizeMode="contain"
           />
@@ -132,6 +167,15 @@ const VtonResult = ({route, navigation}: any) => {
 
           {/* 하단 버튼 영역 */}
           <View style={styles.footer}>
+            {taskId && (
+              <TouchableOpacity
+                style={styles.shareBtn}
+                onPress={() => navigation.navigate(ScenceKey.HomeNavigator, {screen: ScenceKey.VtonShareOne, params: {taskId, vtonId}})}
+              >
+                <Text style={styles.shareBtnText}>카카오톡으로 공유하기</Text>
+              </TouchableOpacity>
+            )}
+
             <TouchableOpacity
               style={styles.backBtn}
               onPress={() => navigation.goBack()}
@@ -155,7 +199,7 @@ const VtonResult = ({route, navigation}: any) => {
 export default VtonResult;
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: ROOT.black },
+  root: {flex: 1, backgroundColor: ROOT.black},
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   container: {
     alignItems: 'center',
@@ -230,6 +274,19 @@ const styles = StyleSheet.create({
     width: '100%',
     marginTop: 50 * SCREEN_RATIO,
     gap: 15 * SCREEN_RATIO
+  },
+  shareBtn: {
+    width: '100%',
+    height: 90 * SCREEN_RATIO,
+    backgroundColor: '#FEE500',
+    borderRadius: 15 * SCREEN_RATIO,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  shareBtnText: {
+    color: '#191919',
+    fontSize: 28 * SCREEN_RATIO,
+    fontFamily: FONT.pretendardBold
   },
   backBtn: {
     width: '100%',

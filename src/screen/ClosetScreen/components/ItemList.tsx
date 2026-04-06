@@ -50,13 +50,22 @@ const ItemList: React.FC<Props> = ({
     [navigation, resetTimer]
   );
 
-  const onEndReached = useCallback(() => {
-    console.log('end reached', isLast);
+  const ITEM_HEIGHT = 454 * SCREEN_RATIO + GAP;
 
+  const onEndReached = useCallback(() => {
     if (!isLast) {
       setPage(state => state + 1);
     }
   }, [isLast, setPage]);
+
+  const getItemLayout = useCallback(
+    (_: unknown, index: number) => ({
+      length: ITEM_HEIGHT,
+      offset: ITEM_HEIGHT * Math.floor(index / 3),
+      index,
+    }),
+    [ITEM_HEIGHT]
+  );
 
   return (
     <View style={styles.root}>
@@ -69,6 +78,10 @@ const ItemList: React.FC<Props> = ({
         onEndReachedThreshold={0.4}
         keyExtractor={(item, idx) => `${idx}-${item.mirrorItemId.toString()}`}
         contentContainerStyle={styles.listCont}
+        getItemLayout={getItemLayout}
+        removeClippedSubviews
+        windowSize={5}
+        maxToRenderPerBatch={9}
       />
     </View>
   );

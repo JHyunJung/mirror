@@ -6,6 +6,8 @@ import TabNavigator from './TabNavigator';
 import AdminLogin from '../../screen/AdminLogin';
 import WelcomeScreenMusinsa from "../../screen/WelcomeScreen/musinsa.tsx";
 import VtonResult from "../../screen/VtonResult";
+import VtonShareOne from "../../screen/VtonShareOne";
+import VtonShareTwo from "../../screen/VtonShareTwo";
 
 const Stack = createStackNavigator();
 
@@ -13,7 +15,7 @@ interface Props {
   initialRoute: string;
 }
 
-const CalendarNavigator: React.FC<Props> = ({initialRoute}) => {
+const MainNavigator: React.FC<Props> = ({initialRoute}) => {
   return (
     <Stack.Navigator
       initialRouteName={initialRoute}
@@ -23,8 +25,10 @@ const CalendarNavigator: React.FC<Props> = ({initialRoute}) => {
       {/*<Stack.Screen name={ScenceKey.WelcomeScreen} component={WelcomeScreen} />*/}
       <Stack.Screen name={ScenceKey.TabNavigator} component={TabNavigator} />
       <Stack.Screen name={ScenceKey.VtonResult} component={VtonResult} />
+      <Stack.Screen name={ScenceKey.VtonShareOne} component={VtonShareOne} />
+      <Stack.Screen name={ScenceKey.VtonShareTwo} component={VtonShareTwo} />
     </Stack.Navigator>
   );
 };
 
-export default React.memo(CalendarNavigator);
+export default React.memo(MainNavigator);

@@ -23,9 +23,10 @@ interface Props {
   trans: Translation;
   sentiment: string;
   userImg: string;
+  taskId?: string;
 }
 
-const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans, userImg}) => {
+const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans, userImg, taskId}) => {
   const handleClose = () => setModal(false);
   const [activeIdx, setActiveIdx] = useState(0);
   const activeData = useMemo(() => data?.[activeIdx], [activeIdx, data]);
@@ -63,7 +64,8 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans, userImg}
     navigation.navigate(ScenceKey.VtonResult, {
       itemName: activeData.title,
       itemImg: activeData.image_link,
-      userImg: userImg
+      userImg: userImg,
+      taskId: taskId
     });
   };
 

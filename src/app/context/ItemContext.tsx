@@ -1,9 +1,11 @@
 import {useQuery} from '@tanstack/react-query';
 import React, {useEffect, useState} from 'react';
 import {ItemAPIController} from '../../api/item';
-import {ItemRecommendData} from '../../api/types';
+import {HomeStatisticData, ItemRecommendData} from '../../api/types';
 import {isValidToken} from '../../utils/auth';
-const ItemContext = React.createContext<any>(null);
+import {ItemContextType} from '../../types';
+
+const ItemContext = React.createContext<ItemContextType>({} as ItemContextType);
 
 const ItemContextProvider: React.FC<{children: React.ReactNode}> = ({
   children
@@ -27,7 +29,7 @@ const ItemContextProvider: React.FC<{children: React.ReactNode}> = ({
   return (
     <ItemContext.Provider
       value={{
-        statistic: statistic?.data,
+        statistic: statistic?.data as HomeStatisticData | undefined,
         itemRecommend,
         setItemRecommend,
         setUpdateList: setUpdate

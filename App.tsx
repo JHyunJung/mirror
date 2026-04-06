@@ -8,8 +8,16 @@ import NavContainer from './src/app';
 import ContextProvider from './src/app/context';
 import {QueryClient, QueryClientProvider, useQuery, useQueryClient} from '@tanstack/react-query';
 import {checkForMirrorUpdate, getMirrorAppVersion} from './src/utils/download';
+import ErrorBoundary from './src/components/ErrorBoundary';
 
-export const queryClient = new QueryClient();
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 5 * 60 * 1000,
+      retry: 1,
+    },
+  },
+});
 
 // 부팅용 래퍼: 버전 정보 선반영
 const AppBootstrap: React.FC<React.PropsWithChildren> = ({children}) => {
@@ -46,7 +54,7 @@ function App(): React.JSX.Element {
   }, []);
 
   return (
-    <>
+    <ErrorBoundary>
       <StatusBar hidden />
       <QueryClientProvider client={queryClient}>
         <AppBootstrap>
@@ -55,7 +63,7 @@ function App(): React.JSX.Element {
           </ContextProvider>
         </AppBootstrap>
       </QueryClientProvider>
-    </>
+    </ErrorBoundary>
   );
 }
 

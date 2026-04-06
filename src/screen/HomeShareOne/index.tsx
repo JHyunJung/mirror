@@ -25,6 +25,7 @@ const PHONE_REGEX = /(\d)(\d)(\d)(\d)(\d)(\d)(\d)(\d)(\d)(\d)/;
 
 interface ParamsObject {
   taskId: string;
+  fromVton?: boolean;
 }
 
 type ParamListBase = {
@@ -74,7 +75,11 @@ const HomeShareOne: React.FC<Props> = ({route, navigation}) => {
     AuthAPIController.updatePhone(phone, route.params.taskId)
       .then(res => {
         if (res.success) {
-          navigation.navigate(ScenceKey.HomeShareTwo);
+          if (route.params.fromVton) {
+            navigation.navigate(ScenceKey.VtonShareTwo);
+          } else {
+            navigation.navigate(ScenceKey.HomeShareTwo);
+          }
         }
       })
       .catch(err => console.log(err));

@@ -1,6 +1,7 @@
 // download.ts
 import {Alert, NativeModules} from 'react-native';
 import RNFS from 'react-native-fs';
+import {Config} from '../global/config';
 
 export const CURRENT_VERSION = 10;
 
@@ -16,11 +17,8 @@ const {AppInstaller} = NativeModules;
 // (1) Retrieve version info from server
 export async function getMirrorAppVersion(): Promise<VersionInfo | null | 'network'> {
   try {
-    const response = await fetch(
-      'https://closet.samatti.com/api/v1/app/version?type=MIRROR&company=samatti'
-    );
+    const response = await fetch(Config.VERSION_CHECK_URL);
     const json = await response.json();
-    console.log('Version check result:', json);
 
     if (json?.success && json?.data) {
       return {
@@ -31,8 +29,7 @@ export async function getMirrorAppVersion(): Promise<VersionInfo | null | 'netwo
       };
     }
     return null;
-  } catch (error) {
-    console.error('Version check failed:', error);
+  } catch {
     return 'network';
   }
 }
@@ -74,7 +71,5 @@ export async function checkForMirrorUpdate() {
         {text: 'Confirm', onPress: () => handleUpdate(info)}
       ]
     );
-  } else {
-    console.log('Notice', 'Already up-to-date.');
   }
 }

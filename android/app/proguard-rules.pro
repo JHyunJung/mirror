@@ -8,3 +8,27 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+
+# React Native
+-keep class com.facebook.react.** { *; }
+-keep class com.facebook.hermes.** { *; }
+-keep class com.facebook.jni.** { *; }
+-dontwarn com.facebook.**
+
+# Keep native methods
+-keepclassmembers class * {
+    native <methods>;
+}
+
+# Keep JavaScript interface methods
+-keepclassmembers class * {
+    @com.facebook.react.bridge.ReactMethod *;
+}
+
+# Fresco (image library used by React Native)
+-keep class com.facebook.fresco.** { *; }
+-dontwarn com.facebook.fresco.**
+
+# OkHttp (used by React Native networking)
+-dontwarn okhttp3.**
+-dontwarn okio.**

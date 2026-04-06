@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {
   ActivityIndicator,
   StyleSheet,
@@ -23,18 +23,28 @@ interface Props {
 
 const LogoutModalContent: React.FC<Props> = ({setIsVisible}) => {
   const [isLoading, setIsLoading] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const handleClose = () => setIsVisible(false);
   const handleLogout = () => {
     setIsLoading(true);
     secureRemoveAValue(secureStorage.token);
     removeLocalDataAll();
 
-    setTimeout(() => {
+    timerRef.current = setTimeout(() => {
       setIsLoading(false);
       setIsVisible(false);
       navigation.resetRoot(ScenceKey.AdminLogin);
     }, 600);
   };
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   return (
     <>

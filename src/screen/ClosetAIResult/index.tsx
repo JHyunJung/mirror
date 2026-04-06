@@ -1,4 +1,4 @@
-import React, {useContext, useEffect, useMemo, useState} from 'react';
+import React, {useContext, useEffect, useMemo, useRef, useState} from 'react';
 import {
   INACTIVE_TIMEOUT,
   ScenceKey,
@@ -55,6 +55,13 @@ const ClosetAIResult: React.FC<Props> = ({navigation, route}) => {
     height: 0
   });
   const isFocused = useIsFocused();
+  const isMounted = useRef(true);
+
+  useEffect(() => {
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
 
   const [isActive, setIsActive] = useState(true);
 
@@ -79,25 +86,23 @@ const ClosetAIResult: React.FC<Props> = ({navigation, route}) => {
     Image.getSize(
       route.params.thumbnail,
       (w: number, h: number) => {
-        setImgSize({width: w, height: h});
-      },
-      err => console.log('failed to get img size', err)
+        if (isMounted.current) {
+          setImgSize({width: w, height: h});
+        }
+      }
     );
   }, [route.params.thumbnail]);
 
   useEffect(() => {
     if (route.params?.aiScanResult?.taskId) {
       ItemAPIController.getItemRecommend(route.params.aiScanResult.taskId)
-        // ItemAPIController.getItemRecommend(testTaskId)
         .then(res => {
-          if (res?.success) {
+          if (res?.success && isMounted.current) {
             setItemRecommend(res.data as ItemRecommendData);
           }
         })
-        .catch(err => console.log(err));
+        .catch(() => {});
     }
-
-    // }, []);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route.params?.aiScanResult?.taskId]);
 
@@ -133,7 +138,6 @@ const ClosetAIResult: React.FC<Props> = ({navigation, route}) => {
     navigation.navigate(ScenceKey.HomeNavigator, {
       screen: ScenceKey.HomeScreen
     });
-    console.log('inactive closet AI result');
   };
 
   return (
@@ -155,23 +159,17 @@ const ClosetAIResult: React.FC<Props> = ({navigation, route}) => {
               trans.aiResult.basicLook}
           </Text>
           <View style={styles.descCont}>
-            {/* <BaseImage
-            source={Resources.robot}
-            style={styles.robot}
-            isLocal
-            noBorder
-          /> */}
             <Text style={styles.desc}>{data?.data?.description}</Text>
           </View>
           <View style={styles.main} onLayout={onLayout}>
             <ImageAnalytic
-              // data={sample}
               data={data?.data as any}
               measure={measure}
               imgSize={imgSize}
               widthGap={widthGap}
               imgUrl={route.params.thumbnail}
               trans={trans}
+              taskId={route.params?.aiScanResult?.taskId}
             />
           </View>
         </View>

@@ -34,6 +34,7 @@ interface Props {
   widthGap: number;
   isLoading: boolean;
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
+  taskId?: string;
 }
 
 const ADJUST_RATIO_HEIGHT = 1;
@@ -50,7 +51,8 @@ const ImageAnalytic: React.FC<Props> = ({
   trans,
   widthGap,
   isLoading,
-  setIsLoading
+  setIsLoading,
+  taskId
 }) => {
   const {width, height} = measure;
   const [btmBoxHeight, setBtmBoxHeight] = useState(0);
@@ -162,7 +164,8 @@ const ImageAnalytic: React.FC<Props> = ({
   }, [data?.predict?.sentiment, trans.parts]);
 
   useEffect(() => {
-    setTimeout(() => setIsLoading(false), 600);
+    const timer = setTimeout(() => setIsLoading(false), 600);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -498,6 +501,7 @@ const ImageAnalytic: React.FC<Props> = ({
           part="top"
           name={outfitSentiment?.topName || trans.parts.etc}
           userImg={imgUrl}
+          taskId={taskId}
         />
         <InfoBox
           data={outfitObject?.bottom}
@@ -507,6 +511,7 @@ const ImageAnalytic: React.FC<Props> = ({
           setHeight={setBtmBoxHeight}
           name={outfitSentiment?.bottomName || trans.parts.etc}
           userImg={imgUrl}
+          taskId={taskId}
         />
       </ImageBackground>
     </View>

@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, {useContext, useEffect, useMemo, useState} from 'react';
+import React, {useContext, useEffect, useMemo, useRef, useState} from 'react';
 import {
   backgroundGradColors,
   INACTIVE_TIMEOUT,
@@ -61,6 +61,13 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
     height: 0
   });
   const isFocused = useIsFocused();
+  const isMounted = useRef(true);
+
+  useEffect(() => {
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
 
   const [isActive, setIsActive] = useState(true);
 
@@ -91,9 +98,10 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
       Image.getSize(
         aiScanResult.thumbnail,
         (w: number, h: number) => {
-          setImgSize({width: w, height: h});
-        },
-        err => console.log('failed to get img size', err)
+          if (isMounted.current) {
+            setImgSize({width: w, height: h});
+          }
+        }
       );
   }, [aiScanResult.thumbnail]);
 
@@ -101,11 +109,11 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
     if (taskId) {
       ItemAPIController.getItemRecommend(taskId, 'DEFAULT')
         .then(res => {
-          if (res?.success) {
+          if (res?.success && isMounted.current) {
             setItemRecommend(res.data as ItemRecommendData);
           }
         })
-        .catch(err => console.log(err));
+        .catch(() => {});
     }
   }, [taskId, setItemRecommend]);
 
@@ -133,7 +141,6 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
   }, [imgSize, measure]);
 
   const onInActive = () => {
-    console.log('inactive Home AI Result');
     navigation.navigate(ScenceKey.HomeScreen);
   };
 
@@ -155,7 +162,7 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
             <View>
               <FastImage
                 source={GIFS.loading}
-                style={{width: 155 * SCREEN_RATIO, height: 112 * SCREEN_RATIO}}
+                style={styles.loadingGif}
                 resizeMode="contain"
               />
             </View>
@@ -201,6 +208,7 @@ const HomeAIResult: React.FC<Props> = ({navigation, route}) => {
                 trans={trans}
                 isLoading={isLoading}
                 setIsLoading={setIsLoading}
+                taskId={taskId}
               />
             </View>
           </View>

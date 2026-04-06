@@ -158,7 +158,8 @@ const HomeCamera: React.FC<Props> = ({navigation, route}) => {
 
   useEffect(() => {
     if (scanStatus === 'FAILED') {
-      setTimeout(() => navigation.navigate(ScenceKey.HomeScreen), 3000);
+      const timer = setTimeout(() => navigation.navigate(ScenceKey.HomeScreen), 3000);
+      return () => clearTimeout(timer);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scanStatus]);

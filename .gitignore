@@ -78,6 +78,7 @@ android/app/release/*.apk
 !.yarn/sdks
 !.yarn/versions
 .env
+.env.*
 .yarn*
 ottokSM-key*
 .bundle

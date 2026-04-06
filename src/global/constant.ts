@@ -27,7 +27,9 @@ export const ScenceKey = {
 
   ClosetScreen: 'ClosetScreen',
   // Vton Result
-  VtonResult: 'VtonResult'
+  VtonResult: 'VtonResult',
+  VtonShareOne: 'VtonShareOne',
+  VtonShareTwo: 'VtonShareTwo'
 };
 
 export const ageOptions = [10, 20, 30, 40, 50];

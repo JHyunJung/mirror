@@ -8,7 +8,7 @@ import BasePopupModalContent from './BasePopupModalContent';
 interface Props {
   isVisible: boolean;
   setVisible: React.Dispatch<React.SetStateAction<boolean>>;
-  name: PopupModalContentName;
+  name: PopupModalContentName | undefined;
   setErrorModal: React.Dispatch<
     React.SetStateAction<PopupModalContentName | undefined>
   >;

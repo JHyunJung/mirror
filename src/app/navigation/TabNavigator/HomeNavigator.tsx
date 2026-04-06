@@ -8,6 +8,8 @@ import HomeCamera from '../../../screen/HomeCamera';
 import HomeAIResult from '../../../screen/HomeAIResult';
 import HomeShareOne from '../../../screen/HomeShareOne';
 import HomeShareTwo from '../../../screen/HomeShareTwo';
+import VtonShareOne from '../../../screen/VtonShareOne';
+import VtonShareTwo from '../../../screen/VtonShareTwo';
 
 const Stack = createStackNavigator();
 
@@ -23,6 +25,8 @@ const HomeNavigator = () => {
       <Stack.Screen name={ScenceKey.HomeAIResult} component={HomeAIResult} />
       <Stack.Screen name={ScenceKey.HomeShareOne} component={HomeShareOne} />
       <Stack.Screen name={ScenceKey.HomeShareTwo} component={HomeShareTwo} />
+      <Stack.Screen name={ScenceKey.VtonShareOne} component={VtonShareOne} />
+      <Stack.Screen name={ScenceKey.VtonShareTwo} component={VtonShareTwo} />
     </Stack.Navigator>
   );
 };

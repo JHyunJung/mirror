@@ -47,6 +47,10 @@ const ItemList: React.FC<Props> = ({data, selectItem}) => {
         keyExtractor={item => item.id}
         contentContainerStyle={styles.listCont}
         nestedScrollEnabled
+        removeClippedSubviews
+        windowSize={5}
+        maxToRenderPerBatch={5}
+        initialNumToRender={3}
       />
     </View>
   );
@@ -125,6 +129,11 @@ const styles = StyleSheet.create({
 
   spinner: {
     flex: 1
+  },
+
+  priceRow: {
+    flex: 1,
+    justifyContent: 'space-between'
   }
 });
 
@@ -134,11 +143,11 @@ interface ListItemProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export const MapListItem: React.FC<ListItemProps> = ({
-                                                    item,
-                                                    selectItem,
-                                                    style
-                                                  }) => {
+export const MapListItem: React.FC<ListItemProps> = React.memo(({
+  item,
+  selectItem,
+  style
+}) => {
   const {thumbnail, coupon, normalPrice, title, brand} = item;
 
   const onPress = () => selectItem && selectItem(item);
@@ -161,7 +170,7 @@ export const MapListItem: React.FC<ListItemProps> = ({
       </View>
       <View style={styles.itemDetails}>
         <Text style={styles.brand}>{brand}</Text>
-        <View style={{flex: 1, justifyContent: 'space-between'}}>
+        <View style={styles.priceRow}>
           <Text style={styles.name}>{title}</Text>
           <Text style={styles.discount}>
             {Number(coupon) > 0 ? `${coupon}%` : ''}
@@ -173,7 +182,7 @@ export const MapListItem: React.FC<ListItemProps> = ({
       </View>
     </TouchableOpacity>
   );
-};
+});
 
 const formatUrl = (url: string) => {
   const split = url.split('.jpg');

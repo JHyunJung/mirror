@@ -26,8 +26,6 @@ export const isValidToken = async (
   isNotAuthScreen?: boolean,
   data?: any
 ): Promise<any> => {
-  console.log('is not auth screen:', isNotAuthScreen);
-
   let auth: any;
 
   if (data) {
@@ -37,13 +35,11 @@ export const isValidToken = async (
   }
 
   if (!auth) {
-    console.log('isValidToken - no auth data');
     isNotAuthScreen && navigateToAuth();
     return;
   }
 
   if (!auth.accessToken || !auth.refreshToken) {
-    console.log('isValidToken - no auth token');
     isNotAuthScreen && navigateToAuth();
     return;
   }
@@ -53,17 +49,11 @@ export const isValidToken = async (
   const refreshTokenExp = jwtDecode(refreshToken.token) as JWTTokenDecode;
 
   if (isTokenExpired(accessTokenExp.exp)) {
-    // refresh token expiry date check
-    console.log('isValidToken - access token expired', accessToken);
-
     if (isTokenExpired(refreshTokenExp.exp) && !hasReissued) {
-      console.log('isValidToken - refresh token expired', refreshToken);
-
       secureRemoveAValue(secureStorage.token);
       isNotAuthScreen && navigateToAuth();
       return;
     } else {
-      console.log('isValidToken - refresh token valid');
       hasReissued = true;
 
       const res = await AuthAPIController.reissueToken(
@@ -78,8 +68,6 @@ export const isValidToken = async (
       }
     }
   } else {
-    console.log('isValidToken - access token valid');
-    console.log(accessToken);
     hasReissued = false;
     return accessToken.token;
   }

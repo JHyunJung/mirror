@@ -16,7 +16,6 @@ import BaseImage from '../../../components/BaseImage';
 import BaseGestureView from '../../../components/BaseGestureView';
 import ReactNativeInactivity from 'react-native-inactivity';
 import navigation from '../../../app/navigation';
-import {Colors} from "react-native/Libraries/NewAppScreen";
 
 interface Props {
   setModal: React.Dispatch<React.SetStateAction<boolean>>;
@@ -24,9 +23,10 @@ interface Props {
   trans: Translation;
   sentiment: string;
   userImg: string;
+  taskId?: string;
 }
 
-const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans, userImg}) => {
+const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans, userImg, taskId}) => {
   const handleClose = () => setModal(false);
   const [activeIdx, setActiveIdx] = useState(0);
   const activeData = useMemo(() => data?.[activeIdx], [activeIdx, data]);
@@ -43,7 +43,8 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans, userImg}
     navigation.navigate(ScenceKey.VtonResult, {
       itemName: activeData.title,
       itemImg: activeData.image_link,
-      userImg: userImg
+      userImg: userImg,
+      taskId: taskId
     });
   };
 
@@ -67,8 +68,6 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans, userImg}
     title,
     qr
   } = activeData;
-
-  console.log('qr : ', qr)
 
   const onSwipeLeft = () =>
     setActiveIdx(state => {
