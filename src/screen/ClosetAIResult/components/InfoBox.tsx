@@ -63,7 +63,7 @@ const InfoBox: React.FC<Props> = ({
 }) => {
   const {trans} = useContext<AppContextType>(AppContext);
   const [modal, setModal] = useState(false);
-  const [selected, setSelected] = useState<ItemRecommendObj | null>(null);
+  const [selected, setSelected] = useState<ItemRecommendObj[] | null>(null);
   const {itemRecommend} = useContext<ItemContextType>(ItemContext);
 
   if (!coordinate) {
@@ -75,19 +75,15 @@ const InfoBox: React.FC<Props> = ({
       return;
     }
 
-    setModal(true);
-
     if (part === 'top') {
       const [topPart] = Object.keys(itemRecommend).filter(item =>
         topValues.includes(item)
       );
-
       setSelected(itemRecommend[topPart]);
     } else {
       const [bottomPart] = Object.keys(itemRecommend).filter(item =>
         bottomValues.includes(item)
       );
-
       setSelected(itemRecommend[bottomPart]);
     }
 

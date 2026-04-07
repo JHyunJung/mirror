@@ -65,7 +65,8 @@ const PopupRecommendContent: React.FC<Props> = ({setModal, data, trans, userImg,
       itemName: activeData.title,
       itemImg: activeData.image_link,
       userImg: userImg,
-      taskId: taskId
+      taskId: taskId,
+      productId: activeData.id
     });
   };
 

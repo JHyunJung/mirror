@@ -69,6 +69,17 @@ export class ItemAPIController {
     );
   }
 
+  static async getTaskDetailPublic(taskId: string) {
+    return await genericAPIExecutionWithParams(
+      'GET',
+      'item',
+      `full/${taskId}`,
+      undefined,
+      true,
+      true
+    );
+  }
+
   static async getItemRecommend(taskId: string, status?: string) {
     return await genericAPIExecutionWithParams(
       'GET',

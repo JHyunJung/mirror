@@ -26,11 +26,11 @@ export class CommonAPIController {
     lon: number,
     targetDate: string
   ): Promise<GenericAPIResponseUnion | undefined> {
-    return await genericAPIExecutionWithParams(
-      'POST',
-      'weather',
-      undefined,
+    return await genericPostAPIExecutionWithArgs(
       {lat, lon, targetDate},
+      postAPIWithArgs,
+      '',
+      'weather/',
       true,
       true
     );

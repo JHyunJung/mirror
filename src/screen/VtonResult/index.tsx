@@ -22,6 +22,7 @@ interface VtonResultParams {
   itemImg: string;
   itemName: string;
   taskId?: string;
+  productId?: string;
 }
 
 type VtonResultRoute = {
@@ -34,7 +35,7 @@ interface Props {
 }
 
 const VtonResult: React.FC<Props> = ({route, navigation}) => {
-  const {userImg, itemImg, itemName, taskId} = route.params;
+  const {userImg, itemImg, itemName, taskId, productId} = route.params;
 
   const [isLoading, setIsLoading] = useState(true);
   const [resultImage, setResultImage] = useState<string | null>(null);

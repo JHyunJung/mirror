@@ -119,22 +119,18 @@ const HomeScreen: React.FC<GenericRouteType> = ({navigation}) => {
         colors={backgroundGradColors}
         styles={styles.root}>
         <View style={styles.mainCont}>
-          <Text style={styles.brand}>THE GALLERIA LUXURY HALL</Text>
-          <View>
-            <View style={{display: 'flex', flexDirection: 'row'}}>
-              <Text style={styles.aiWhite}>갤러리아 명품관</Text>
-              <Text style={styles.aiNumber}></Text>
-              <Text style={styles.aiWhite}>에서만 가능한 특별한 경험,</Text>
-            </View>
+          <Text style={styles.brand}>사맛디 X 무신사</Text>
+          <View style={styles.aiTxtCont}>
+            <Text style={styles.aiWhite}>
+              팝업스토어에서만 가능한 특별한 경험,
+            </Text>
             <Text style={styles.aiWhite}>
               <Text style={styles.aiGreen}>사맛디 AI</Text> 가 당신의 패션을
               분석해 드려요!
             </Text>
           </View>
           <TouchableOpacity style={styles.button} onPress={goAIScan}>
-            <Text style={styles.btnText}>
-              갤러리아에서 내 향수 스타일 찾기 {'>'}
-            </Text>
+            <Text style={styles.btnText}>무신사에서 내 스타일 찾기 →</Text>
           </TouchableOpacity>
           <BaseImage
             source={Resources.homeRecommend}

@@ -63,7 +63,7 @@ const InfoBox: React.FC<Props> = ({
 }) => {
   const {trans} = useContext<AppContextType>(AppContext);
   const [modal, setModal] = useState(false);
-  const [selected, setSelected] = useState<ItemRecommendObj | null>(null);
+  const [selected, setSelected] = useState<ItemRecommendObj[] | null>(null);
   const {itemRecommend} = useContext<ItemContextType>(ItemContext);
 
   if (!coordinate) {
